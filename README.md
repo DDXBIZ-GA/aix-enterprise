@@ -1,55 +1,93 @@
-# Console-only bootstrap (AMD64 / ARM64)
+# AiX console — first install
 
-Same flow everywhere: **pass a release tag → pull two images → start project `ddx-aix`**.
+Install **console-web** and **console-server** only. Same steps on **Windows** and **Linux (AMD64 or ARM64)**.
 
-Install tree = public bootstrap package (git clone or `.tgz`), or full `aix-deploy` under `/opt/ddxaix`.
+You need:
 
-The package includes both `build/console-bootstrap.sh` and `build/console-bootstrap.ps1`.
+- Docker Engine + Compose v2
+- Network access to GitHub (download package) and GHCR (pull images)
+- No GitHub account required for a public release
 
-## Windows
+---
+
+## 1. Get the package
+
+**Recommended — download the release `.tgz`**
+
+1. Open https://github.com/DDXBIZSO/aixsetup/releases  
+2. Open the release that matches your version (e.g. **v2027.1.0.0**)  
+3. Download **`ddxaix-console-<tag>.tgz`** (example: `ddxaix-console-v2027.1.0.0.tgz`)
+
+Optional: clone instead of the `.tgz`:
+
+```bash
+git clone https://github.com/DDXBIZSO/aixsetup.git /opt/ddxaix
+```
+
+---
+
+## 2. Unpack (if you downloaded the `.tgz`)
+
+**Linux**
+
+```bash
+sudo mkdir -p /opt/ddxaix
+sudo tar xzf ddxaix-console-v2027.1.0.0.tgz -C /opt/ddxaix
+cd /opt/ddxaix
+```
+
+**Windows**
+
+Extract the `.tgz` to a folder (e.g. `C:\ddxaix`), then open PowerShell in that folder.
+
+---
+
+## 3. Start the console
+
+Use the **same tag** as the release (example: `v2027.1.0.0`).
+
+**Linux (AMD64 or ARM64)**
+
+```bash
+cd /opt/ddxaix
+chmod +x build/console-bootstrap.sh
+./build/console-bootstrap.sh --tag v2027.1.0.0
+```
+
+**Windows**
 
 ```powershell
 cd build
 .\console-bootstrap.ps1 -Tag v2027.1.0.0
 ```
 
-## Linux (AMD64 or ARM64)
+This pulls:
 
-```bash
-cd /opt/ddxaix   # or your extracted package / clone
-chmod +x build/console-bootstrap.sh
-./build/console-bootstrap.sh --tag v2027.1.0.0
-```
+- `…/ddx-aix-console-web:<tag>`
+- `…/ddx-aix-console-server:<tag>`
 
-Private GHCR (optional):
+and starts Docker Compose project **`ddx-aix`**.
 
-```bash
-echo "$GHCR_PAT" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
-./build/console-bootstrap.sh --tag v2027.1.0.0
-```
+---
 
-Public registry override: `--registry ghcr.io/ddxbiz` / `-Registry ghcr.io/ddxbiz`.
+## 4. Open the UI
 
-## What it does
+- Local: http://127.0.0.1:7080  
+- Remote server: `http://<server-ip>:7080`  
 
-1. Requires `--tag` / `-Tag` (e.g. `v2027.1.0.0`)
-2. Pulls `…/ddx-aix-console-web:<tag>` and `…/ddx-aix-console-server:<tag>`
-3. Writes `deploy/.env.console` and starts compose project **`ddx-aix`**
-4. Ensures `secrets/platform_key` + `encryption_key` exist
+Then:
 
-Containers: `ddx-aix-console-web` (`:7080`), `ddx-aix-console-server` (`:5088`).
+1. Complete the Setup wizard  
+2. Set **Packages** to the **same tag**  
+3. **Generate / Execute** to bring up the rest of the platform  
 
-## After it is up
+API check: http://127.0.0.1:5088/healthz  
 
-1. Open `http://127.0.0.1:7080` (or `http://<host-ip>:7080`)
-2. Setup wizard → Packages (same tag) → Generate / Execute for the rest of the platform
+---
 
-DB / full stack is **not** started by this script — console first, then wizard.
+## Notes
 
-From a release tarball:
-
-```bash
-sudo mkdir -p /opt/ddxaix
-sudo tar xzf ddxaix-console-v2027.1.0.0.tgz -C /opt/ddxaix
-cd /opt/ddxaix && ./build/console-bootstrap.sh --tag v2027.1.0.0
-```
+- Console only at this step — database and full stack come later via the wizard.  
+- Private GHCR images: `docker login ghcr.io` before bootstrap.  
+- Public registry override (if your images are not under the default owner):  
+  `./build/console-bootstrap.sh --tag v2027.1.0.0 --registry ghcr.io/ddxbiz`

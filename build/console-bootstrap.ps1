@@ -4,7 +4,7 @@
 
 .DESCRIPTION
   Only console-web + console-server (plus a one-shot perms helper).
-  Multi-arch GHCR images work on AMD64 Desktop and ARM64 hosts (e.g. GB10).
+  Multi-arch GHCR images work on Windows and Linux (AMD64 or ARM64).
 
 .EXAMPLE
   .\console-bootstrap.ps1 -Tag v2027.1.0.0

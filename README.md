@@ -2,38 +2,40 @@
 
 Same flow everywhere: **pass a release tag → pull two images → start project `ddx-aix`**.
 
-Install tree = public bootstrap package (git clone or `.tgz`), or full `aix-deploy` / `/opt/ddxaix`.
+Install tree = public bootstrap package (git clone or `.tgz`), or full `aix-deploy` under `/opt/ddxaix`.
 
-**Client package** includes both `build/console-bootstrap.sh` and `build/console-bootstrap.ps1`.
+The package includes both `build/console-bootstrap.sh` and `build/console-bootstrap.ps1`.
 
-## Windows Desktop
+## Windows
 
 ```powershell
-cd C:\dev\aix\aix-deploy\build
+cd build
 .\console-bootstrap.ps1 -Tag v2027.1.0.0
 ```
 
-## Linux (VPS / Contabo / GB10)
+## Linux (AMD64 or ARM64)
 
 ```bash
-cd /opt/ddxaix   # or your aix-deploy clone
+cd /opt/ddxaix   # or your extracted package / clone
 chmod +x build/console-bootstrap.sh
 ./build/console-bootstrap.sh --tag v2027.1.0.0
-# private GHCR:
-#   export GHCR_USER=... GHCR_PAT=...
-#   echo "$GHCR_PAT" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
-#   ./build/console-bootstrap.sh --tag v2027.1.0.0
 ```
 
-Public packages: `--registry ghcr.io/ddxbiz` (see `build/publish-targets.json`).
+Private GHCR (optional):
+
+```bash
+echo "$GHCR_PAT" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+./build/console-bootstrap.sh --tag v2027.1.0.0
+```
+
+Public registry override: `--registry ghcr.io/ddxbiz` / `-Registry ghcr.io/ddxbiz`.
 
 ## What it does
 
 1. Requires `--tag` / `-Tag` (e.g. `v2027.1.0.0`)
-2. `docker pull ghcr.io/ddxbizso/ddx-aix-console-web:<tag>`
-3. `docker pull ghcr.io/ddxbizso/ddx-aix-console-server:<tag>`
-4. Writes `deploy/.env.console` and `docker compose … up -d` (project **`ddx-aix`**)
-5. Ensures `secrets/platform_key` + `encryption_key` exist
+2. Pulls `…/ddx-aix-console-web:<tag>` and `…/ddx-aix-console-server:<tag>`
+3. Writes `deploy/.env.console` and starts compose project **`ddx-aix`**
+4. Ensures `secrets/platform_key` + `encryption_key` exist
 
 Containers: `ddx-aix-console-web` (`:7080`), `ddx-aix-console-server` (`:5088`).
 

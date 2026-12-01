@@ -3,9 +3,9 @@
 #
 #   ./build/console-bootstrap.sh --tag v2027.1.0.0
 #   ./build/console-bootstrap.sh --tag v2027.1.0.0 --registry ghcr.io/ddxbiz
-#   sudo ./build/console-bootstrap.sh --tag v2027.1.0.0   # Linux host: chown via console-perms
+#   sudo ./build/console-bootstrap.sh --tag v2027.1.0.0   # Linux: chown via console-perms
 #
-# Multi-arch GHCR images - same command on AMD64 Desktop/VPS and ARM64 (e.g. GB10).
+# Multi-arch GHCR images - same command on Windows and Linux (AMD64 or ARM64).
 set -euo pipefail
 
 TAG=""

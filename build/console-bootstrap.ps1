@@ -1,21 +1,22 @@
 <#
 .SYNOPSIS
-  Initial console deploy (AMD64 / ARM64): require -Tag, pull GHCR images, start project ddx-aix.
+  Initial console deploy (AMD64 / ARM64): require -Tag, pull GHCR images, start project ddx-aix-console.
 
 .DESCRIPTION
   Only console-web + console-server (plus a one-shot perms helper).
+  Creates external network ddx-aix-net when missing.
   Multi-arch GHCR images work on Windows and Linux (AMD64 or ARM64).
 
 .EXAMPLE
   .\console-bootstrap.ps1 -Tag v2027.1.0.0
-  .\console-bootstrap.ps1 -Tag v2027.1.0.0 -Registry ghcr.io/ddxbiz
+  .\console-bootstrap.ps1 -Tag v2027.1.0.0 -Registry ghcr.io/ddxbiz-ga
   .\console-bootstrap.ps1 -Tag v2027.1.0.0 -SkipPull
 #>
 param(
     [Parameter(Mandatory = $true)]
     [string]$Tag,
 
-    [string]$Registry = "ghcr.io/ddxbizso",
+    [string]$Registry = "ghcr.io/ddxbiz-ga",
 
     [switch]$SkipPull
 )
@@ -27,6 +28,7 @@ $deploy = Join-Path $root "deploy"
 $compose = Join-Path $deploy "docker-compose.console.yml"
 $envFile = Join-Path $deploy ".env.console"
 $secrets = Join-Path $root "secrets"
+$networkName = "ddx-aix-net"
 
 $serverImage = "$Registry/ddx-aix-console-server:$Tag"
 $webImage = "$Registry/ddx-aix-console-web:$Tag"
@@ -43,11 +45,20 @@ function New-SecretFile([string]$path) {
     Write-Host "Created $(Split-Path $path -Leaf)"
 }
 
+function Ensure-AixNetwork {
+    docker network inspect $networkName 2>$null | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "==> docker network create $networkName"
+        docker network create $networkName | Out-Null
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    }
+}
+
 if (-not (Test-Path $compose)) {
     Write-Error "Missing $compose"
 }
 
-Write-Host "Project:  ddx-aix"
+Write-Host "Project:  ddx-aix-console"
 Write-Host "Tag:      $Tag"
 Write-Host "Server:   $serverImage"
 Write-Host "Web:      $webImage"
@@ -67,6 +78,8 @@ DOCKER_GID=0
 CONSOLE_SERVER_IMAGE=$serverImage
 CONSOLE_WEB_IMAGE=$webImage
 "@ | Set-Content $envFile -Encoding utf8
+
+Ensure-AixNetwork
 
 if (-not $SkipPull) {
     Write-Host "==> docker pull $webImage"

@@ -1,19 +1,21 @@
 #!/usr/bin/env bash
-# Initial console deploy (AMD64 / ARM64): require --tag, pull GHCR images, start project ddx-aix.
+# Initial console deploy (AMD64 / ARM64): require --tag, pull GHCR images, start project ddx-aix-console.
 #
 #   ./build/console-bootstrap.sh --tag v2027.1.0.0
-#   ./build/console-bootstrap.sh --tag v2027.1.0.0 --registry ghcr.io/ddxbiz
+#   ./build/console-bootstrap.sh --tag v2027.1.0.0 --registry ghcr.io/ddxbiz-ga
 #   sudo ./build/console-bootstrap.sh --tag v2027.1.0.0   # Linux: chown via console-perms
 #
+# Creates external network ddx-aix-net when missing.
 # Multi-arch GHCR images - same command on Windows and Linux (AMD64 or ARM64).
 set -euo pipefail
 
 TAG=""
-REGISTRY="ghcr.io/ddxbizso"
+REGISTRY="ghcr.io/ddxbiz-ga"
 SKIP_PULL=0
+NETWORK_NAME="ddx-aix-net"
 
 usage() {
-  sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'
   exit "${1:-0}"
 }
 
@@ -52,7 +54,7 @@ WEB_IMAGE="$REGISTRY/ddx-aix-console-web:$TAG"
 command -v docker >/dev/null 2>&1 || { echo "ERROR: docker not found" >&2; exit 1; }
 docker compose version >/dev/null 2>&1 || { echo "ERROR: docker compose plugin not found" >&2; exit 1; }
 
-echo "Project:  ddx-aix"
+echo "Project:  ddx-aix-console"
 echo "Tag:      $TAG"
 echo "Server:   $SERVER_IMAGE"
 echo "Web:      $WEB_IMAGE"
@@ -87,6 +89,11 @@ DOCKER_GID=$DOCKER_GID
 CONSOLE_SERVER_IMAGE=$SERVER_IMAGE
 CONSOLE_WEB_IMAGE=$WEB_IMAGE
 EOF
+
+if ! docker network inspect "$NETWORK_NAME" >/dev/null 2>&1; then
+  echo "==> docker network create $NETWORK_NAME"
+  docker network create "$NETWORK_NAME" >/dev/null
+fi
 
 if [ "$SKIP_PULL" != "1" ]; then
   echo "==> docker pull $WEB_IMAGE"

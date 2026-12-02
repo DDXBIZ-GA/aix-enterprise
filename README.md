@@ -14,14 +14,14 @@ You need:
 
 **Recommended — download the release `.tgz`**
 
-1. Open https://github.com/DDXBIZSO/aixsetup/releases  
+1. Open https://github.com/DDXBIZ-GA/aix-enterprise/releases  
 2. Open the release that matches your version (e.g. **v2027.1.0.0**)  
 3. Download **`ddxaix-console-<tag>.tgz`** (example: `ddxaix-console-v2027.1.0.0.tgz`)
 
 Optional: clone instead of the `.tgz`:
 
 ```bash
-git clone https://github.com/DDXBIZSO/aixsetup.git /opt/ddxaix
+git clone https://github.com/DDXBIZ-GA/aix-enterprise.git /opt/ddxaix
 ```
 
 ---
@@ -66,7 +66,7 @@ This pulls:
 - `…/ddx-aix-console-web:<tag>`
 - `…/ddx-aix-console-server:<tag>`
 
-and starts Docker Compose project **`ddx-aix`**.
+and starts Docker Compose project **`ddx-aix-console`** (shared network `ddx-aix-net`).
 
 ---
 
@@ -88,6 +88,6 @@ API check: http://127.0.0.1:5088/healthz
 ## Notes
 
 - Console only at this step — database and full stack come later via the wizard.  
-- Private GHCR images: `docker login ghcr.io` before bootstrap.  
-- Public registry override (if your images are not under the default owner):  
-  `./build/console-bootstrap.sh --tag v2027.1.0.0 --registry ghcr.io/ddxbiz`
+- Public images pull from **`ghcr.io/ddxbiz-ga`** (no GitHub login required when packages are public).  
+- Internal/private testing: `docker login ghcr.io`, then  
+  `./build/console-bootstrap.sh --tag v2027.1.0.0 --registry ghcr.io/ddxbizso`

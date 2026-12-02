@@ -1,0 +1,100 @@
+<#
+.SYNOPSIS
+  Initial console deploy (AMD64 / ARM64): require -Tag, pull GHCR images, start project ddx-aix.
+
+.DESCRIPTION
+  Only console-web + console-server (plus a one-shot perms helper).
+  Multi-arch GHCR images work on Windows and Linux (AMD64 or ARM64).
+
+.EXAMPLE
+  .\console-bootstrap.ps1 -Tag v2027.1.0.0
+  .\console-bootstrap.ps1 -Tag v2027.1.0.0 -Registry ghcr.io/ddxbiz-ga
+  .\console-bootstrap.ps1 -Tag v2027.1.0.0 -SkipPull
+#>
+param(
+    [Parameter(Mandatory = $true)]
+    [string]$Tag,
+
+    [string]$Registry = "ghcr.io/ddxbiz-ga",
+
+    [switch]$SkipPull
+)
+
+$ErrorActionPreference = "Stop"
+
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+$deploy = Join-Path $root "deploy"
+$compose = Join-Path $deploy "docker-compose.console.yml"
+$envFile = Join-Path $deploy ".env.console"
+$secrets = Join-Path $root "secrets"
+
+$serverImage = "$Registry/ddx-aix-console-server:$Tag"
+$webImage = "$Registry/ddx-aix-console-web:$Tag"
+
+function Ensure-Dir([string]$p) {
+    if (-not (Test-Path $p)) { New-Item -ItemType Directory -Path $p -Force | Out-Null }
+}
+
+function New-SecretFile([string]$path) {
+    if (Test-Path $path) { return }
+    $bytes = New-Object byte[] 32
+    [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+    [Convert]::ToBase64String($bytes) | Set-Content $path -NoNewline -Encoding ascii
+    Write-Host "Created $(Split-Path $path -Leaf)"
+}
+
+if (-not (Test-Path $compose)) {
+    Write-Error "Missing $compose"
+}
+
+Write-Host "Project:  ddx-aix"
+Write-Host "Tag:      $Tag"
+Write-Host "Server:   $serverImage"
+Write-Host "Web:      $webImage"
+Write-Host "Root:     $root"
+Write-Host ""
+
+Ensure-Dir (Join-Path $root "config\default")
+Ensure-Dir (Join-Path $root "console_server\ssl")
+Ensure-Dir $secrets
+Ensure-Dir $deploy
+
+New-SecretFile (Join-Path $secrets "platform_key")
+New-SecretFile (Join-Path $secrets "encryption_key")
+
+@"
+DOCKER_GID=0
+CONSOLE_SERVER_IMAGE=$serverImage
+CONSOLE_WEB_IMAGE=$webImage
+"@ | Set-Content $envFile -Encoding utf8
+
+if (-not $SkipPull) {
+    Write-Host "==> docker pull $webImage"
+    docker pull $webImage
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+    Write-Host "==> docker pull $serverImage"
+    docker pull $serverImage
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+else {
+    Write-Host "==> SkipPull - using images already on this machine"
+}
+
+Write-Host "==> docker compose up (console only)"
+Push-Location $deploy
+try {
+    docker compose -f $compose --env-file $envFile up -d --remove-orphans
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+finally {
+    Pop-Location
+}
+
+# One-shot perms helper is done — remove exited container so Docker UI stays clean.
+docker rm -f ddx-aix-console-perms 2>$null | Out-Null
+
+docker ps --filter "name=ddx-aix-console" --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+Write-Host ""
+Write-Host "Open http://127.0.0.1:7080  (setup wizard)"
+Write-Host "API  http://127.0.0.1:5088/healthz"

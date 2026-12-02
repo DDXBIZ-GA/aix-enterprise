@@ -1,0 +1,5 @@
+﻿secrets/*
+!secrets/.gitkeep
+console_server/ssl/*
+!console_server/ssl/.gitkeep
+deploy/.env.console

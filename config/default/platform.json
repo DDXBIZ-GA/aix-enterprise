@@ -1,0 +1,170 @@
+{
+  "web": {
+    "scheme": "https",
+    "host": "127.0.0.1",
+    "port": 443
+  },
+  "app_server": {
+    "scheme": "http",
+    "host": "app-server",
+    "port": 5080
+  },
+  "ai_server": {
+    "scheme": "http",
+    "host": "ai-server",
+    "port": 5085,
+    "input_context_ratio": 0.75,
+    "chunk_size": 1024,
+    "chunk_overlap": 200,
+    "temperature": 0.2,
+    "timeout": 300,
+    "concurrency": 8,
+    "default_worker": "W1",
+    "default_engine": "E1",
+    "default_model": "qwen-plus",
+    "default_embedding_model": "BAAI/bge-m3",
+    "rag_vector_weight": 0.4,
+    "rag_bm25_weight": 0.4,
+    "rag_metadata_weight": 0.2
+  },
+  "ai_workers": [
+    {
+      "reference": "W1",
+      "scheme": "http",
+      "host": "ai-worker",
+      "port": 5087,
+      "locations": [],
+      "departments": []
+    }
+  ],
+  "ai_engines": [
+    {
+      "reference": "E1",
+      "scheme": "http",
+      "host": "ai-engine",
+      "port": 5084,
+      "locations": [],
+      "departments": []
+    }
+  ],
+  "database": {
+    "type": "postgresql",
+    "host": "aix-db",
+    "port": 5432,
+    "name": "ddxedb",
+    "username": "ddxeda"
+  },
+  "general": {
+    "locations": [
+      "Australia",
+      "Canada",
+      "China",
+      "France",
+      "Germany",
+      "Hong Kong",
+      "India",
+      "Ireland",
+      "Italy",
+      "Japan",
+      "Malaysia",
+      "New Zealand",
+      "Singapore",
+      "South Korea",
+      "Sweden",
+      "Switzerland",
+      "Taiwan",
+      "Thailand",
+      "UAE",
+      "United Kingdom",
+      "USA"
+    ],
+    "departments": [
+      "Administration",
+      "Business Development",
+      "Corporate Communication",
+      "Customer Service",
+      "Facilities",
+      "Finance",
+      "Human Resource",
+      "IT",
+      "Legal & Compliance",
+      "Marketing",
+      "Operations",
+      "Procurement",
+      "Product Development",
+      "Risk Management",
+      "Sales",
+      "Sourcing"
+    ],
+    "defaultLanguage": "en",
+    "languages": [
+      {
+        "code": "en",
+        "displayName": "English"
+      },
+      {
+        "code": "zh-Hans",
+        "displayName": "简体中文"
+      },
+      {
+        "code": "zh-Hant",
+        "displayName": "繁體中文"
+      }
+    ]
+  },
+  "llms": {
+    "providers": [
+      {
+        "reference": "alicloud-default",
+        "type": "Alicloud",
+        "host": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+        "presetId": "alicloud-dashscope-sg",
+        "envKey": "ALIYUN_API_KEY",
+        "endpoints": [
+          {
+            "id": "intl",
+            "label": "International",
+            "host": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+            "hostTemplate": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+            "params": {},
+            "locations": [],
+            "envKey": "",
+            "useSharedKey": true
+          }
+        ],
+        "models": [
+          {
+            "model": "qwen-plus",
+            "displayName": "qwen-plus",
+            "contextLength": 8000,
+            "purposes": [
+              "chat",
+              "image",
+              "video"
+            ],
+            "isActive": true,
+            "enableThinking": false,
+            "locations": [],
+            "departments": []
+          },
+          {
+            "model": "qwen3.8-omni-flash",
+            "displayName": "Qwen3.8 Omni Flash",
+            "contextLength": 8000,
+            "purposes": [
+              "chat",
+              "image",
+              "audio",
+              "video"
+            ],
+            "isActive": true,
+            "enableThinking": false,
+            "locations": [],
+            "departments": []
+          }
+        ],
+        "env_key": "ALIYUN_API_KEY"
+      }
+    ]
+  }
+}

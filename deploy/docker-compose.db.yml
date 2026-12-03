@@ -1,0 +1,57 @@
+# DB-only stack: service aix-db (container ddx-aix-db), project ddx-aix-db.
+# Volume name pinned to ddx-aix_aix-db-data so data survives the project rename.
+#
+#   sudo ../scripts/db-compose-setup.sh           # ensure secrets, pull, up, wait
+#   sudo ../scripts/db-compose-setup.sh --reset   # DESTROYS aix-db-data, fresh init
+#   sudo ../scripts/db-compose-setup.sh --updates-only
+#
+# Manual:
+#   cd /opt/ddxaix/deploy
+#   cp .env.db.example .env.db
+#   docker network create ddx-aix-net 2>/dev/null || true
+#   docker compose -f docker-compose.db.yml --env-file .env.db up -d
+#
+# See host_contabo/DB_QUICKSTART.md
+
+name: ddx-aix-db
+
+networks:
+  ddx-aix-net:
+    external: true
+
+services:
+  aix-db:
+    image: ${DB_IMAGE:-postgres:17}
+    container_name: ddx-aix-db
+    networks:
+      - ddx-aix-net
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ddxeda}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_DB: ${POSTGRES_DB:-ddxedb}
+    ports:
+      - "${DB_HOST_PORT:-5433}:5432"
+    volumes:
+      - aix-db-data:/var/lib/postgresql/data
+      - ../database/init:/docker-entrypoint-initdb.d:ro
+    secrets:
+      - postgres_password
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-ddxeda} -d ${POSTGRES_DB:-ddxedb}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+
+secrets:
+  postgres_password:
+    file: ../secrets/postgres_password
+
+volumes:
+  aix-db-data:
+    name: ddx-aix_aix-db-data

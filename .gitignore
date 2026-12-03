@@ -3,3 +3,6 @@
 console_server/ssl/*
 !console_server/ssl/.gitkeep
 deploy/.env.console
+deploy/.env.db
+database/updates/archive/*
+!database/updates/archive/.gitkeep

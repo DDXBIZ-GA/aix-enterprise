@@ -3,7 +3,7 @@
   Initial console deploy (AMD64 / ARM64): require -Tag, pull GHCR images, start project ddx-aix-console.
 
 .DESCRIPTION
-  Only console-web + console-server (plus a one-shot perms helper).
+  Only console-web + console-server.
   Creates external network ddx-aix-net when missing.
   Multi-arch GHCR images work on Windows and Linux (AMD64 or ARM64).
 
@@ -11,6 +11,7 @@
   .\console-bootstrap.ps1 -Tag v2027.1.0.0
   .\console-bootstrap.ps1 -Tag v2027.1.0.0 -Registry ghcr.io/ddxbiz-ga
   .\console-bootstrap.ps1 -Tag v2027.1.0.0 -SkipPull
+  .\console-bootstrap.ps1 -Tag v2027.1.0.0 -SkipPrune
 #>
 param(
     [Parameter(Mandatory = $true)]
@@ -18,7 +19,10 @@ param(
 
     [string]$Registry = "ghcr.io/ddxbiz-ga",
 
-    [switch]$SkipPull
+    [switch]$SkipPull,
+
+    # Skip removing dangling (<none>) images left by retag/pull.
+    [switch]$SkipPrune
 )
 
 $ErrorActionPreference = "Stop"
@@ -46,8 +50,14 @@ function New-SecretFile([string]$path) {
 }
 
 function Ensure-AixNetwork {
-    docker network inspect $networkName 2>$null | Out-Null
+    # Avoid `docker network inspect` under $ErrorActionPreference=Stop: a missing
+    # network writes stderr and PowerShell treats it as a terminating error, so
+    # create never runs. List by name instead.
+    $names = @(docker network ls --format "{{.Name}}" 2>$null)
     if ($LASTEXITCODE -ne 0) {
+        Write-Error "docker network ls failed (is Docker running?)"
+    }
+    if ($names -notcontains $networkName) {
         Write-Host "==> docker network create $networkName"
         docker network create $networkName | Out-Null
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -104,8 +114,17 @@ finally {
     Pop-Location
 }
 
-# One-shot perms helper is done — remove exited container so Docker UI stays clean.
-docker rm -f ddx-aix-console-perms 2>$null | Out-Null
+if (-not $SkipPrune) {
+    # Retagged pulls leave <none>:<none> layers; prune dangling only (safe).
+    Write-Host "==> docker image prune (dangling)"
+    docker image prune -f
+    if ($LASTEXITCODE -ne 0) {
+        Write-Warning "image prune failed (exit $LASTEXITCODE); continuing"
+    }
+}
+else {
+    Write-Host "==> SkipPrune - leaving dangling images on this machine"
+}
 
 docker ps --filter "name=ddx-aix-console" --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 Write-Host ""

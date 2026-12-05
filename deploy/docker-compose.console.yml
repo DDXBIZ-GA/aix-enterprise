@@ -6,6 +6,9 @@
 # Relative mounts → install root (Desktop repo or /opt/ddxaix).
 # Multi-arch images: same file for AMD64 and ARM64.
 #
+# Linux host ownership for uid 10001: scripts/prepare-console-host.sh
+# (bootstrap.sh runs it when possible).
+#
 # When edge web-app also runs (full Execute), apply:
 #   -f docker-compose.console.yml -f docker-compose.console-behind-web.yml
 # so host :7080/:5088 stay on web-app.
@@ -17,27 +20,6 @@ networks:
     external: true
 
 services:
-  console-perms:
-    image: ${BUSYBOX_IMAGE:-busybox:1.36}
-    container_name: ddx-aix-console-perms
-    user: "0:0"
-    networks:
-      - ddx-aix-net
-    volumes:
-      - ../config:/ddxPlatform/config
-      - ../console_server:/ddxPlatform/console_server
-      - ../secrets:/ddxPlatform/secrets
-      - ../deploy:/ddxPlatform/deploy
-      - ../database:/ddxPlatform/database
-    command:
-      - sh
-      - -c
-      - |
-        mkdir -p /ddxPlatform/config/default /ddxPlatform/console_server /ddxPlatform/secrets /ddxPlatform/deploy /ddxPlatform/database
-        chown -R 10001:10001 /ddxPlatform/config /ddxPlatform/console_server /ddxPlatform/secrets /ddxPlatform/deploy /ddxPlatform/database
-        chmod -R u+rwX /ddxPlatform/config /ddxPlatform/console_server /ddxPlatform/secrets /ddxPlatform/deploy /ddxPlatform/database
-    restart: "no"
-
   console-server:
     image: ${CONSOLE_SERVER_IMAGE}
     container_name: ddx-aix-console-server
@@ -61,9 +43,6 @@ services:
       - ../deploy:/ddxPlatform/deploy:rw
       - ../database:/ddxPlatform/database:ro
       - /var/run/docker.sock:/var/run/docker.sock
-    depends_on:
-      console-perms:
-        condition: service_completed_successfully
     restart: unless-stopped
 
   console-web:

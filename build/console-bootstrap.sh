@@ -3,19 +3,22 @@
 #
 #   ./build/console-bootstrap.sh --tag v2027.1.0.0
 #   ./build/console-bootstrap.sh --tag v2027.1.0.0 --registry ghcr.io/ddxbiz-ga
-#   sudo ./build/console-bootstrap.sh --tag v2027.1.0.0   # Linux: chown via console-perms
+#   ./build/console-bootstrap.sh --tag v2027.1.0.0 --skip-prune
+#   sudo ./build/console-bootstrap.sh --tag v2027.1.0.0   # Linux: chown via prepare-console-host
 #
 # Creates external network ddx-aix-net when missing.
+# After up, prunes dangling (<none>) images unless --skip-prune.
 # Multi-arch GHCR images - same command on Windows and Linux (AMD64 or ARM64).
 set -euo pipefail
 
 TAG=""
 REGISTRY="ghcr.io/ddxbiz-ga"
 SKIP_PULL=0
+SKIP_PRUNE=0
 NETWORK_NAME="ddx-aix-net"
 
 usage() {
-  sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'
   exit "${1:-0}"
 }
 
@@ -31,6 +34,7 @@ while [ $# -gt 0 ]; do
       shift
       ;;
     --skip-pull) SKIP_PULL=1 ;;
+    --skip-prune) SKIP_PRUNE=1 ;;
     *)
       echo "Unknown option: $1" >&2
       usage 1
@@ -90,7 +94,9 @@ CONSOLE_SERVER_IMAGE=$SERVER_IMAGE
 CONSOLE_WEB_IMAGE=$WEB_IMAGE
 EOF
 
-if ! docker network inspect "$NETWORK_NAME" >/dev/null 2>&1; then
+# Prefer network ls over inspect so a missing network never surfaces as a
+# hard failure (matches console-bootstrap.ps1).
+if ! docker network ls --format '{{.Name}}' | grep -qx "$NETWORK_NAME"; then
   echo "==> docker network create $NETWORK_NAME"
   docker network create "$NETWORK_NAME" >/dev/null
 fi
@@ -104,12 +110,29 @@ else
   echo "==> --skip-pull - using images already on this machine"
 fi
 
+PREPARE="$ROOT/scripts/prepare-console-host.sh"
+if [ -f "$PREPARE" ]; then
+  echo "==> prepare-console-host (uid 10001 mounts)"
+  if [ "$(id -u)" = "0" ]; then
+    INSTALL_ROOT="$ROOT" sh "$PREPARE"
+  elif command -v sudo >/dev/null 2>&1; then
+    sudo INSTALL_ROOT="$ROOT" sh "$PREPARE" || true
+  else
+    echo "WARN: run scripts/prepare-console-host.sh as root so uid 10001 can write mounts"
+  fi
+fi
+
 echo "==> docker compose up (console only)"
 cd "$DEPLOY"
 docker compose -f "$COMPOSE" --env-file "$ENV_FILE" up -d --remove-orphans
 
-# One-shot perms helper is done — remove exited container so Docker UI stays clean.
-docker rm -f ddx-aix-console-perms >/dev/null 2>&1 || true
+if [ "$SKIP_PRUNE" != "1" ]; then
+  # Retagged pulls leave <none>:<none> layers; prune dangling only (safe).
+  echo "==> docker image prune (dangling)"
+  docker image prune -f || echo "WARN: image prune failed; continuing"
+else
+  echo "==> --skip-prune - leaving dangling images on this machine"
+fi
 
 docker ps --filter "name=ddx-aix-console" --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 echo

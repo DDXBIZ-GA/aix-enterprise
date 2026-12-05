@@ -1,8 +1,9 @@
 # DB-only stack: service aix-db (container ddx-aix-db), project ddx-aix-db.
-# Volume name pinned to ddx-aix_aix-db-data so data survives the project rename.
+# Data volume name from DB_DATA_VOLUME (default ddx-aix_aix-db-data).
+# Set DB_DATA_VOLUME to reattach an existing volume (e.g. ddx-aix_postgres-data).
 #
 #   sudo ../scripts/db-compose-setup.sh           # ensure secrets, pull, up, wait
-#   sudo ../scripts/db-compose-setup.sh --reset   # DESTROYS aix-db-data, fresh init
+#   sudo ../scripts/db-compose-setup.sh --reset   # DESTROYS configured data volume, fresh init
 #   sudo ../scripts/db-compose-setup.sh --updates-only
 #
 # Manual:
@@ -33,7 +34,10 @@ services:
       - "${DB_HOST_PORT:-5433}:5432"
     volumes:
       - aix-db-data:/var/lib/postgresql/data
-      - ../database/init:/docker-entrypoint-initdb.d:ro
+      # Relative default for host CLI from deploy/. Console Execute writes
+      # host-absolute DB_INIT_BIND / POSTGRES_PASSWORD_BIND into .env.db so the
+      # Engine (not the container FS) can bind-mount these paths.
+      - ${DB_INIT_BIND:-../database/init}:/docker-entrypoint-initdb.d:ro
     secrets:
       - postgres_password
     healthcheck:
@@ -50,8 +54,8 @@ services:
 
 secrets:
   postgres_password:
-    file: ../secrets/postgres_password
+    file: ${POSTGRES_PASSWORD_BIND:-../secrets/postgres_password}
 
 volumes:
   aix-db-data:
-    name: ddx-aix_aix-db-data
+    name: ${DB_DATA_VOLUME:-ddx-aix_aix-db-data}

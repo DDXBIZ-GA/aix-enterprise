@@ -4,7 +4,8 @@
 #
 # Usage (from aix-deploy root or /opt/ddxaix):
 #   sudo ./scripts/db-compose-setup.sh
-#   sudo ./scripts/db-compose-setup.sh --reset          # wipe volume + fresh init
+#   sudo ./scripts/db-compose-setup.sh --reset          # wipe configured volume + fresh init
+#   sudo ./scripts/db-compose-setup.sh --recreate       # recreate container, keep volume
 #   sudo ./scripts/db-compose-setup.sh --updates-only   # apply database/updates/*.sql
 #   sudo ./scripts/db-compose-setup.sh --down
 #   sudo INSTALL_ROOT=/opt/ddxaix ./scripts/db-compose-setup.sh
@@ -22,12 +23,13 @@ ENV_EXAMPLE="$DEPLOY_DIR/.env.db.example"
 SECRETS_SCRIPT="$INSTALL_ROOT/scripts/generate-secrets.sh"
 UPDATES_SCRIPT="$INSTALL_ROOT/scripts/apply-db-updates.sh"
 INIT_DIR="$INSTALL_ROOT/database/init"
+DEFAULT_DB_DATA_VOLUME="ddx-aix_aix-db-data"
 
-MODE="up" # up | reset | updates-only | down | status
+MODE="up" # up | reset | recreate | updates-only | down | status
 SKIP_PULL="${SKIP_PULL:-0}"
 
 usage() {
-	sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'
+	sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'
 	exit "${1:-0}"
 }
 
@@ -35,6 +37,7 @@ while [ $# -gt 0 ]; do
 	case "$1" in
 		-h|--help) usage 0 ;;
 		--reset) MODE="reset" ;;
+		--recreate) MODE="recreate" ;;
 		--updates-only) MODE="updates-only" ;;
 		--down) MODE="down" ;;
 		--status) MODE="status" ;;
@@ -64,7 +67,9 @@ require_docker() {
 }
 
 ensure_network() {
-	if docker network inspect "$NETWORK_NAME" >/dev/null 2>&1; then
+	# Prefer network ls over inspect so a missing network never surfaces as a
+	# hard failure (matches console-bootstrap scripts).
+	if docker network ls --format '{{.Name}}' | grep -qx "$NETWORK_NAME"; then
 		return 0
 	fi
 	info "Creating docker network $NETWORK_NAME"
@@ -86,10 +91,24 @@ ensure_env() {
 			cp "$ENV_EXAMPLE" "$ENV_FILE"
 			info "Created $ENV_FILE from example"
 		else
-			printf 'DB_IMAGE=postgres:17\nPOSTGRES_USER=ddxeda\nPOSTGRES_DB=ddxedb\nDB_HOST_PORT=5433\n' > "$ENV_FILE"
+			printf 'DB_IMAGE=postgres:17\nPOSTGRES_USER=ddxeda\nPOSTGRES_DB=ddxedb\nDB_HOST_PORT=5433\nDB_DATA_VOLUME=%s\n' \
+				"$DEFAULT_DB_DATA_VOLUME" > "$ENV_FILE"
 			info "Created minimal $ENV_FILE"
 		fi
 	fi
+}
+
+resolve_data_volume() {
+	vol="$DEFAULT_DB_DATA_VOLUME"
+	if [ -f "$ENV_FILE" ]; then
+		line=$(grep -E '^[[:space:]]*DB_DATA_VOLUME=' "$ENV_FILE" | tail -n 1 || true)
+		if [ -n "$line" ]; then
+			val=${line#*=}
+			val=$(printf '%s' "$val" | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//;s/^"//;s/"$//')
+			[ -n "$val" ] && vol="$val"
+		fi
+	fi
+	printf '%s' "$vol"
 }
 
 ensure_secrets() {
@@ -159,11 +178,11 @@ case "$MODE" in
 		ensure_init
 		ensure_network
 		cd "$DEPLOY_DIR"
-		# Wipe only the default blank volume — never touch legacy postgres-data.
-		info "RESET: removing aix-db container and aix-db-data volume (legacy postgres-data kept)"
+		DB_VOL=$(resolve_data_volume)
+		info "RESET: removing aix-db container and configured volume $DB_VOL"
 		compose stop aix-db 2>/dev/null || true
 		compose rm -f aix-db 2>/dev/null || true
-		docker volume rm ddx-aix_aix-db-data 2>/dev/null || true
+		docker volume rm "$DB_VOL" 2>/dev/null || true
 		if [ "$SKIP_PULL" != "1" ]; then
 			info "Pulling DB image"
 			compose pull aix-db
@@ -178,6 +197,22 @@ case "$MODE" in
 		fi
 		show_status
 		info "Fresh database ready (service aix-db / container ddx-aix-db)."
+		;;
+	recreate)
+		ensure_secrets
+		ensure_init
+		ensure_network
+		cd "$DEPLOY_DIR"
+		DB_VOL=$(resolve_data_volume)
+		info "RECREATE: force-recreate aix-db keeping volume $DB_VOL"
+		if [ "$SKIP_PULL" != "1" ]; then
+			info "Pulling DB image"
+			compose pull aix-db
+		fi
+		compose up -d --force-recreate --no-deps aix-db
+		wait_ready
+		show_status
+		info "Container recreated; data volume left intact."
 		;;
 	up)
 		ensure_secrets

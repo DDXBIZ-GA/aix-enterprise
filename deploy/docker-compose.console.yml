@@ -11,7 +11,7 @@
 #
 # When edge web-app also runs (full Execute), apply:
 #   -f docker-compose.console.yml -f docker-compose.console-behind-web.yml
-# so host :7080/:5088 stay on web-app.
+# so host :5088 moves to web-app. console-web keeps host :7080.
 
 name: ddx-aix-console
 
@@ -37,11 +37,12 @@ services:
     ports:
       - "5088:5088"
     volumes:
-      - ../config:/ddxPlatform/config:rw
-      - ../console_server:/ddxPlatform/console_server:rw
-      - ../secrets:/ddxPlatform/secrets:rw
-      - ../deploy:/ddxPlatform/deploy:rw
-      - ../database:/ddxPlatform/database:ro
+      # Relative defaults for host CLI; Console Execute writes host-absolute binds.
+      - ${CONFIG_BIND:-../config}:/ddxPlatform/config:rw
+      - ${CONSOLE_SERVER_BIND:-../console_server}:/ddxPlatform/console_server:rw
+      - ${SECRETS_BIND:-../secrets}:/ddxPlatform/secrets:rw
+      - ${DEPLOY_BIND:-../deploy}:/ddxPlatform/deploy:rw
+      - ${DATABASE_BIND:-../database}:/ddxPlatform/database:ro
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
 
@@ -53,7 +54,7 @@ services:
     ports:
       - "7080:80"
     volumes:
-      - ./nginx/console-web-direct.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${CONSOLE_WEB_CONF_BIND:-./nginx/console-web-direct.conf}:/etc/nginx/conf.d/default.conf:ro
     depends_on:
       - console-server
     restart: unless-stopped

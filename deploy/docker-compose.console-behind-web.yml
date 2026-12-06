@@ -1,0 +1,11 @@
+# Overlay when edge web-app publishes :5088 (and TLS console on :7443).
+# Clears console-server host :5088 only. console-web keeps :7080.
+# Docker DNS console-server stays reachable on ddx-aix-net.
+#
+#   docker compose -f docker-compose.console.yml \
+#     -f docker-compose.console-behind-web.yml \
+#     --env-file .env.console up -d
+
+services:
+  console-server:
+    ports: !override []

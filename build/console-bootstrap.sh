@@ -48,8 +48,21 @@ done
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEPLOY="$ROOT/deploy"
 COMPOSE="$DEPLOY/docker-compose.console.yml"
+COMPOSE_BEHIND_WEB="$DEPLOY/docker-compose.console-behind-web.yml"
 ENV_FILE="$DEPLOY/.env.console"
 SECRETS="$ROOT/secrets"
+
+console_behind_web() {
+  # Edge web-app (or anything else) already owns host :5088.
+  if docker ps --filter "name=ddx-aix-web-app" --filter "status=running" --format '{{.Names}}' \
+    | grep -qx 'ddx-aix-web-app'; then
+    return 0
+  fi
+  if docker ps --format '{{.Names}} {{.Ports}}' | grep -v 'ddx-aix-console-server' | grep -q ':5088->'; then
+    return 0
+  fi
+  return 1
+}
 
 SERVER_IMAGE="$REGISTRY/ddx-aix-console-server:$TAG"
 WEB_IMAGE="$REGISTRY/ddx-aix-console-web:$TAG"
@@ -122,9 +135,21 @@ if [ -f "$PREPARE" ]; then
   fi
 fi
 
-echo "==> docker compose up (console only)"
 cd "$DEPLOY"
-docker compose -f "$COMPOSE" --env-file "$ENV_FILE" up -d --remove-orphans
+COMPOSE_ARGS=(-f "$COMPOSE")
+BEHIND_WEB=0
+if console_behind_web; then
+  [ -f "$COMPOSE_BEHIND_WEB" ] || {
+    echo "ERROR: host :5088 is in use, but missing overlay: $COMPOSE_BEHIND_WEB" >&2
+    exit 1
+  }
+  COMPOSE_ARGS+=(-f "$COMPOSE_BEHIND_WEB")
+  BEHIND_WEB=1
+  echo "==> docker compose up (console behind web-app; host :5088 stays on nginx)"
+else
+  echo "==> docker compose up (console only; host :7080 + :5088)"
+fi
+docker compose "${COMPOSE_ARGS[@]}" --env-file "$ENV_FILE" up -d --remove-orphans
 
 if [ "$SKIP_PRUNE" != "1" ]; then
   # Retagged pulls leave <none>:<none> layers; prune dangling only (safe).
@@ -137,7 +162,11 @@ fi
 docker ps --filter "name=ddx-aix-console" --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 echo
 echo "Open http://127.0.0.1:7080  (setup wizard)"
-echo "API  http://127.0.0.1:5088/healthz"
+if [ "$BEHIND_WEB" = "1" ]; then
+  echo "API  https://127.0.0.1:5088/healthz  (via edge nginx; console-server has no host :5088)"
+else
+  echo "API  http://127.0.0.1:5088/healthz"
+fi
 HOST_IP="$(hostname -I 2>/dev/null | awk '{print $1}' || true)"
 if [ -n "${HOST_IP:-}" ]; then
   echo "LAN  http://${HOST_IP}:7080"

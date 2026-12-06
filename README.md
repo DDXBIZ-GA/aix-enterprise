@@ -14,9 +14,31 @@ You need:
 
 **Recommended — download the release `.tgz`**
 
-1. Open https://github.com/DDXBIZ-GA/aix-enterprise/releases  
-2. Open the release that matches your version (e.g. **v2027.1.0.0**)  
-3. Download **`ddxaix-console-<tag>.tgz`** (example: `ddxaix-console-v2027.1.0.0.tgz`)
+Replace `v2027.1.0.0` with your release tag. Asset name: `ddxaix-console-<tag>.tgz`.
+
+**Linux (use `curl`)**
+
+```bash
+TAG=v2027.1.0.0
+curl -fsSL -o "ddxaix-console-${TAG}.tgz" \
+  "https://github.com/DDXBIZ-GA/aix-enterprise/releases/download/${TAG}/ddxaix-console-${TAG}.tgz"
+```
+
+Optional if GitHub CLI is installed:
+
+```bash
+gh release download v2027.1.0.0 --repo DDXBIZ-GA/aix-enterprise --pattern "ddxaix-console-*.tgz"
+```
+
+**Windows (PowerShell)**
+
+```powershell
+$Tag = "v2027.1.0.0"
+Invoke-WebRequest -Uri "https://github.com/DDXBIZ-GA/aix-enterprise/releases/download/$Tag/ddxaix-console-$Tag.tgz" `
+  -OutFile "ddxaix-console-$Tag.tgz"
+```
+
+Browser: https://github.com/DDXBIZ-GA/aix-enterprise/releases → open the tag → download **`ddxaix-console-<tag>.tgz`**.
 
 Optional: clone instead of the `.tgz`:
 

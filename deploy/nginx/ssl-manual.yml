@@ -1,0 +1,6 @@
+services:
+  web-app:
+    volumes:
+      # Shared with console-server generate/upload. Console Execute sets
+      # CONSOLE_SSL_BIND to a host-absolute path (Engine bind-mount).
+      - ${CONSOLE_SSL_BIND:-../console_server/ssl}:/etc/nginx/certs:ro

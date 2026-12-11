@@ -96,74 +96,64 @@
       "Sales",
       "Sourcing"
     ],
-    "defaultLanguage": "en",
+    "default_language": "en",
     "languages": [
       {
         "code": "en",
-        "displayName": "English"
+        "display_name": "English"
       },
       {
         "code": "zh-Hans",
-        "displayName": "简体中文"
+        "display_name": "简体中文"
       },
       {
         "code": "zh-Hant",
-        "displayName": "繁體中文"
+        "display_name": "繁體中文"
       }
     ]
   },
   "llms": {
-    "providers": [
+    "providers": [],
+    "provider_presets": [
       {
-        "reference": "alicloud-default",
-        "type": "Alicloud",
+        "id": "openai",
+        "type": "OpenAI",
+        "display_name": "OpenAI",
+        "host": "https://api.openai.com/v1",
+        "env_key": "OPENAI_API_KEY",
+        "api_key": "",
+        "parameters": [],
+        "regions": []
+      },
+      {
+        "id": "azure-openai",
+        "type": "AzureOpenAI",
+        "display_name": "Azure OpenAI",
+        "host": "https://{resource}.openai.azure.com/openai/v1/",
+        "env_key": "AZURE_OPENAI_API_KEY",
+        "api_key": "",
+        "parameters": [],
+        "regions": []
+      },
+      {
+        "id": "alicloud-maas",
+        "type": "AliCloud",
+        "display_name": "Alibaba Cloud MaaS",
         "host": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
-        "presetId": "alicloud-dashscope-sg",
-        "envKey": "ALIYUN_API_KEY",
-        "endpoints": [
-          {
-            "id": "intl",
-            "label": "International",
-            "host": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
-            "hostTemplate": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
-            "params": {},
-            "locations": [],
-            "envKey": "",
-            "useSharedKey": true
-          }
-        ],
-        "models": [
-          {
-            "model": "qwen-plus",
-            "displayName": "qwen-plus",
-            "contextLength": 8000,
-            "purposes": [
-              "chat",
-              "image",
-              "video"
-            ],
-            "isActive": true,
-            "enableThinking": false,
-            "locations": [],
-            "departments": []
-          },
-          {
-            "model": "qwen3.8-omni-flash",
-            "displayName": "Qwen3.8 Omni Flash",
-            "contextLength": 8000,
-            "purposes": [
-              "chat",
-              "image",
-              "audio",
-              "video"
-            ],
-            "isActive": true,
-            "enableThinking": false,
-            "locations": [],
-            "departments": []
-          }
-        ],
-        "env_key": "ALIYUN_API_KEY"
+        "env_key": "ALIYUN_API_KEY",
+        "api_key": "",
+        "parameters": [],
+        "regions": []
+      },
+      {
+        "id": "local-llm",
+        "type": "LocalLLM",
+        "display_name": "LocalLLM",
+        "host": "http://host.docker.internal:8000/v1",
+        "env_key": "LOCAL_LLM_API_KEY",
+        "api_key": "",
+        "parameters": [],
+        "regions": []
       }
     ]
   }

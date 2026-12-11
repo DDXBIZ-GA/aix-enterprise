@@ -44,9 +44,17 @@ function Ensure-Dir([string]$p) {
 
 function New-SecretFile([string]$path) {
     if (Test-Path $path) { return }
-    $bytes = New-Object byte[] 32
-    [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
-    [Convert]::ToBase64String($bytes) | Set-Content $path -NoNewline -Encoding ascii
+    $alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789".ToCharArray()
+    $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+    $chars = New-Object char[] 32
+    $buf = New-Object byte[] 1
+    for ($i = 0; $i -lt 32; $i++) {
+        do {
+            $rng.GetBytes($buf)
+        } while ($buf[0] -ge 248) # 4 * 62; reject so modulo 62 is uniform
+        $chars[$i] = $alphabet[$buf[0] % 62]
+    }
+    (-join $chars) | Set-Content $path -NoNewline -Encoding ascii
     Write-Host "Created $(Split-Path $path -Leaf)"
 }
 
@@ -100,6 +108,29 @@ Ensure-Dir $deploy
 
 New-SecretFile (Join-Path $secrets "platform_key")
 New-SecretFile (Join-Path $secrets "encryption_key")
+New-SecretFile (Join-Path $secrets "postgres_password")
+
+# Nginx inside console-web reads this on /platform/ and sends the Bearer token.
+# The browser never stores the key. Quoted value must not contain ", \, $, or #.
+function Write-PlatformAuthConf {
+    $keyPath = Join-Path $secrets "platform_key"
+    $key = ([System.IO.File]::ReadAllText($keyPath)).Trim()
+    if (-not $key) {
+        Write-Error "platform_key is empty"
+    }
+    if ($key -match '["\\$#\s]') {
+        Write-Error "platform_key contains characters that cannot be embedded in nginx config"
+    }
+    $nginxDir = Join-Path $deploy "nginx"
+    Ensure-Dir $nginxDir
+    $authPath = Join-Path $nginxDir "platform-auth.conf"
+    $line = "proxy_set_header Authorization `"Bearer $key`";`n"
+    $utf8 = New-Object System.Text.UTF8Encoding $false
+    [System.IO.File]::WriteAllText($authPath, $line, $utf8)
+    Write-Host "Wrote deploy\nginx\platform-auth.conf"
+}
+
+Write-PlatformAuthConf
 
 @"
 DOCKER_GID=0

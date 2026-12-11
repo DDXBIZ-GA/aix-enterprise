@@ -1,0 +1,63 @@
+# Node stack: ai-worker + ai-engine (project ddx-aix-node).
+# Requires external network ddx-aix-net and a shared .env (or .env.node) with image tags.
+#
+#   docker network create ddx-aix-net 2>/dev/null || true
+#   docker compose -f docker-compose.node.yml --env-file .env up -d
+#
+# ARM64 / GB10: also -f docker-compose.node.gb10.yml for host.docker.internal.
+
+name: ddx-aix-node
+
+networks:
+  ddx-aix-net:
+    external: true
+
+services:
+  ai-engine:
+    image: ${AI_ENGINE_IMAGE}
+    container_name: ddx-aix-node-ai-engine
+    networks:
+      - ddx-aix-net
+    environment:
+      CONSOLE_URL: ${CONSOLE_URL}
+      ENGINE_REFERENCE: ${ENGINE_REFERENCE:-E1}
+      ALIYUN_API_KEY: ${ALIYUN_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      XAI_API_KEY: ${XAI_API_KEY:-}
+      LOCAL_LLM_API_KEY: ${LOCAL_LLM_API_KEY:-local-llm}
+    secrets:
+      - platform_key
+      - encryption_key
+    restart: unless-stopped
+
+  ai-worker:
+    image: ${AI_WORKER_IMAGE}
+    container_name: ddx-aix-node-ai-worker
+    networks:
+      - ddx-aix-net
+    environment:
+      CONSOLE_URL: ${CONSOLE_URL}
+      WORKER_REFERENCE: ${WORKER_REFERENCE:-W1}
+      HF_HOME: /ddxPlatform/ai_worker/cache/huggingface
+      AZURE_TENANT_ID: ${AZURE_TENANT_ID:-}
+      AZURE_CLIENT_ID: ${AZURE_CLIENT_ID:-}
+      AZURE_CLIENT_SECRET: ${AZURE_CLIENT_SECRET:-}
+      GOOGLE_CSE_ID: ${GOOGLE_CSE_ID:-}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      SEARCHAPI_IO_KEY: ${SEARCHAPI_IO_KEY:-}
+    volumes:
+      # Relative defaults for host CLI; Console Execute writes host-absolute binds.
+      - ${AI_WORKER_CACHE_BIND:-../ai_worker/cache}:/ddxPlatform/ai_worker/cache:rw
+      - ${AI_WORKER_REPO_BIND:-../ai_worker/repository}:/ddxPlatform/ai_worker/repository:rw
+      - ${AI_WORKER_OCR_BIND:-../ai_worker/ocr}:/ddxPlatform/ai_worker/ocr:rw
+    secrets:
+      - platform_key
+      - encryption_key
+    restart: unless-stopped
+
+secrets:
+  platform_key:
+    file: ${PLATFORM_KEY_BIND:-../secrets/platform_key}
+  encryption_key:
+    file: ${ENCRYPTION_KEY_BIND:-../secrets/encryption_key}

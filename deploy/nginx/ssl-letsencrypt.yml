@@ -1,0 +1,5 @@
+services:
+  web-app:
+    volumes:
+      - /etc/letsencrypt/live/${NGINX_SERVER_NAME}:/etc/nginx/certs:ro
+      - /etc/letsencrypt/archive/${NGINX_SERVER_NAME}:/etc/archive/${NGINX_SERVER_NAME}:ro

@@ -1,0 +1,12 @@
+# Optional locale overrides (base packs stay in images; revised packs on host mounts).
+# Enable after populating mounts, e.g.:
+#   ./scripts/pull-localization.sh
+#   docker compose -f docker-compose.yml -f docker-compose.locale.yml up -d
+#
+# Empty mounts hide image files — always pull or copy packs before enabling.
+# This overlay adds aix-web (web-app html) locale override after pull-localization.sh TARGETS=web.
+
+services:
+  web-app:
+    volumes:
+      - ../web_locale:/usr/share/nginx/html/localization:ro

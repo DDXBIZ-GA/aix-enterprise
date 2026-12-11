@@ -1,0 +1,8 @@
+# Obsolete for new installs — use docker-compose.console.yml (project ddx-aix-console).
+#
+# Historical note: this overlay published console ports on the main compose when
+# edge web-app was stopped. Prefer:
+#   ./build/console-bootstrap.sh --tag <tag>
+# When edge web-app is running, Execute uses console + console-behind-web overlay.
+
+services: {}

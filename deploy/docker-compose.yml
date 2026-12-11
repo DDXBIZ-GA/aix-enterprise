@@ -1,0 +1,97 @@
+# Core platform project: ddx-aix (web-app, app-server, ai-server).
+# Console → docker-compose.console.yml (ddx-aix-console)
+# DB      → docker-compose.db.yml (ddx-aix-db)
+# Node    → docker-compose.node.yml (ddx-aix-node)
+#
+# All stacks join external network ddx-aix-net.
+# Sibling host dirs: ../config, ../console_server, ../secrets, ../database, ../ai_worker.
+
+name: ddx-aix
+
+# SSL cert mounts: always pass a second file, e.g.
+#   -f docker-compose.yml -f nginx/ssl-manual.yml
+#   -f docker-compose.yml -f nginx/ssl-letsencrypt.yml
+# (Compose `include` redefining web-app fails on Compose v2.33 in console-server.)
+
+networks:
+  ddx-aix-net:
+    external: true
+
+services:
+  app-server:
+    profiles: [ "app-server" ]
+    image: ${APP_SERVER_IMAGE}
+    container_name: ddx-aix-app-server
+    networks:
+      - ddx-aix-net
+    environment:
+      CONSOLE_URL: ${CONSOLE_URL}
+      APP_SERVER_URL: ${APP_SERVER_URL}
+      CORS_EXTRA_ORIGINS: ${CORS_EXTRA_ORIGINS:-}
+      AZURE_TENANT_ID: ${AZURE_TENANT_ID:-}
+      AZURE_CLIENT_ID: ${AZURE_CLIENT_ID:-}
+      AZURE_CLIENT_SECRET: ${AZURE_CLIENT_SECRET:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      DROPBOX_KEY: ${DROPBOX_KEY:-}
+      DROPBOX_SECRET: ${DROPBOX_SECRET:-}
+      LINKEDIN_CLIENT_ID: ${LINKEDIN_CLIENT_ID:-}
+      LINKEDIN_CLIENT_SECRET: ${LINKEDIN_CLIENT_SECRET:-}
+    secrets:
+      - platform_key
+      - encryption_key
+      - postgres_password
+    restart: unless-stopped
+
+  ai-server:
+    profiles: [ "ai-server" ]
+    image: ${AI_SERVER_IMAGE}
+    container_name: ddx-aix-ai-server
+    networks:
+      - ddx-aix-net
+    environment:
+      CONSOLE_URL: ${CONSOLE_URL}
+      CORS_EXTRA_ORIGINS: ${CORS_EXTRA_ORIGINS:-}
+    secrets:
+      - platform_key
+      - encryption_key
+    restart: unless-stopped
+
+  web-app:
+    image: ${NGINX_IMAGE}
+    container_name: ddx-aix-web-app
+    networks:
+      - ddx-aix-net
+    environment:
+      # Snippet selection for edge nginx (web / console-web / …) — roles may live in other projects.
+      COMPOSE_PROFILES: ${COMPOSE_PROFILES:-}
+      NGINX_SERVER_NAME: ${NGINX_SERVER_NAME:-localhost}
+      APP_SERVER_URL: ${APP_SERVER_URL}
+      AI_SERVER_URL: ${AI_SERVER_URL}
+    ports:
+      - "443:443"
+      - "8080:8080"
+      - "5080:5080"
+      - "5084:5084"
+      - "5085:5085"
+      - "5087:5087"
+      # - "5088:5088"
+      # 7080 is owned by console-web (ddx-aix-console), not edge web-app
+      - "7443:7443"
+    volumes:
+      # Relative defaults for host CLI; Console Execute writes host-absolute
+      # NGINX_*_BIND / *_KEY_BIND into .env so the Engine can bind-mount them.
+      - ${NGINX_SNIPPETS_BIND:-./nginx/snippets}:/etc/nginx/profile-snippets:ro
+      - ${NGINX_START_BIND:-./nginx/start.sh}:/nginx-start.sh:ro
+    entrypoint: [ "/bin/sh", "/nginx-start.sh" ]
+    logging:
+      driver: local
+    restart: unless-stopped
+
+secrets:
+  platform_key:
+    file: ${PLATFORM_KEY_BIND:-../secrets/platform_key}
+  encryption_key:
+    file: ${ENCRYPTION_KEY_BIND:-../secrets/encryption_key}
+  postgres_password:
+    file: ${POSTGRES_PASSWORD_BIND:-../secrets/postgres_password}

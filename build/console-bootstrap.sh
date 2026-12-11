@@ -85,16 +85,39 @@ make_secret() {
   if [ -f "$f" ]; then
     return 0
   fi
-  if command -v openssl >/dev/null 2>&1; then
-    openssl rand -base64 32 | tr -d '\n' >"$f"
-  else
-    head -c 32 /dev/urandom | base64 | tr -d '\n' >"$f"
+  # head closes the pipe early; do not fail the script on that SIGPIPE.
+  set +o pipefail
+  LC_ALL=C tr -dc 'A-Za-z0-9' </dev/urandom | head -c 32 >"$f"
+  set -o pipefail
+  if [ "$(wc -c <"$f" | tr -d '[:space:]')" -ne 32 ]; then
+    echo "ERROR: failed to generate $(basename "$f")" >&2
+    exit 1
   fi
   echo "Created $(basename "$f")"
 }
 
 make_secret "$SECRETS/platform_key"
 make_secret "$SECRETS/encryption_key"
+make_secret "$SECRETS/postgres_password"
+
+# Nginx inside console-web reads this on /platform/ and sends the Bearer token.
+# The browser never stores the key. Quoted value must not contain ", \, $, or #.
+write_platform_auth() {
+  local key auth
+  key="$(tr -d '\r\n' < "$SECRETS/platform_key")"
+  [ -n "$key" ] || { echo "ERROR: platform_key is empty" >&2; exit 1; }
+  if printf '%s' "$key" | grep -q '["\\$#[:space:]]'; then
+    echo "ERROR: platform_key contains characters that cannot be embedded in nginx config" >&2
+    exit 1
+  fi
+  mkdir -p "$DEPLOY/nginx"
+  auth="$DEPLOY/nginx/platform-auth.conf"
+  printf 'proxy_set_header Authorization "Bearer %s";\n' "$key" >"$auth"
+  chmod 644 "$auth" || true
+  echo "Wrote deploy/nginx/platform-auth.conf"
+}
+
+write_platform_auth
 
 DOCKER_GID=0
 if [ -S /var/run/docker.sock ] && command -v stat >/dev/null 2>&1; then

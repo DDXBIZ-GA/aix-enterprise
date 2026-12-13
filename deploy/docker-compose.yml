@@ -70,14 +70,6 @@ services:
       AI_SERVER_URL: ${AI_SERVER_URL}
     ports:
       - "443:443"
-      - "8080:8080"
-      - "5080:5080"
-      - "5084:5084"
-      - "5085:5085"
-      - "5087:5087"
-      # - "5088:5088"
-      # 7080 is owned by console-web (ddx-aix-console), not edge web-app
-      - "7443:7443"
     volumes:
       # Relative defaults for host CLI; Console Execute writes host-absolute
       # NGINX_*_BIND / *_KEY_BIND into .env so the Engine can bind-mount them.

@@ -63,7 +63,7 @@ services:
     networks:
       - ddx-aix-net
     environment:
-      # Snippet selection for edge nginx (web / console-web / …) — roles may live in other projects.
+      # Snippet selection for edge nginx (web / console-setup / …) — roles may live in other projects.
       COMPOSE_PROFILES: ${COMPOSE_PROFILES:-}
       NGINX_SERVER_NAME: ${NGINX_SERVER_NAME:-localhost}
       APP_SERVER_URL: ${APP_SERVER_URL}

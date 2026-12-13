@@ -1,6 +1,6 @@
 # AiX console — first install
 
-Install **console-web** and **console-server** only. Same steps on **Windows** and **Linux (AMD64 or ARM64)**.
+Install **console-setup** and **console-server** only. Same steps on **Windows** and **Linux (AMD64 or ARM64)**.
 
 You need:
 
@@ -85,7 +85,7 @@ cd build
 
 This pulls:
 
-- `…/ddx-aix-console-web:<tag>`
+- `…/ddx-aix-console-setup:<tag>`
 - `…/ddx-aix-console-server:<tag>`
 
 and starts Docker Compose project **`ddx-aix-console`** (shared network `ddx-aix-net`).

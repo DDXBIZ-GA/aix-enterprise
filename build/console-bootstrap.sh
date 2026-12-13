@@ -65,7 +65,7 @@ console_behind_web() {
 }
 
 SERVER_IMAGE="$REGISTRY/ddx-aix-console-server:$TAG"
-WEB_IMAGE="$REGISTRY/ddx-aix-console-web:$TAG"
+SETUP_IMAGE="$REGISTRY/ddx-aix-console-setup:$TAG"
 
 [ -f "$COMPOSE" ] || { echo "ERROR: missing $COMPOSE" >&2; exit 1; }
 command -v docker >/dev/null 2>&1 || { echo "ERROR: docker not found" >&2; exit 1; }
@@ -74,7 +74,7 @@ docker compose version >/dev/null 2>&1 || { echo "ERROR: docker compose plugin n
 echo "Project:  ddx-aix-console"
 echo "Tag:      $TAG"
 echo "Server:   $SERVER_IMAGE"
-echo "Web:      $WEB_IMAGE"
+echo "Setup:      $SETUP_IMAGE"
 echo "Root:     $ROOT"
 echo
 
@@ -100,7 +100,7 @@ make_secret "$SECRETS/platform_key"
 make_secret "$SECRETS/encryption_key"
 make_secret "$SECRETS/postgres_password"
 
-# Nginx inside console-web reads this on /platform/ and sends the Bearer token.
+# Nginx inside console-setup reads this on /platform/ and sends the Bearer token.
 # The browser never stores the key. Quoted value must not contain ", \, $, or #.
 write_platform_auth() {
   local key auth
@@ -127,7 +127,7 @@ fi
 cat >"$ENV_FILE" <<EOF
 DOCKER_GID=$DOCKER_GID
 CONSOLE_SERVER_IMAGE=$SERVER_IMAGE
-CONSOLE_WEB_IMAGE=$WEB_IMAGE
+CONSOLE_SETUP_IMAGE=$SETUP_IMAGE
 EOF
 
 # Prefer network ls over inspect so a missing network never surfaces as a
@@ -138,8 +138,8 @@ if ! docker network ls --format '{{.Name}}' | grep -qx "$NETWORK_NAME"; then
 fi
 
 if [ "$SKIP_PULL" != "1" ]; then
-  echo "==> docker pull $WEB_IMAGE"
-  docker pull "$WEB_IMAGE"
+  echo "==> docker pull $SETUP_IMAGE"
+  docker pull "$SETUP_IMAGE"
   echo "==> docker pull $SERVER_IMAGE"
   docker pull "$SERVER_IMAGE"
 else

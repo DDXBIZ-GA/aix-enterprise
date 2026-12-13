@@ -3,7 +3,7 @@
   Initial console deploy (AMD64 / ARM64): require -Tag, pull GHCR images, start project ddx-aix-console.
 
 .DESCRIPTION
-  Only console-web + console-server.
+  Only console-setup + console-server.
   Creates external network ddx-aix-net when missing.
   Multi-arch GHCR images work on Windows and Linux (AMD64 or ARM64).
 
@@ -36,7 +36,7 @@ $secrets = Join-Path $root "secrets"
 $networkName = "ddx-aix-net"
 
 $serverImage = "$Registry/ddx-aix-console-server:$Tag"
-$webImage = "$Registry/ddx-aix-console-web:$Tag"
+$webImage = "$Registry/ddx-aix-console-setup:$Tag"
 
 function Ensure-Dir([string]$p) {
     if (-not (Test-Path $p)) { New-Item -ItemType Directory -Path $p -Force | Out-Null }
@@ -110,7 +110,7 @@ New-SecretFile (Join-Path $secrets "platform_key")
 New-SecretFile (Join-Path $secrets "encryption_key")
 New-SecretFile (Join-Path $secrets "postgres_password")
 
-# Nginx inside console-web reads this on /platform/ and sends the Bearer token.
+# Nginx inside console-setup reads this on /platform/ and sends the Bearer token.
 # The browser never stores the key. Quoted value must not contain ", \, $, or #.
 function Write-PlatformAuthConf {
     $keyPath = Join-Path $secrets "platform_key"

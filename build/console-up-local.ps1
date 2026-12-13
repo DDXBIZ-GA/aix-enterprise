@@ -1,23 +1,23 @@
 <#
 .SYNOPSIS
-  Start console-web and console-server from images already on this machine. Does not pull.
+  Start console-setup and console-server from images already on this machine. Does not pull.
 
 .EXAMPLE
   .\console-up-local.ps1
-  .\console-up-local.ps1 -ServerImage ddx-aix-console-server:dc1 -WebImage ddx-aix-console-web:dc1
+  .\console-up-local.ps1 -ServerImage ddx-aix-console-server:dc1 -SetupImage ddx-aix-console-setup:dc1
 #>
 param(
     [string]$ServerImage = "ddx-aix-console-server:v2026.4.0.0.rc2",
 
-    [string]$WebImage = "ddx-aix-console-web:v2026.4.0.0.rc2"
+    [string]$SetupImage = "ddx-aix-console-setup:v2026.4.0.0.rc2"
 )
 
 $ErrorActionPreference = "Stop"
 
-foreach ($image in @($ServerImage, $WebImage)) {
+foreach ($image in @($ServerImage, $SetupImage)) {
     docker image inspect $image 1>$null 2>$null
     if ($LASTEXITCODE -ne 0) {
-        Write-Error "Local image not found: $image. Build it first, or pass -ServerImage and -WebImage."
+        Write-Error "Local image not found: $image. Build it first, or pass -ServerImage and -SetupImage."
     }
 }
 
@@ -49,7 +49,7 @@ else {
 @"
 DOCKER_GID=0
 CONSOLE_SERVER_IMAGE=$ServerImage
-CONSOLE_WEB_IMAGE=$WebImage
+CONSOLE_SETUP_IMAGE=$SetupImage
 "@ | Set-Content $envFile -Encoding utf8
 
 $composeArgs = @("-f", $compose)
@@ -64,7 +64,7 @@ else {
     Write-Host "==> docker compose up (local images, host :7080 + :5088)"
 }
 Write-Host "Server: $ServerImage"
-Write-Host "Web:    $WebImage"
+Write-Host "Setup:    $SetupImage"
 
 Push-Location $deploy
 try {

@@ -10,3 +10,4 @@ database/updates/archive/*
 ai_worker/
 config/platform.json
 console_server/
+.env

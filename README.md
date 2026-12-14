@@ -27,7 +27,7 @@ curl -fsSL -o "ddxaix-console-${TAG}.tgz" \
 Optional if GitHub CLI is installed:
 
 ```bash
-gh release download v2027.1.0.0 --repo DDXBIZ-GA/aix-enterprise --pattern "ddxaix-console-*.tgz"
+gh release download ${TAG} --repo DDXBIZ-GA/aix-enterprise --pattern "ddxaix-console-*.tgz"
 ```
 
 **Windows (PowerShell)**
@@ -53,8 +53,9 @@ git clone https://github.com/DDXBIZ-GA/aix-enterprise.git /opt/ddxaix
 **Linux**
 
 ```bash
+TAG=v2027.1.0.0
 sudo mkdir -p /opt/ddxaix
-sudo tar xzf ddxaix-console-v2027.1.0.0.tgz -C /opt/ddxaix
+sudo tar xzf "ddxaix-console-${TAG}.tgz" -C /opt/ddxaix
 cd /opt/ddxaix
 ```
 
@@ -71,16 +72,18 @@ Use the **same tag** as the release (example: `v2027.1.0.0`).
 **Linux (AMD64 or ARM64)**
 
 ```bash
+TAG=v2027.1.0.0
 cd /opt/ddxaix
 chmod +x build/console-bootstrap.sh
-./build/console-bootstrap.sh --tag v2027.1.0.0
+./build/console-bootstrap.sh --tag "$TAG"
 ```
 
 **Windows**
 
 ```powershell
+$Tag = "v2027.1.0.0"
 cd build
-.\console-bootstrap.ps1 -Tag v2027.1.0.0
+.\console-bootstrap.ps1 -Tag $Tag
 ```
 
 This pulls:
@@ -112,4 +115,4 @@ API check: http://127.0.0.1:7080/console-server/healthz
 - Console only at this step — database and full stack come later via the wizard.  
 - Public images pull from **`ghcr.io/ddxbiz-ga`** (no GitHub login required when packages are public).  
 - Internal/private testing: `docker login ghcr.io`, then  
-  `./build/console-bootstrap.sh --tag v2027.1.0.0 --registry ghcr.io/ddxbizso`
+  `TAG=v2027.1.0.0 ./build/console-bootstrap.sh --tag "$TAG" --registry ghcr.io/ddxbizso`

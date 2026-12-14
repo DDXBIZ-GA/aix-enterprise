@@ -24,26 +24,10 @@ foreach ($image in @($ServerImage, $SetupImage)) {
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $deploy = Join-Path $root "deploy"
 $compose = Join-Path $deploy "docker-compose.console.yml"
-$composeBehindWeb = Join-Path $deploy "docker-compose.console-behind-web.yml"
 $envFile = Join-Path $deploy ".env.console"
 
 if (-not (Test-Path $compose)) {
     Write-Error "Missing $compose"
-}
-
-$behindWeb = $false
-$webApp = @(
-    docker ps --filter "name=ddx-aix-web-app" --filter "status=running" --format "{{.Names}}" 2>$null
-)
-if ($webApp | Where-Object { $_ -eq "ddx-aix-web-app" }) {
-    $behindWeb = $true
-}
-else {
-    $portLines = @(docker ps --format "{{.Names}} {{.Ports}}" 2>$null)
-    foreach ($line in $portLines) {
-        if ($line -match '(^|\s)ddx-aix-console-server(\s|$)') { continue }
-        if ($line -match ':5088->') { $behindWeb = $true }
-    }
 }
 
 @"
@@ -53,16 +37,7 @@ CONSOLE_SETUP_IMAGE=$SetupImage
 "@ | Set-Content $envFile -Encoding utf8
 
 $composeArgs = @("-f", $compose)
-if ($behindWeb) {
-    if (-not (Test-Path $composeBehindWeb)) {
-        Write-Error "Host :5088 is already in use (edge web-app), but missing overlay: $composeBehindWeb"
-    }
-    $composeArgs += @("-f", $composeBehindWeb)
-    Write-Host "==> docker compose up (local images, console behind web-app)"
-}
-else {
-    Write-Host "==> docker compose up (local images, host :7080 + :5088)"
-}
+Write-Host "==> docker compose up (local images, console-setup :7080)"
 Write-Host "Server: $ServerImage"
 Write-Host "Setup:    $SetupImage"
 

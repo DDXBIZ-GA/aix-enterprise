@@ -30,7 +30,6 @@ $ErrorActionPreference = "Stop"
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $deploy = Join-Path $root "deploy"
 $compose = Join-Path $deploy "docker-compose.console.yml"
-$composeBehindWeb = Join-Path $deploy "docker-compose.console-behind-web.yml"
 $envFile = Join-Path $deploy ".env.console"
 $secrets = Join-Path $root "secrets"
 $networkName = "ddx-aix-net"
@@ -73,23 +72,6 @@ function Ensure-AixNetwork {
     }
 }
 
-function Test-ConsoleBehindWeb {
-    # Edge web-app (or anything else) already owns host :5088 — do not publish it
-    # from console-server. Overlay clears console-server ports; Docker DNS remains.
-    $webApp = @(
-        docker ps --filter "name=ddx-aix-web-app" --filter "status=running" --format "{{.Names}}" 2>$null
-    )
-    if ($webApp | Where-Object { $_ -eq "ddx-aix-web-app" }) {
-        return $true
-    }
-    $portLines = @(docker ps --format "{{.Names}} {{.Ports}}" 2>$null)
-    foreach ($line in $portLines) {
-        if ($line -match '(^|\s)ddx-aix-console-server(\s|$)') { continue }
-        if ($line -match ':5088->') { return $true }
-    }
-    return $false
-}
-
 if (-not (Test-Path $compose)) {
     Write-Error "Missing $compose"
 }
@@ -110,7 +92,7 @@ New-SecretFile (Join-Path $secrets "platform_key")
 New-SecretFile (Join-Path $secrets "encryption_key")
 New-SecretFile (Join-Path $secrets "postgres_password")
 
-# Nginx inside console-setup reads this on /platform/ and sends the Bearer token.
+# Nginx inside console-setup reads this on /console-server/ and sends the Bearer token.
 # The browser never stores the key. Quoted value must not contain ", \, $, or #.
 function Write-PlatformAuthConf {
     $keyPath = Join-Path $secrets "platform_key"
@@ -153,18 +135,8 @@ else {
     Write-Host "==> SkipPull - using images already on this machine"
 }
 
-$behindWeb = Test-ConsoleBehindWeb
 $composeArgs = @("-f", $compose)
-if ($behindWeb) {
-    if (-not (Test-Path $composeBehindWeb)) {
-        Write-Error "Host :5088 is already in use (edge web-app), but missing overlay: $composeBehindWeb"
-    }
-    $composeArgs += @("-f", $composeBehindWeb)
-    Write-Host "==> docker compose up (console behind web-app; host :5088 stays on nginx)"
-}
-else {
-    Write-Host "==> docker compose up (console only; host :7080 + :5088)"
-}
+Write-Host "==> docker compose up (console-setup :7080; console-server on ddx-aix-net)"
 
 Push-Location $deploy
 try {
@@ -190,9 +162,4 @@ else {
 docker ps --filter "name=ddx-aix-console" --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 Write-Host ""
 Write-Host "Open http://127.0.0.1:7080  (setup wizard)"
-if ($behindWeb) {
-    Write-Host "API  https://127.0.0.1:5088/healthz  (via edge nginx; console-server has no host :5088)"
-}
-else {
-    Write-Host "API  http://127.0.0.1:5088/healthz"
-}
+Write-Host "API  http://127.0.0.1:7080/console-server/healthz"

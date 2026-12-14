@@ -103,7 +103,7 @@ Then:
 2. Set **Packages** to the **same tag**  
 3. **Generate / Execute** to bring up the rest of the platform  
 
-API check: http://127.0.0.1:5088/healthz  
+API check: http://127.0.0.1:7080/console-server/healthz  
 
 ---
 

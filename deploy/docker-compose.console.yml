@@ -8,10 +8,7 @@
 #
 # Linux host ownership for uid 10001: scripts/prepare-console-host.sh
 # (bootstrap.sh runs it when possible).
-#
-# When edge web-app also runs (full Execute), apply:
-#   -f docker-compose.console.yml -f docker-compose.console-behind-web.yml
-# so host :5088 moves to web-app. console-setup keeps host :7080.
+# console-server listens on 5088 inside ddx-aix-net. console-setup publishes :7080.
 
 name: ddx-aix-console
 
@@ -34,8 +31,6 @@ services:
       DDX_ENCRYPTION_KEY_FILE: /ddxPlatform/secrets/encryption_key
     group_add:
       - "${DOCKER_GID:-0}"
-    ports:
-      - "5088:5088"
     volumes:
       - ${CONFIG_BIND:-../config}:/ddxPlatform/config:rw
       - ${CONSOLE_SERVER_BIND:-../console_server}:/ddxPlatform/console_server:rw

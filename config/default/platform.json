@@ -113,7 +113,47 @@
     ]
   },
   "llms": {
-    "providers": [],
+    "providers": [
+      {
+        "reference": "alicloud-default",
+        "type": "AliCloud",
+        "preset_id": "alicloud-maas",
+        "host": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+        "endpoints": [],
+        "models": [
+          {
+            "model": "qwen3.7-plus",
+            "display_name": "Qwen 3.7 Plus",
+            "context_length": 8000,
+            "purposes": [
+              "chat",
+              "image",
+              "video"
+            ],
+            "is_active": true,
+            "enable_thinking": false,
+            "locations": [],
+            "departments": []
+          },
+          {
+            "model": "qwen3.8-omni-flash",
+            "display_name": "Qwen3.8 Omni Flash",
+            "context_length": 8000,
+            "purposes": [
+              "chat",
+              "image",
+              "audio",
+              "video"
+            ],
+            "is_active": true,
+            "enable_thinking": false,
+            "locations": [],
+            "departments": []
+          }
+        ],
+        "env_key": "ALIYUN_API_KEY"
+      }
+    ],
     "provider_presets": [
       {
         "id": "openai",

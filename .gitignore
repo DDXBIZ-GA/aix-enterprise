@@ -11,3 +11,7 @@ ai_worker/
 config/platform.json
 console_server/
 .env
+ddxaix-console-*.tgz
+build/console-up-local.ps1
+package-console.ps1
+package-console.sh

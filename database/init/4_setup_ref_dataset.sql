@@ -50,7 +50,7 @@ BEGIN
     ----------------------------------------------------
     v_table:= 'App_Setting';
     v_name:=  'knowledge_base_image_model';
-    v_value:=  'qwen-vl-plus';
+    v_value:=  NULL;
     v_options:=  NULL;
 
     INSERT INTO app_setting(name, value, options, created_by, updated_by)
@@ -71,8 +71,8 @@ BEGIN
 	    RAISE NOTICE 'Created % Record: name=%',v_table, v_name;
 
     v_table:= 'App_Setting';
-    v_name:=  'kBase_Text_Model';
-    v_value:=  'qwen-plus';
+    v_name:=  'knowledge_base_text_model';
+    v_value:=  NULL;
     v_options:=  NULL;
 
     INSERT INTO app_setting(name, value, options, created_by, updated_by)
@@ -82,7 +82,7 @@ BEGIN
 	    RAISE NOTICE 'Created % Record: name=%',v_table, v_name;
 
     v_table:= 'App_Setting';
-    v_name:=  'kBase_Text_Prompt';
+    v_name:=  'knowledge_base_text_prompt';
     v_value:=  'RAG KB Text';
     v_options:=  NULL;
 

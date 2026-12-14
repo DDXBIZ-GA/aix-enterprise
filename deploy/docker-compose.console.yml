@@ -1,6 +1,5 @@
 # Console-only (project name: ddx-aix-console). Used by:
-#   Windows:  .\build\console-bootstrap.ps1 -Tag v2027.1.0.0
-#   Linux:    ./build/console-bootstrap.sh --tag v2027.1.0.0
+#   Linux:    sudo bash build/console-bootstrap.sh --tag v2027.1.0.0
 #
 # Requires external network ddx-aix-net (bootstrap scripts create it).
 # Relative mounts → install root (Desktop repo or /opt/ddxaix).

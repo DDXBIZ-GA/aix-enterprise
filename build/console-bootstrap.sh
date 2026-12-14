@@ -8,7 +8,7 @@
 #
 # Creates external network ddx-aix-net when missing.
 # After up, prunes dangling (<none>) images unless --skip-prune.
-# Multi-arch GHCR images - same command on Windows and Linux (AMD64 or ARM64).
+# Multi-arch GHCR images - same command on Linux AMD64 or ARM64.
 set -euo pipefail
 
 TAG=""
@@ -117,8 +117,7 @@ CONSOLE_SERVER_IMAGE=$SERVER_IMAGE
 CONSOLE_SETUP_IMAGE=$SETUP_IMAGE
 EOF
 
-# Prefer network ls over inspect so a missing network never surfaces as a
-# hard failure (matches console-bootstrap.ps1).
+# Prefer network ls over inspect so a missing network never surfaces as a hard failure.
 if ! docker network ls --format '{{.Name}}' | grep -qx "$NETWORK_NAME"; then
   echo "==> docker network create $NETWORK_NAME"
   docker network create "$NETWORK_NAME" >/dev/null
@@ -160,7 +159,7 @@ fi
 docker ps --filter "name=ddx-aix-console" --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 echo
 echo "Open http://127.0.0.1:7080  (setup wizard)"
-echo "API  http://127.0.0.1:7080/console-server/healthz"
+echo "API  http://127.0.0.1:7080/console-server/health"
 HOST_IP="$(hostname -I 2>/dev/null | awk '{print $1}' || true)"
 if [ -n "${HOST_IP:-}" ]; then
   echo "LAN  http://${HOST_IP}:7080"

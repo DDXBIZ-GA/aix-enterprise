@@ -8,111 +8,66 @@ You need:
 - Network access to GitHub (download package) and GHCR (pull images)
 - No GitHub account required for a public release
 
+Set the tag once, to the release you are installing. The download, the archive name, and bootstrap all use that value. Example below is `v2026.4.0.0.rc2`.
+
 ---
 
-## 1. Get the package
+## Linux
 
-**Recommended — download the release `.tgz`**
-
-Replace `v2027.1.0.0` with your release tag. Asset name: `ddxaix-console-<tag>.tgz`.
-
-**Linux (use `curl`)**
+Run this as the account that will use the console (for example `ddxadmin`). `$HOME` is where the archive is saved. `$USER` becomes the owner of `/opt/ddxaix`.
 
 ```bash
-TAG=v2027.1.0.0
-curl -fsSL -o "ddxaix-console-${TAG}.tgz" \
+TAG=v2026.4.0.0.rc2
+cd ~
+curl -fL -o "ddxaix-console-${TAG}.tgz" \
   "https://github.com/DDXBIZ-GA/aix-enterprise/releases/download/${TAG}/ddxaix-console-${TAG}.tgz"
-```
-
-Optional if GitHub CLI is installed:
-
-```bash
-gh release download ${TAG} --repo DDXBIZ-GA/aix-enterprise --pattern "ddxaix-console-*.tgz"
-```
-
-**Windows (PowerShell)**
-
-```powershell
-$Tag = "v2027.1.0.0"
-Invoke-WebRequest -Uri "https://github.com/DDXBIZ-GA/aix-enterprise/releases/download/$Tag/ddxaix-console-$Tag.tgz" `
-  -OutFile "ddxaix-console-$Tag.tgz"
-```
-
-Browser: https://github.com/DDXBIZ-GA/aix-enterprise/releases → open the tag → download **`ddxaix-console-<tag>.tgz`**.
-
-Optional: clone instead of the `.tgz`:
-
-```bash
-git clone https://github.com/DDXBIZ-GA/aix-enterprise.git /opt/ddxaix
-```
-
----
-
-## 2. Unpack (if you downloaded the `.tgz`)
-
-**Linux**
-
-```bash
-TAG=v2027.1.0.0
 sudo mkdir -p /opt/ddxaix
-sudo tar xzf "ddxaix-console-${TAG}.tgz" -C /opt/ddxaix
-cd /opt/ddxaix
-```
-
-**Windows**
-
-Extract the `.tgz` to a folder (e.g. `C:\ddxaix`), then open PowerShell in that folder.
-
----
-
-## 3. Start the console
-
-Use the **same tag** as the release (example: `v2027.1.0.0`).
-
-**Linux (AMD64 or ARM64)**
-
-```bash
-TAG=v2027.1.0.0
+sudo tar xzf "$HOME/ddxaix-console-${TAG}.tgz" -C /opt/ddxaix
+sudo chown -R "$USER:$USER" /opt/ddxaix
 cd /opt/ddxaix
 chmod +x build/console-bootstrap.sh
 ./build/console-bootstrap.sh --tag "$TAG"
 ```
 
-**Windows**
+`tar` reads `"$HOME/ddxaix-console-${TAG}.tgz"`. With the example tag that path is `/home/<you>/ddxaix-console-v2026.4.0.0.rc2.tgz`.
 
-```powershell
-$Tag = "v2027.1.0.0"
-cd build
-.\console-bootstrap.ps1 -Tag $Tag
-```
-
-This pulls:
-
-- `…/ddx-aix-console-setup:<tag>`
-- `…/ddx-aix-console-server:<tag>`
-
-and starts Docker Compose project **`ddx-aix-console`** (shared network `ddx-aix-net`).
+This pulls `ddx-aix-console-setup` and `ddx-aix-console-server` for that tag and starts Compose project **`ddx-aix-console`** (network `ddx-aix-net`).
 
 ---
 
-## 4. Open the UI
+## Windows
 
-- Local: http://127.0.0.1:7080  
-- Remote server: `http://<server-ip>:7080`  
+```powershell
+$Tag = "v2026.4.0.0.rc2"
+$Dest = "C:\ddxaix"
+New-Item -ItemType Directory -Force -Path $Dest | Out-Null
+Invoke-WebRequest -Uri "https://github.com/DDXBIZ-GA/aix-enterprise/releases/download/$Tag/ddxaix-console-$Tag.tgz" `
+  -OutFile "$env:USERPROFILE\ddxaix-console-$Tag.tgz"
+tar -xzf "$env:USERPROFILE\ddxaix-console-$Tag.tgz" -C $Dest
+Set-Location $Dest
+.\build\console-bootstrap.ps1 -Tag $Tag
+```
+
+---
+
+## Open the UI
+
+- On the machine itself: http://127.0.0.1:7080
+- From another computer: `http://<server-ip>:7080`
 
 Then:
 
-1. Complete the Setup wizard  
-2. Set **Packages** to the **same tag**  
-3. **Generate / Execute** to bring up the rest of the platform  
+1. Complete the Setup wizard
+2. Set **Packages** to the same tag
+3. **Generate / Execute** to bring up the rest of the platform
 
-API check: http://127.0.0.1:7080/console-server/healthz  
+API check: http://127.0.0.1:7080/console-server/healthz
 
 ---
 
 ## Notes
 
-- Console only at this step — database and full stack come later via the wizard.  
-- Public images pull from **`ghcr.io/ddxbiz-ga`** (no GitHub login required when packages are public).  
-- Internal/private testing: `docker login ghcr.io`, then  
-  `TAG=v2027.1.0.0 ./build/console-bootstrap.sh --tag "$TAG" --registry ghcr.io/ddxbizso`
+- This step starts the console only. The database and the rest of the platform come from the wizard.
+- Public images pull from **`ghcr.io/ddxbiz-ga`**. No GitHub login when the packages are public.
+- Private registry: `docker login ghcr.io`, then add `--registry ghcr.io/ddxbizso` to the same bootstrap command. Do not set `TAG` again.
+- Release page: https://github.com/DDXBIZ-GA/aix-enterprise/releases

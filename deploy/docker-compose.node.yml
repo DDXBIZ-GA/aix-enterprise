@@ -51,12 +51,10 @@ services:
       GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
       SEARCHAPI_IO_KEY: ${SEARCHAPI_IO_KEY:-}
     volumes:
-      # Relative defaults for host CLI; Console Execute writes host-absolute binds.
       - ${AI_WORKER_CACHE_BIND:-../ai_worker/cache}:/ddxPlatform/ai_worker/cache:rw
       - ${AI_WORKER_REPO_BIND:-../ai_worker/repository}:/ddxPlatform/ai_worker/repository:rw
       - ${AI_WORKER_OCR_BIND:-../ai_worker/ocr}:/ddxPlatform/ai_worker/ocr:rw
-      # Fixed path so project files can be uploaded on the VM at /project.
-      - /project:/project:rw
+      - ${AI_WORKER_PROJECT_BIND:-/project}:/project:rw
     secrets:
       - platform_key
       - encryption_key

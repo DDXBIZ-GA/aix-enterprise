@@ -68,7 +68,8 @@ BEGIN
     (param_id_12, user_id, tool_id, 12, FALSE, 'project', 'Project, warehouse, workspace, or cloud project identifier.', 'str', NULL, NULL, TRUE, user_id, user_id),
     (param_id_13, user_id, tool_id, 13, FALSE, 'endpoint', 'Optional endpoint URL or HTTP path for supported database platforms.', 'str', NULL, NULL, TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: AddRecordID
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'AddRecordID') THEN
@@ -103,48 +104,8 @@ BEGIN
     (param_id_7, user_id, tool_id, 7, FALSE, 'order_by', 'The columns to order the data by.', 'column_list', NULL, NULL, FALSE, user_id, user_id),
     (param_id_8, user_id, tool_id, 8, FALSE, 'sort_output', 'Whether to sort the output dataset by the order_by columns.', 'bool', NULL, FALSE, FALSE, user_id, user_id);
 
----------------------------------
-    -- TOOL NAME: AIImageFusion
+
     ---------------------------------
-    IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'AIImageFusion') THEN
-        SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'AIImageFusion';
-        UPDATE public.smartflow_tool SET action = 'ai', content = 'image', name = 'aiImageFusion', description = 'Fuse or edit images from a multi-source file-list using Qwen and return file_bytes for SaveFileOutput or SaveToOneDrive.', output_suffix = NULL WHERE tool = 'AIImageFusion';
-        RAISE NOTICE 'Existing Tool [%]: id=%','AIImageFusion', tool_id;
-        DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
-    ELSE
-        tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'ai', 'image', 'AIImageFusion', 'aiImageFusion', 'Fuse or edit images from a multi-source file-list using Qwen and return file_bytes for SaveFileOutput or SaveToOneDrive.', 'active', NULL, False, False, user_id, user_id);
-        RAISE NOTICE 'New Tool [%]: id=%','AIImageFusion', tool_id;
-    END IF;
-
-    param_id_1 := uuid_generate_v7();
-    param_id_2 := uuid_generate_v7();
-    param_id_3 := uuid_generate_v7();
-    param_id_4 := uuid_generate_v7();
-    param_id_5 := uuid_generate_v7();
-    param_id_6 := uuid_generate_v7();
-    param_id_7 := uuid_generate_v7();
-    param_id_8 := uuid_generate_v7();
-    param_id_9 := uuid_generate_v7();
-    param_id_10 := uuid_generate_v7();
-    param_id_11 := uuid_generate_v7();
-
-    INSERT INTO public.smartflow_tool_param (id, user_id, smartflow_tool_id, seq_no, is_required, name, description, type, options, default_value, allow_variable, created_by, updated_by)
-    VALUES
-    (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'File-list dataset of input images (1–5) from ListOneDriveFiles, ListSharePointFiles, ListLocalFiles, or ListDropboxFiles.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
-    (param_id_2, user_id, tool_id, 2, FALSE, 'extensions', 'The extensions of the input image files.', 'multi_dropdown', '[".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff", ".webp"]', '[".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff", ".webp"]', FALSE, user_id, user_id),
-    (param_id_3, user_id, tool_id, 3, FALSE, 'filename', 'Filter input files by filename. Exact name or wildcard pattern.', 'str', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_4, user_id, tool_id, 4, FALSE, 'max_files', 'Maximum number of input images (capped at 5).', 'int', NULL, 5, FALSE, user_id, user_id),
-    (param_id_5, user_id, tool_id, 5, TRUE, 'prompt', 'Instructions describing how the images should be fused or edited.', 'prompt', NULL, NULL, FALSE, user_id, user_id),
-    (param_id_6, user_id, tool_id, 6, FALSE, 'negative_prompt', 'Content that should not appear in the output image.', 'str', NULL, 'text, words, letters, numbers, captions, labels, logos, watermark, subtitles, typography, characters', TRUE, user_id, user_id),
-    (param_id_7, user_id, tool_id, 7, FALSE, 'model', 'Image edit/fusion model (default: qwen-image-edit-plus).', 'image_model', NULL, 'qwen-image-edit-plus', FALSE, user_id, user_id),
-    (param_id_8, user_id, tool_id, 8, FALSE, 'size', 'Output image size.', 'dropdown', '["1024*1024", "1328*1328", "1664*928", "1472*1140", "1140*1472", "928*1664"]', '1024*1024', FALSE, user_id, user_id),
-    (param_id_9, user_id, tool_id, 9, FALSE, 'no_of_image', 'Number of output images to generate.', 'int', NULL, 1, FALSE, user_id, user_id),
-    (param_id_10, user_id, tool_id, 10, FALSE, 'filename_out', 'Optional output filename stem or full name for generated images.', 'str', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_11, user_id, tool_id, 11, FALSE, 'output_format', 'Output image format written on file_bytes rows.', 'dropdown', '["png", "jpg", "webp"]', 'png', FALSE, user_id, user_id);
-
----------------------------------
     -- TOOL NAME: AiLlmQuery
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'AiLlmQuery') THEN
@@ -175,7 +136,8 @@ BEGIN
     (param_id_5, user_id, tool_id, 5, FALSE, 'result_column', 'output field name used to store the generated result when merging back into the dataset', 'str', NULL, 'result', TRUE, user_id, user_id),
     (param_id_6, user_id, tool_id, 6, FALSE, 'data2', 'optional secondary data used to provide additional context in the prompt', 'step_output', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: AppendColumns
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'AppendColumns') THEN
@@ -198,7 +160,8 @@ BEGIN
     (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Primary dataset whose rows and existing columns are preserved.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, TRUE, 'data2', 'Secondary dataset whose columns are appended by row position.', 'step_output', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: AppendRows
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'AppendRows') THEN
@@ -221,7 +184,8 @@ BEGIN
     (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Primary dataset whose schema will be preserved.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, TRUE, 'data2', 'Secondary dataset whose rows will be appended using only columns from the primary dataset.', 'step_output', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ApplyFormula
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ApplyFormula') THEN
@@ -244,7 +208,8 @@ BEGIN
     (param_id_1, user_id, tool_id, 1, FALSE, 'data', 'Dataset to be used within this tool as input.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, TRUE, 'formula', 'Formula expression used to compute the new column value.', 'formula_table', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: AskAssistant
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'AskAssistant') THEN
@@ -269,7 +234,8 @@ BEGIN
     (param_id_2, user_id, tool_id, 2, TRUE, 'model', 'The model to use for the assistant.', 'model', NULL, NULL, FALSE, user_id, user_id),
     (param_id_3, user_id, tool_id, 3, TRUE, 'query', 'The question to ask the assistant.', 'str', NULL, NULL, TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: Block
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'Block') THEN
@@ -287,7 +253,9 @@ BEGIN
 
     -- (no smartflow_tool_param rows for this tool)
 
----------------------------------
+
+
+    ---------------------------------
     -- TOOL NAME: BlockUntilDone
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'BlockUntilDone') THEN
@@ -308,7 +276,8 @@ BEGIN
     VALUES
     (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Dataset to pass through without modification.', 'step_output', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: CallRestApi
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CallRestApi') THEN
@@ -353,7 +322,8 @@ BEGIN
     (param_id_12, user_id, tool_id, 12, FALSE, 'timeout', 'Request timeout in seconds.', 'int', NULL, 60, TRUE, user_id, user_id),
     (param_id_13, user_id, tool_id, 13, FALSE, 'verify_ssl', 'Whether to verify SSL certificates.', 'bool', NULL, TRUE, TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: CleanText
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CleanText') THEN
@@ -390,7 +360,8 @@ BEGIN
     (param_id_8, user_id, tool_id, 8, FALSE, 'remove_punctuation', 'Whether to remove the punctuation.', 'bool', NULL, FALSE, FALSE, user_id, user_id),
     (param_id_9, user_id, tool_id, 9, FALSE, 'remove_special_chars', 'Whether to remove the special characters.', 'bool', NULL, FALSE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: CompareDocument
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CompareDocument') THEN
@@ -427,7 +398,8 @@ BEGIN
     (param_id_8, user_id, tool_id, 8, FALSE, 'same_course_only', 'Whether similarity comparison should only compare documents from the same course.', 'bool', NULL, TRUE, FALSE, user_id, user_id),
     (param_id_9, user_id, tool_id, 9, FALSE, 'similarity_threshold', 'Similarity percentage threshold used to flag high similarity between documents.', 'number', NULL, 70, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ComposeDocX
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ComposeDocX') THEN
@@ -452,7 +424,8 @@ BEGIN
     (param_id_2, user_id, tool_id, 2, TRUE, 'template_input', 'Template dataset row containing file_path for the DOCX template.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
     (param_id_3, user_id, tool_id, 3, FALSE, 'group_by', 'Optional dataset column used to group rows into one output file per group.', 'column', NULL, NULL, TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ComposeExcel
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ComposeExcel') THEN
@@ -479,7 +452,8 @@ BEGIN
     (param_id_3, user_id, tool_id, 3, FALSE, 'data_sheet_names', 'Optional sheet tab names aligned with data[] indices. Defaults to data_1, data_2, ...', 'list', NULL, NULL, FALSE, user_id, user_id),
     (param_id_4, user_id, tool_id, 4, FALSE, 'infer_types', 'When true, coerce string numeric and datetime columns on upstream data[] before writing Excel cells. Default false.', 'bool', NULL, FALSE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ComposeHTML
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ComposeHTML') THEN
@@ -508,7 +482,8 @@ BEGIN
     (param_id_4, user_id, tool_id, 4, FALSE, 'output_format', 'Output format for the composed file.', 'dropdown', '["html", "txt", "md"]', 'html', FALSE, user_id, user_id),
     (param_id_5, user_id, tool_id, 5, FALSE, 'encoding', 'Text encoding used when reading the template file.', 'dropdown', '["Auto", "UTF-8", "ANSI", "Unicode", "Latin-1", "ASCII", "GBK", "GB2312", "Big5", "UTF-8 with BOM"]', 'Auto', FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ComposePPTX
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ComposePPTX') THEN
@@ -533,7 +508,8 @@ BEGIN
     (param_id_2, user_id, tool_id, 2, TRUE, 'pptxschema', 'PPTXSchema JSON deck plan: presentation and slides[] with inline slide data.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
     (param_id_3, user_id, tool_id, 3, FALSE, 'template_input', 'Optional template dataset row containing file_path for the PPTX theme. Template mapping is auto-derived from this input.', 'step_output', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ConvertAYXtoAIX
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ConvertAYXtoAIX') THEN
@@ -564,7 +540,8 @@ BEGIN
     (param_id_5, user_id, tool_id, 5, FALSE, 'apply_batch_ref', 'When true, generate/apply batch_ref prefix on smartflow and pipeline names.', 'bool', NULL, TRUE, FALSE, user_id, user_id),
     (param_id_6, user_id, tool_id, 6, FALSE, 'batch_ref', 'Batch reference prefixed to smartflow/pipeline names. Auto-generated 5-char hex when empty and apply_batch_ref is true.', 'str', NULL, NULL, TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ConvertDocumentToImage
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ConvertDocumentToImage') THEN
@@ -589,7 +566,8 @@ BEGIN
     (param_id_2, user_id, tool_id, 2, FALSE, 'extensions', 'The extensions of the documents to convert.', 'multi_dropdown', '[".pdf", ".png", ".jpg", ".jpeg"]', '[".pdf", ".png", ".jpg", ".jpeg"]', FALSE, user_id, user_id),
     (param_id_3, user_id, tool_id, 3, FALSE, 'filename', 'Filter input files by filename. Exact name or wildcard pattern (for example *_report*).', 'str', NULL, NULL, TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: CreateDropboxConnection
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CreateDropboxConnection') THEN
@@ -622,7 +600,8 @@ BEGIN
     (param_id_6, user_id, tool_id, 6, FALSE, 'account_id', 'Optional Dropbox account identifier.', 'str', NULL, NULL, TRUE, user_id, user_id),
     (param_id_7, user_id, tool_id, 7, FALSE, 'app_key', 'Optional Dropbox app key associated with the token.', 'str', NULL, NULL, TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: CreateJsonInput
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CreateJsonInput') THEN
@@ -643,7 +622,8 @@ BEGIN
     VALUES
     (param_id_1, user_id, tool_id, 1, TRUE, 'json_input', 'The JSON to be used within this tool as input.', 'json_input', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: CreateProject
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CreateProject') THEN
@@ -670,7 +650,8 @@ BEGIN
     (param_id_3, user_id, tool_id, 3, FALSE, 'project_folder', 'The main folder path of the project to create.', 'str', NULL, 'c:\projects', TRUE, user_id, user_id),
     (param_id_4, user_id, tool_id, 4, FALSE, 'project_source', 'The storage source for the project folder.', 'dropdown', '["local_network"]', 'local_network', TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: CrossJoin
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CrossJoin') THEN
@@ -693,7 +674,8 @@ BEGIN
     (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'First dataset to be joined.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, TRUE, 'data2', 'Second dataset to be joined.', 'step_output', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: CrossTabData
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CrossTabData') THEN
@@ -724,7 +706,8 @@ BEGIN
     (param_id_5, user_id, tool_id, 5, TRUE, 'method', 'The method to aggregate.', 'multi_dropdown', '["sum", "average", "concat", "count", "count_null", "count_distinct", "count_distinct_non_null", "percent_row", "percent_column", "total_column", "total_row"]', '["sum"]', TRUE, user_id, user_id),
     (param_id_6, user_id, tool_id, 6, FALSE, 'concat_separator', 'The separator to use for the concatenated values. Blank means no separator.', 'str', NULL, ',', FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: DescribeImage
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'DescribeImage') THEN
@@ -757,7 +740,8 @@ BEGIN
     (param_id_6, user_id, tool_id, 6, FALSE, 'model', 'Vision LLM model used to describe each image.', 'image_model', NULL, 'qwen-vl-max', FALSE, user_id, user_id),
     (param_id_7, user_id, tool_id, 7, FALSE, 'result_column', 'Output column name for the LLM description.', 'str', NULL, 'image_description', TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: Download
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'Download') THEN
@@ -802,7 +786,8 @@ BEGIN
     (param_id_12, user_id, tool_id, 12, FALSE, 'api_key', 'API key value when auth_type is api_key.', 'str', NULL, NULL, FALSE, user_id, user_id),
     (param_id_13, user_id, tool_id, 13, FALSE, 'api_key_header', 'Header name for the API key when auth_type is api_key.', 'str', NULL, 'x-api-key', FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: DynamicApplyFormula
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'DynamicApplyFormula') THEN
@@ -835,7 +820,8 @@ BEGIN
     (param_id_6, user_id, tool_id, 6, FALSE, 'status_column', 'Optional column in data2 with enabled/disabled rule status.', 'str', NULL, NULL, FALSE, user_id, user_id),
     (param_id_7, user_id, tool_id, 7, FALSE, 'field_prefix', 'Prefix for generated target field names when field_column is missing or empty.', 'str', NULL, 'ofld_', FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: DynamicRenameColumn
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'DynamicRenameColumn') THEN
@@ -870,7 +856,8 @@ BEGIN
     (param_id_7, user_id, tool_id, 7, FALSE, 'include_unknown_fields', 'Rename columns not explicitly listed in fields.', 'bool', NULL, FALSE, FALSE, user_id, user_id),
     (param_id_8, user_id, tool_id, 8, FALSE, 'on_unmapped', 'Behavior when a selected column has no rename mapping.', 'dropdown', '["ignore", "error"]', 'ignore', FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: DynamicReplace
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'DynamicReplace') THEN
@@ -897,7 +884,8 @@ BEGIN
     (param_id_3, user_id, tool_id, 3, FALSE, 'find', 'Substring in the template to replace with the runtime value.', 'str', NULL, NULL, FALSE, user_id, user_id),
     (param_id_4, user_id, tool_id, 4, FALSE, 'output_field', 'Name of the output field containing the resolved string.', 'str', NULL, 'result', FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: DynamicSelectColumn
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'DynamicSelectColumn') THEN
@@ -920,7 +908,8 @@ BEGIN
     (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Dataset to be used within this tool as input.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, TRUE, 'select_expr', 'Boolean expression used to decide which columns are kept.', 'expression', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: DynamicSelectFromList
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'DynamicSelectFromList') THEN
@@ -949,7 +938,8 @@ BEGIN
     (param_id_4, user_id, tool_id, 4, FALSE, 'preserve_order', 'Whether output column order follows the primary data or the field list.', 'dropdown', '["data", "list"]', 'data', FALSE, user_id, user_id),
     (param_id_5, user_id, tool_id, 5, FALSE, 'on_missing', 'Behavior when a field list name is not present in data.', 'dropdown', '["ignore", "error"]', 'ignore', FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: DynamicSQL
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'DynamicSQL') THEN
@@ -984,7 +974,8 @@ BEGIN
     (param_id_7, user_id, tool_id, 7, FALSE, 'limit', 'Optional row limit applied to each generated SQL query.', 'int', NULL, NULL, FALSE, user_id, user_id),
     (param_id_8, user_id, tool_id, 8, FALSE, 'error_behaviour', 'Whether a failed input row stops execution or is skipped with a warning.', 'dropdown', '["Error", "Warning"]', 'Error', FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ExtractApiResult
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ExtractApiResult') THEN
@@ -1007,7 +998,8 @@ BEGIN
     (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'API response data to extract from.', 'step_output', NULL, NULL, TRUE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, FALSE, 'result_path', 'Dot path to the nested result such as data.items or records.', 'str', NULL, NULL, TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ExtractContent2Text
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ExtractContent2Text') THEN
@@ -1038,7 +1030,8 @@ BEGIN
     (param_id_5, user_id, tool_id, 5, TRUE, 'content_list_by_page', 'If True, return extracted content page by page as [{page, text}, ...]. If False, return one combined text block.', 'bool', NULL, FALSE, FALSE, user_id, user_id),
     (param_id_6, user_id, tool_id, 6, FALSE, 'result_column', 'Output column name used to store the extracted text result.', 'column', NULL, 'xdoc_content_result', TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ExtractWebContent
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ExtractWebContent') THEN
@@ -1065,7 +1058,8 @@ BEGIN
     (param_id_3, user_id, tool_id, 3, FALSE, 'level', 'single page or multiple pages', 'dropdown', '["single", "pages"]', 'single', FALSE, user_id, user_id),
     (param_id_4, user_id, tool_id, 4, FALSE, 'max_pages', '20 pages max.', 'int', NULL, 20, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: FieldInfo
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'FieldInfo') THEN
@@ -1086,7 +1080,8 @@ BEGIN
     VALUES
     (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Dataset whose column metadata will be described.', 'step_output', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: FilterData
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'FilterData') THEN
@@ -1109,7 +1104,8 @@ BEGIN
     (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Dataset to be used within this tool as input.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, TRUE, 'filter_expr', 'Conditional expression used to select which records are included in the output dataset.', 'expression', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: FindReplace
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'FindReplace') THEN
@@ -1150,7 +1146,8 @@ BEGIN
     (param_id_10, user_id, tool_id, 10, FALSE, 'replace_multiple', 'When match_mode is any, replace every occurrence in the cell; otherwise only the first.', 'bool', NULL, FALSE, FALSE, user_id, user_id),
     (param_id_11, user_id, tool_id, 11, FALSE, 'append_fields', 'Lookup columns to append when action is append.', 'column_list', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: FlattenData
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'FlattenData') THEN
@@ -1177,38 +1174,8 @@ BEGIN
     (param_id_3, user_id, tool_id, 3, FALSE, 'exclude_columns', 'Optional list of columns to exclude from the flattening process.', 'column_list', NULL, NULL, FALSE, user_id, user_id),
     (param_id_4, user_id, tool_id, 4, FALSE, 'separator', 'The separator to use for the flattened columns.', 'str', NULL, '_', FALSE, user_id, user_id);
 
----------------------------------
-    -- TOOL NAME: GenerateImage
+
     ---------------------------------
-    IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'GenerateImage') THEN
-        SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'GenerateImage';
-        UPDATE public.smartflow_tool SET action = 'ai', content = 'image', name = 'generateImage', description = 'Generate images from a text prompt using Qwen and return file_bytes rows for SaveFileOutput or SaveToOneDrive.', output_suffix = NULL WHERE tool = 'GenerateImage';
-        RAISE NOTICE 'Existing Tool [%]: id=%','GenerateImage', tool_id;
-        DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
-    ELSE
-        tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'ai', 'image', 'GenerateImage', 'generateImage', 'Generate images from a text prompt using Qwen and return file_bytes rows for SaveFileOutput or SaveToOneDrive.', 'active', NULL, False, False, user_id, user_id);
-        RAISE NOTICE 'New Tool [%]: id=%','GenerateImage', tool_id;
-    END IF;
-
-    param_id_1 := uuid_generate_v7();
-    param_id_2 := uuid_generate_v7();
-    param_id_3 := uuid_generate_v7();
-    param_id_4 := uuid_generate_v7();
-    param_id_5 := uuid_generate_v7();
-    param_id_6 := uuid_generate_v7();
-
-    INSERT INTO public.smartflow_tool_param (id, user_id, smartflow_tool_id, seq_no, is_required, name, description, type, options, default_value, allow_variable, created_by, updated_by)
-    VALUES
-    (param_id_1, user_id, tool_id, 1, TRUE, 'prompt', 'The text prompt describing the image to generate.', 'prompt', NULL, NULL, FALSE, user_id, user_id),
-    (param_id_2, user_id, tool_id, 2, FALSE, 'negative_prompt', 'Content that should not appear in the generated image.', 'str', NULL, 'text, words, letters, numbers, captions, labels, logos, watermark, subtitles, typography, characters', TRUE, user_id, user_id),
-    (param_id_3, user_id, tool_id, 3, FALSE, 'model', 'Image generation model (default: qwen-image-max).', 'image_model', NULL, 'qwen-image-max', FALSE, user_id, user_id),
-    (param_id_4, user_id, tool_id, 4, FALSE, 'size', 'Output image size.', 'dropdown', '["1024*1024", "1328*1328", "1664*928", "1472*1140", "1140*1472", "928*1664"]', '1024*1024', FALSE, user_id, user_id),
-    (param_id_5, user_id, tool_id, 5, FALSE, 'filename', 'Optional output filename stem or full name (for example product.png).', 'str', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_6, user_id, tool_id, 6, FALSE, 'output_format', 'Output image format written on file_bytes rows.', 'dropdown', '["png", "jpg", "webp"]', 'png', FALSE, user_id, user_id);
-
----------------------------------
     -- TOOL NAME: GenerateRows
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'GenerateRows') THEN
@@ -1239,7 +1206,8 @@ BEGIN
     (param_id_5, user_id, tool_id, 5, TRUE, 'loop_expression', 'Expression that updates output_field after each emitted row.', 'expression', NULL, NULL, FALSE, user_id, user_id),
     (param_id_6, user_id, tool_id, 6, FALSE, 'max_rows', 'Safety cap on rows generated per input record.', 'int', NULL, 1000000, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: GetKnowledgeBaseFiles
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'GetKnowledgeBaseFiles') THEN
@@ -1260,7 +1228,8 @@ BEGIN
     VALUES
     (param_id_1, user_id, tool_id, 1, TRUE, 'knowledge_base_id', 'The id of the knowledge base to get the files from.', 'knowledge_base_id', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: HandleMissingValues
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'HandleMissingValues') THEN
@@ -1289,7 +1258,8 @@ BEGIN
     (param_id_4, user_id, tool_id, 4, TRUE, 'default_value', 'The default value to use.', 'str', NULL, NULL, FALSE, user_id, user_id),
     (param_id_5, user_id, tool_id, 5, TRUE, 'treat_whitespace_as_empty', 'Whether to treat whitespace as empty.', 'bool', NULL, TRUE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ImportSmartflow
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ImportSmartflow') THEN
@@ -1312,7 +1282,8 @@ BEGIN
     (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Dataset of converted workflow rows with an aix smartflow import file link.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, FALSE, 'create_smartflow', 'When true, create assistant and pipeline records in AppServer.', 'bool', NULL, FALSE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: InspectPPTXTemplate
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'InspectPPTXTemplate') THEN
@@ -1333,7 +1304,8 @@ BEGIN
     VALUES
     (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Template dataset row with file_path to the PPTX template file.', 'step_output', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: JoinData
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'JoinData') THEN
@@ -1362,7 +1334,8 @@ BEGIN
     (param_id_4, user_id, tool_id, 4, TRUE, 'fields', 'Data from the left and right datasets to be included in the joined dataset.', 'join_table', NULL, NULL, FALSE, user_id, user_id),
     (param_id_5, user_id, tool_id, 5, TRUE, 'include_unknown_fields', 'Include unknown fields in the join operation.', 'join_options', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: JoinMultiple
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'JoinMultiple') THEN
@@ -1387,7 +1360,8 @@ BEGIN
     (param_id_2, user_id, tool_id, 2, FALSE, 'keys', 'Shared join key columns used by every input when key_map is not provided.', 'column_list', NULL, NULL, TRUE, user_id, user_id),
     (param_id_3, user_id, tool_id, 3, FALSE, 'key_map', 'Per-input join key definitions when column names differ across inputs.', 'list', NULL, NULL, TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: JSONParse
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'JSONParse') THEN
@@ -1412,7 +1386,8 @@ BEGIN
     (param_id_2, user_id, tool_id, 2, TRUE, 'source_column', 'Column containing a JSON object (or JSON text of an object) per row.', 'column', NULL, NULL, TRUE, user_id, user_id),
     (param_id_3, user_id, tool_id, 3, FALSE, 'keep_source', 'When true, keep sibling columns from the input records and merge parsed fields (JSON overrides name collisions). When false, output only columns from the JSON object.', 'bool', NULL, FALSE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ListDropboxFiles
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ListDropboxFiles') THEN
@@ -1439,7 +1414,8 @@ BEGIN
     (param_id_3, user_id, tool_id, 3, FALSE, 'file_name', 'Optional filename or keyword used to filter files.', 'str', NULL, NULL, TRUE, user_id, user_id),
     (param_id_4, user_id, tool_id, 4, FALSE, 'include_subfolder', 'Whether to include files from subfolders recursively.', 'bool', NULL, FALSE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ListInstantMessages
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ListInstantMessages') THEN
@@ -1462,7 +1438,8 @@ BEGIN
     (param_id_1, user_id, tool_id, 1, TRUE, 'source', 'The instant message provider to list messages from (e.g. Microsoft Teams, WhatsApp, Line).', 'dropdown', '["teams", "line", "whatsapp", "all"]', 'teams', FALSE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, TRUE, 'status', 'Processing status of the instant message.', 'dropdown', '["new", "processed", "all"]', 'all', FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ListKnowledgeBaseFiles
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ListKnowledgeBaseFiles') THEN
@@ -1485,7 +1462,8 @@ BEGIN
     (param_id_1, user_id, tool_id, 1, TRUE, 'knowledge_base_id', 'The id of the knowledge base to list the files from.', 'knowledge_base_id', NULL, NULL, FALSE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, FALSE, 'file_name', 'optional filename or keyword used to filter files', 'str', NULL, NULL, TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ListLocalFiles
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ListLocalFiles') THEN
@@ -1510,7 +1488,8 @@ BEGIN
     (param_id_2, user_id, tool_id, 2, FALSE, 'file_name', 'optional filename, keyword, or wildcard pattern used to filter files', 'str', NULL, NULL, TRUE, user_id, user_id),
     (param_id_3, user_id, tool_id, 3, FALSE, 'browse_subfolder', 'whether to include files from subfolders recursively', 'bool', NULL, FALSE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ListOneDriveFiles
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ListOneDriveFiles') THEN
@@ -1537,7 +1516,8 @@ BEGIN
     (param_id_3, user_id, tool_id, 3, FALSE, 'file_name', 'optional filename or keyword used to filter files', 'str', NULL, NULL, TRUE, user_id, user_id),
     (param_id_4, user_id, tool_id, 4, FALSE, 'include_subfolder', 'whether to include files from subfolders recursively', 'bool', NULL, FALSE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ListOutlookEmails
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ListOutlookEmails') THEN
@@ -1570,7 +1550,8 @@ BEGIN
     (param_id_6, user_id, tool_id, 6, FALSE, 'recent', 'Number of most recent emails to retrieve (default: 30)', 'int', NULL, 30, FALSE, user_id, user_id),
     (param_id_7, user_id, tool_id, 7, FALSE, 'date_range', 'Date range to filter emails. Supported values: current_day, previous_day, last_7_days, last_14_days, last_30_days, last_month, last_3_months, month_to_date, year_to_date.', 'dropdown', '["current_day", "previous_day", "last_7_days", "last_14_days", "last_30_days", "last_month", "last_3_months", "month_to_date", "year_to_date", "all"]', 'current_day', FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ListProjectWorkingFiles
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ListProjectWorkingFiles') THEN
@@ -1593,7 +1574,8 @@ BEGIN
     (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Dataset to be used within this tool as input.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, FALSE, 'status', 'Project file statuses to include in the listing.', 'multi_dropdown', '["new", "changed", "processed", "deleted", "failed", "pending", "approved", "not_approved", "completed"]', NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ListSharePointFiles
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ListSharePointFiles') THEN
@@ -1620,7 +1602,8 @@ BEGIN
     (param_id_3, user_id, tool_id, 3, FALSE, 'file_name', 'optional filename or keyword pattern used to filter files', 'str', NULL, NULL, TRUE, user_id, user_id),
     (param_id_4, user_id, tool_id, 4, FALSE, 'include_subfolder', 'whether to include files from subfolders recursively', 'bool', NULL, FALSE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: MoveOutlookEmail
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'MoveOutlookEmail') THEN
@@ -1647,7 +1630,8 @@ BEGIN
     (param_id_3, user_id, tool_id, 3, TRUE, 'move_to', 'Destination folder in the mailbox.', 'str', NULL, NULL, TRUE, user_id, user_id),
     (param_id_4, user_id, tool_id, 4, TRUE, 'message_id_column', 'Column containing Outlook message IDs.', 'str', NULL, NULL, TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: MultiFieldFormula
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'MultiFieldFormula') THEN
@@ -1676,7 +1660,8 @@ BEGIN
     (param_id_4, user_id, tool_id, 4, FALSE, 'update_in_place', 'When true, overwrite each selected field. When false, write to a suffixed column.', 'bool', NULL, TRUE, FALSE, user_id, user_id),
     (param_id_5, user_id, tool_id, 5, FALSE, 'target_suffix', 'Suffix appended to field names when update_in_place is false.', 'str', NULL, '_new', FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: MultiRowFormula
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'MultiRowFormula') THEN
@@ -1709,7 +1694,8 @@ BEGIN
     (param_id_6, user_id, tool_id, 6, FALSE, 'group_by', 'Columns that define row groups for offset lookups.', 'column_list', NULL, NULL, FALSE, user_id, user_id),
     (param_id_7, user_id, tool_id, 7, FALSE, 'other_rows', 'How to fill target values when the referenced row is outside the group or offset range.', 'dropdown', '["empty", "copy"]', 'empty', FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: OutputDelimitedFormat
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'OutputDelimitedFormat') THEN
@@ -1736,7 +1722,8 @@ BEGIN
     (param_id_3, user_id, tool_id, 3, FALSE, 'quote_char', 'Quote character used when quoting delimited fields.', 'str', NULL, '"', FALSE, user_id, user_id),
     (param_id_4, user_id, tool_id, 4, FALSE, 'apply_quote', 'When true, wrap every header and field value with quote_char.', 'bool', NULL, FALSE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: OutputJSONFormat
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'OutputJSONFormat') THEN
@@ -1759,7 +1746,8 @@ BEGIN
     (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Dataset to be used within this tool as input.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, TRUE, 'columns', 'The columns to select from the dataset.', 'select_table', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: OutputMarkdownFormat
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'OutputMarkdownFormat') THEN
@@ -1780,30 +1768,8 @@ BEGIN
     VALUES
     (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Dataset to be used within this tool as input.', 'step_output', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
-    -- TOOL NAME: ProcessKnowledgeBaseAssets
+
     ---------------------------------
-    IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ProcessKnowledgeBaseAssets') THEN
-        SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ProcessKnowledgeBaseAssets';
-        UPDATE public.smartflow_tool SET action = 'process', content = 'file', name = 'processKnowledgeBaseAssets', description = 'Re-process knowledge base assets (chunk and embed) for refresh or reindex schedules.', output_suffix = NULL WHERE tool = 'ProcessKnowledgeBaseAssets';
-        RAISE NOTICE 'Existing Tool [%]: id=%','ProcessKnowledgeBaseAssets', tool_id;
-        DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
-    ELSE
-        tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by)
-    VALUES (tool_id, user_id, TRUE, 'process', 'file', 'ProcessKnowledgeBaseAssets', 'processKnowledgeBaseAssets', 'Re-process knowledge base assets (chunk and embed) for refresh or reindex schedules.', 'active', NULL, False, False, user_id, user_id);
-        RAISE NOTICE 'New Tool [%]: id=%','ProcessKnowledgeBaseAssets', tool_id;
-    END IF;
-
-    param_id_1 := uuid_generate_v7();
-    param_id_2 := uuid_generate_v7();
-
-    INSERT INTO public.smartflow_tool_param (id, user_id, smartflow_tool_id, seq_no, is_required, name, description, type, options, default_value, allow_variable, created_by, updated_by)
-    VALUES
-    (param_id_1, user_id, tool_id, 1, TRUE, 'knowledge_base_id', 'The knowledge base whose assets should be processed.', 'knowledge_base_id', NULL, NULL, FALSE, user_id, user_id),
-    (param_id_2, user_id, tool_id, 2, FALSE, 'scope', 'Which assets to process: outdated (new/outdated/error) or all processable assets.', 'dropdown', '["outdated", "all"]', 'outdated', FALSE, user_id, user_id);
-
----------------------------------
     -- TOOL NAME: ProcessKnowledgeBaseFiles
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ProcessKnowledgeBaseFiles') THEN
@@ -1830,7 +1796,8 @@ BEGIN
     (param_id_3, user_id, tool_id, 3, FALSE, 'knowledge_base_file_id', 'Optional knowledge base files to process. The list shows filenames and the value is the asset id.', 'knowledge_base_file_id', NULL, NULL, TRUE, user_id, user_id),
     (param_id_4, user_id, tool_id, 4, TRUE, 'status', 'Process only files whose knowledge base asset status is one of these values.', 'multi_dropdown', '["new", "completed", "cancelled", "outdated", "error"]', '["new", "outdated"]', FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: Rank
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'Rank') THEN
@@ -1859,7 +1826,8 @@ BEGIN
     (param_id_4, user_id, tool_id, 4, FALSE, 'group_by', 'Optional columns that partition ranking.', 'column_list', NULL, NULL, FALSE, user_id, user_id),
     (param_id_5, user_id, tool_id, 5, FALSE, 'output_columns', 'Optional output column names aligned to modes. Defaults to Alteryx-style names such as DenseRanking.', 'list', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ReadDatabase
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReadDatabase') THEN
@@ -1888,7 +1856,8 @@ BEGIN
     (param_id_4, user_id, tool_id, 4, FALSE, 'sql', 'Custom SQL query to execute. If provided, this overrides table_view and columns.', 'multi_line', NULL, NULL, TRUE, user_id, user_id),
     (param_id_5, user_id, tool_id, 5, FALSE, 'limit', 'Maximum number of rows to read.', 'int', NULL, NULL, TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ReadDocument
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReadDocument') THEN
@@ -1921,7 +1890,8 @@ BEGIN
     (param_id_6, user_id, tool_id, 6, FALSE, 'ocr_retry_passes', 'Additional OCR retries beyond the baseline pass (0 = baseline only; 1 = baseline + 1 retry).', 'str', NULL, '1', FALSE, user_id, user_id),
     (param_id_7, user_id, tool_id, 7, FALSE, 'include_structured_output', 'Include full document JSON structure', 'bool', NULL, FALSE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ReadDuckDBInput
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReadDuckDBInput') THEN
@@ -1962,7 +1932,8 @@ BEGIN
     (param_id_10, user_id, tool_id, 10, FALSE, 'add_source_columns', 'Whether to add the source columns to the output dataset.', 'bool', NULL, NULL, FALSE, user_id, user_id),
     (param_id_11, user_id, tool_id, 11, FALSE, 'infer_types', 'Whether to infer column types (numeric and datetime) in the output dataset.', 'bool', NULL, TRUE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ReadExcelInput
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReadExcelInput') THEN
@@ -2007,7 +1978,8 @@ BEGIN
     (param_id_12, user_id, tool_id, 12, FALSE, 'add_source_columns', 'Whether to add the source columns to the output dataset.', 'bool', NULL, FALSE, FALSE, user_id, user_id),
     (param_id_13, user_id, tool_id, 13, FALSE, 'infer_types', 'Whether to infer column types (numeric and datetime) in the output dataset.', 'bool', NULL, TRUE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ReadJSONInput
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReadJSONInput') THEN
@@ -2048,7 +2020,8 @@ BEGIN
     (param_id_10, user_id, tool_id, 10, FALSE, 'add_source_columns', 'Whether to add the source columns to the output dataset.', 'bool', NULL, FALSE, FALSE, user_id, user_id),
     (param_id_11, user_id, tool_id, 11, FALSE, 'infer_types', 'Whether to infer column types (numeric and datetime) in the output dataset.', 'bool', NULL, TRUE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ReadParquetFile
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReadParquetFile') THEN
@@ -2083,7 +2056,8 @@ BEGIN
     (param_id_7, user_id, tool_id, 7, FALSE, 'add_source_columns', 'Whether to add the source columns to the output dataset.', 'bool', NULL, TRUE, FALSE, user_id, user_id),
     (param_id_8, user_id, tool_id, 8, FALSE, 'infer_types', 'Whether to infer column types (numeric and datetime) in the output dataset.', 'bool', NULL, TRUE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ReadTextInput
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReadTextInput') THEN
@@ -2130,7 +2104,8 @@ BEGIN
     (param_id_13, user_id, tool_id, 13, FALSE, 'add_source_columns', 'Whether to add the source columns to the output dataset.', 'bool', NULL, FALSE, FALSE, user_id, user_id),
     (param_id_14, user_id, tool_id, 14, FALSE, 'infer_types', 'Whether to infer column types (numeric and datetime) in the output dataset.', 'bool', NULL, TRUE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ReadXmlAYXInput
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReadXmlAYXInput') THEN
@@ -2163,7 +2138,8 @@ BEGIN
     (param_id_6, user_id, tool_id, 6, FALSE, 'schema_mode', 'The schema alignment mode to use when merging workflow rows.', 'dropdown', '["name", "position"]', 'name', FALSE, user_id, user_id),
     (param_id_7, user_id, tool_id, 7, FALSE, 'add_source_columns', 'Whether to add source file metadata columns to the output dataset.', 'bool', NULL, TRUE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ReadXMLInput
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReadXMLInput') THEN
@@ -2210,7 +2186,8 @@ BEGIN
     (param_id_13, user_id, tool_id, 13, FALSE, 'add_source_columns', 'Whether to add source file metadata columns to the output dataset.', 'bool', NULL, TRUE, FALSE, user_id, user_id),
     (param_id_14, user_id, tool_id, 14, FALSE, 'infer_types', 'Whether to infer column types (numeric and datetime) in the output dataset.', 'bool', NULL, TRUE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ReadYXDBInput
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReadYXDBInput') THEN
@@ -2245,7 +2222,8 @@ BEGIN
     (param_id_7, user_id, tool_id, 7, FALSE, 'add_source_columns', 'Whether to add the source columns to the output dataset.', 'bool', NULL, TRUE, FALSE, user_id, user_id),
     (param_id_8, user_id, tool_id, 8, FALSE, 'infer_types', 'Whether to infer column types (numeric and datetime) in the output dataset.', 'bool', NULL, TRUE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: RegEx
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'RegEx') THEN
@@ -2284,7 +2262,8 @@ BEGIN
     (param_id_9, user_id, tool_id, 9, FALSE, 'case_insensitive', 'Whether pattern matching is case insensitive.', 'bool', NULL, TRUE, FALSE, user_id, user_id),
     (param_id_10, user_id, tool_id, 10, FALSE, 'keep_source', 'Whether to keep the source column in the output dataset.', 'bool', NULL, TRUE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: RemoveDuplicate
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'RemoveDuplicate') THEN
@@ -2309,7 +2288,8 @@ BEGIN
     (param_id_2, user_id, tool_id, 2, FALSE, 'duplicate_columns', 'Optional comma-separated list of columns used to identify duplicates. If not provided, all columns are used.', 'column_list', NULL, NULL, FALSE, user_id, user_id),
     (param_id_3, user_id, tool_id, 3, FALSE, 'keep', 'Which duplicate record to keep. Supported values: first, last, remove.', 'dropdown', '["first", "last", "remove"]', 'first', FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: RemoveEmptyRow
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'RemoveEmptyRow') THEN
@@ -2334,7 +2314,8 @@ BEGIN
     (param_id_2, user_id, tool_id, 2, FALSE, 'check_columns', 'Optional comma-separated list of columns to check for empty values. If not provided, all columns are checked.', 'column_list', NULL, NULL, FALSE, user_id, user_id),
     (param_id_3, user_id, tool_id, 3, FALSE, 'mode', 'The mode to use.', 'dropdown', '["all_empty", "any_empty"]', 'all_empty', FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ReplaceValues
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReplaceValues') THEN
@@ -2365,7 +2346,8 @@ BEGIN
     (param_id_5, user_id, tool_id, 5, TRUE, 'match_mode', 'The match mode to use.', 'dropdown', '["exact", "contains"]', 'exact', FALSE, user_id, user_id),
     (param_id_6, user_id, tool_id, 6, TRUE, 'case_sensitive', 'Whether to match case sensitive.', 'bool', NULL, FALSE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: ResetProjectFiles
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ResetProjectFiles') THEN
@@ -2388,7 +2370,8 @@ BEGIN
     (param_id_1, user_id, tool_id, 1, TRUE, 'project_id', 'Project to use', 'project_id', NULL, NULL, FALSE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, FALSE, 'delete_input', 'Also delete files in the project input folder.', 'bool', NULL, FALSE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: RunningTotal
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'RunningTotal') THEN
@@ -2419,7 +2402,8 @@ BEGIN
     (param_id_5, user_id, tool_id, 5, FALSE, 'group_by', 'Optional columns that partition running totals.', 'column_list', NULL, NULL, FALSE, user_id, user_id),
     (param_id_6, user_id, tool_id, 6, FALSE, 'sort', 'Optional sort order applied before the running aggregate.', 'sort_table', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: RunSmartflow
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'RunSmartflow') THEN
@@ -2442,7 +2426,8 @@ BEGIN
     (param_id_1, user_id, tool_id, 1, TRUE, 'smartflow_pipeline_id', 'The id of the smartflow to run.', 'smartflow_pipeline_id', NULL, NULL, FALSE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, FALSE, 'smartflow_user_query', 'Overrides for child UserData, UserList, UserDataColumn, and UserQuery steps (macro interface).', 'smartflow_user_query', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: Sample
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'Sample') THEN
@@ -2469,7 +2454,8 @@ BEGIN
     (param_id_3, user_id, tool_id, 3, TRUE, 'n', 'Row count, skip count, interval, percent, or random divisor depending on mode.', 'int', NULL, 1, FALSE, user_id, user_id),
     (param_id_4, user_id, tool_id, 4, FALSE, 'group_fields', 'Optional columns to partition sampling within each group.', 'column_list', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: SaveFileOutput
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SaveFileOutput') THEN
@@ -2496,53 +2482,12 @@ BEGIN
     param_id_10 := uuid_generate_v7();
     param_id_11 := uuid_generate_v7();
     param_id_12 := uuid_generate_v7();
+    param_id_13 := uuid_generate_v7();
 
     INSERT INTO public.smartflow_tool_param (id, user_id, smartflow_tool_id, seq_no, is_required, name, description, type, options, default_value, allow_variable, created_by, updated_by)
     VALUES
     (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Dataset, content, or compose output rows with file_bytes to save.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, TRUE, 'folder_path', 'The local or network folder path to save the file to.', 'str', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_3, user_id, tool_id, 3, FALSE, 'output_columns', 'Optional columns to include when serializing a dataset. When set, only these columns are saved.', 'column_list', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_4, user_id, tool_id, 4, FALSE, 'filename', 'Filename pattern. Supports [field_name], [datetime], [date], [current_datetime], and [current_date] tokens.', 'str', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_5, user_id, tool_id, 5, FALSE, 'output_format', 'Format when serializing content. Optional when each input row includes output_format or compose_format.', 'dropdown', '["txt", "md", "html", "csv", "json", "xlsx", "parquet", "duckdb", "db", "docx", "pptx", "png", "jpg", "jpeg", "webp", "gif", "bmp", "tif", "tiff"]', NULL, FALSE, user_id, user_id),
-    (param_id_6, user_id, tool_id, 6, FALSE, 'delimiter', 'The delimiter to use when saving delimited text files.', 'str', NULL, ',', FALSE, user_id, user_id),
-    (param_id_7, user_id, tool_id, 7, FALSE, 'quote_char', 'Quote character used when quoting delimited fields.', 'str', NULL, '"', FALSE, user_id, user_id),
-    (param_id_8, user_id, tool_id, 8, FALSE, 'apply_quote', 'When true, wrap every header and field value with quote_char.', 'bool', NULL, FALSE, FALSE, user_id, user_id),
-    (param_id_9, user_id, tool_id, 9, FALSE, 'infer_types', 'Whether to infer the types of the dataset.', 'bool', NULL, TRUE, FALSE, user_id, user_id),
-    (param_id_10, user_id, tool_id, 10, FALSE, 'sheet_name', 'The worksheet name to use when saving Excel files.', 'str', NULL, 'Sheet1', TRUE, user_id, user_id),
-    (param_id_11, user_id, tool_id, 11, FALSE, 'overwrite', 'Whether to overwrite the file if it already exists.', 'bool', NULL, TRUE, FALSE, user_id, user_id),
-    (param_id_12, user_id, tool_id, 12, FALSE, 'create_folder', 'Whether to create the folder if it does not exist.', 'bool', NULL, TRUE, FALSE, user_id, user_id);
-
----------------------------------
-    -- TOOL NAME: SaveFileToKnowledgeBase
-    ---------------------------------
-    IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SaveFileToKnowledgeBase') THEN
-        SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SaveFileToKnowledgeBase';
-        UPDATE public.smartflow_tool SET action = 'output', content = 'file', name = 'saveFileToKnowledgeBase', description = 'Serialize content or pass through file_bytes rows and save one or more files to a knowledge base.', output_suffix = NULL WHERE tool = 'SaveFileToKnowledgeBase';
-        RAISE NOTICE 'Existing Tool [%]: id=%','SaveFileToKnowledgeBase', tool_id;
-        DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
-    ELSE
-        tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'output', 'file', 'SaveFileToKnowledgeBase', 'saveFileToKnowledgeBase', 'Serialize content or pass through file_bytes rows and save one or more files to a knowledge base.', 'active', NULL, False, False, user_id, user_id);
-        RAISE NOTICE 'New Tool [%]: id=%','SaveFileToKnowledgeBase', tool_id;
-    END IF;
-
-    param_id_1 := uuid_generate_v7();
-    param_id_2 := uuid_generate_v7();
-    param_id_3 := uuid_generate_v7();
-    param_id_4 := uuid_generate_v7();
-    param_id_5 := uuid_generate_v7();
-    param_id_6 := uuid_generate_v7();
-    param_id_7 := uuid_generate_v7();
-    param_id_8 := uuid_generate_v7();
-    param_id_9 := uuid_generate_v7();
-    param_id_10 := uuid_generate_v7();
-    param_id_11 := uuid_generate_v7();
-
-    INSERT INTO public.smartflow_tool_param (id, user_id, smartflow_tool_id, seq_no, is_required, name, description, type, options, default_value, allow_variable, created_by, updated_by)
-    VALUES
-    (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Dataset, content, or compose output rows with file_bytes to save.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
-    (param_id_2, user_id, tool_id, 2, TRUE, 'knowledge_base_id', 'The id of the knowledge base to save the file to.', 'knowledge_base_id', NULL, NULL, FALSE, user_id, user_id),
     (param_id_3, user_id, tool_id, 3, FALSE, 'output_columns', 'Optional columns to include when serializing a dataset. When set, only these columns are saved.', 'column_list', NULL, NULL, TRUE, user_id, user_id),
     (param_id_4, user_id, tool_id, 4, FALSE, 'content_column', 'Optional column whose cell value is the file body. When set, each row is saved as its own file, with no header. The filename pattern can still use [field_name] tokens.', 'column', NULL, NULL, TRUE, user_id, user_id),
     (param_id_5, user_id, tool_id, 5, FALSE, 'filename', 'Filename pattern. Supports [field_name], [datetime], [date], [current_datetime], and [current_date] tokens.', 'str', NULL, NULL, TRUE, user_id, user_id),
@@ -2551,9 +2496,12 @@ BEGIN
     (param_id_8, user_id, tool_id, 8, FALSE, 'quote_char', 'Quote character used when quoting delimited fields.', 'str', NULL, '"', FALSE, user_id, user_id),
     (param_id_9, user_id, tool_id, 9, FALSE, 'apply_quote', 'When true, wrap every header and field value with quote_char.', 'bool', NULL, FALSE, FALSE, user_id, user_id),
     (param_id_10, user_id, tool_id, 10, FALSE, 'infer_types', 'Whether to infer the types of the dataset.', 'bool', NULL, TRUE, FALSE, user_id, user_id),
-    (param_id_11, user_id, tool_id, 11, FALSE, 'sheet_name', 'The worksheet name to use when saving Excel files.', 'str', NULL, 'Sheet1', TRUE, user_id, user_id);
+    (param_id_11, user_id, tool_id, 11, FALSE, 'sheet_name', 'The worksheet name to use when saving Excel files.', 'str', NULL, 'Sheet1', TRUE, user_id, user_id),
+    (param_id_12, user_id, tool_id, 12, FALSE, 'overwrite', 'Whether to overwrite the file if it already exists.', 'bool', NULL, TRUE, FALSE, user_id, user_id),
+    (param_id_13, user_id, tool_id, 13, FALSE, 'create_folder', 'Whether to create the folder if it does not exist.', 'bool', NULL, TRUE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: SaveOutlookAttachment
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SaveOutlookAttachment') THEN
@@ -2574,6 +2522,7 @@ BEGIN
     param_id_4 := uuid_generate_v7();
     param_id_5 := uuid_generate_v7();
     param_id_6 := uuid_generate_v7();
+    param_id_7 := uuid_generate_v7();
 
     INSERT INTO public.smartflow_tool_param (id, user_id, smartflow_tool_id, seq_no, is_required, name, description, type, options, default_value, allow_variable, created_by, updated_by)
     VALUES
@@ -2581,10 +2530,12 @@ BEGIN
     (param_id_2, user_id, tool_id, 2, FALSE, 'source', 'The target storage location for saving attachments.', 'dropdown', '["onedrive", "sharepoint", "network"]', 'onedrive', FALSE, user_id, user_id),
     (param_id_3, user_id, tool_id, 3, TRUE, 'folder_path', 'The target folder path where attachments will be saved.', 'str', NULL, NULL, TRUE, user_id, user_id),
     (param_id_4, user_id, tool_id, 4, FALSE, 'filename', 'Optional filename template for saved attachments.', 'str', NULL, '[original_filename]', TRUE, user_id, user_id),
-    (param_id_5, user_id, tool_id, 5, FALSE, 'include_inline_attachment', 'If true, also save images embedded in the email body. If false, save only real file attachments.', 'bool', NULL, FALSE, FALSE, user_id, user_id),
-    (param_id_6, user_id, tool_id, 6, FALSE, 'library', 'The SharePoint document library name. Used only when source is sharepoint.', 'str', NULL, 'Documents', FALSE, user_id, user_id);
+    (param_id_5, user_id, tool_id, 5, FALSE, 'include_inline_image', 'If true, also save images embedded in the email body. If false, save only real file attachments.', 'bool', NULL, FALSE, FALSE, user_id, user_id),
+    (param_id_6, user_id, tool_id, 6, FALSE, 'include_link_attachment', 'If true, also download files linked from the email body and save them to the target folder. OneDrive and SharePoint links are supported.', 'bool', NULL, FALSE, FALSE, user_id, user_id),
+    (param_id_7, user_id, tool_id, 7, FALSE, 'library', 'The SharePoint document library name. Used only when source is sharepoint.', 'str', NULL, 'Documents', FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: SaveOutlookAttachmentToKnowledgeBase
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SaveOutlookAttachmentToKnowledgeBase') THEN
@@ -2603,15 +2554,18 @@ BEGIN
     param_id_2 := uuid_generate_v7();
     param_id_3 := uuid_generate_v7();
     param_id_4 := uuid_generate_v7();
+    param_id_5 := uuid_generate_v7();
 
     INSERT INTO public.smartflow_tool_param (id, user_id, smartflow_tool_id, seq_no, is_required, name, description, type, options, default_value, allow_variable, created_by, updated_by)
     VALUES
     (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Outlook email records to process.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, TRUE, 'knowledge_base_id', 'Knowledge base where the attachments are saved.', 'knowledge_base_id', NULL, NULL, FALSE, user_id, user_id),
-    (param_id_3, user_id, tool_id, 3, FALSE, 'include_inline_attachment', 'If true, also save images embedded in the email body. If false, save only real file attachments.', 'bool', NULL, FALSE, FALSE, user_id, user_id),
-    (param_id_4, user_id, tool_id, 4, FALSE, 'filename', 'Optional filename template for saved attachments.', 'str', NULL, '[original_filename]', TRUE, user_id, user_id);
+    (param_id_3, user_id, tool_id, 3, FALSE, 'include_inline_image', 'If true, also save images embedded in the email body. If false, save only real file attachments.', 'bool', NULL, FALSE, FALSE, user_id, user_id),
+    (param_id_4, user_id, tool_id, 4, FALSE, 'include_link_attachment', 'If true, also save files linked from the email body. OneDrive and SharePoint links are supported.', 'bool', NULL, FALSE, FALSE, user_id, user_id),
+    (param_id_5, user_id, tool_id, 5, FALSE, 'filename', 'Optional filename template for saved attachments.', 'str', NULL, '[original_filename]', TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: SaveToDropbox
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SaveToDropbox') THEN
@@ -2642,7 +2596,8 @@ BEGIN
     (param_id_5, user_id, tool_id, 5, TRUE, 'output_format', 'Serialization format for the uploaded file.', 'dropdown', '["txt", "md", "csv", "json", "xlsx", "parquet", "duckdb", "docx", "pptx", "png", "jpg", "jpeg", "webp", "gif", "bmp", "tif", "tiff"]', 'csv', FALSE, user_id, user_id),
     (param_id_6, user_id, tool_id, 6, FALSE, 'upload_mode', 'Dropbox upload mode when the file already exists.', 'dropdown', '["overwrite", "add", "update"]', 'overwrite', FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: SaveToKnowledgeBase
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SaveToKnowledgeBase') THEN
@@ -2683,7 +2638,8 @@ BEGIN
     (param_id_10, user_id, tool_id, 10, FALSE, 'infer_types', 'Whether to infer the types of the dataset.', 'bool', NULL, TRUE, FALSE, user_id, user_id),
     (param_id_11, user_id, tool_id, 11, FALSE, 'sheet_name', 'The worksheet name to use when saving Excel files.', 'str', NULL, 'Sheet1', TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: SaveToOneDrive
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SaveToOneDrive') THEN
@@ -2726,7 +2682,8 @@ BEGIN
     (param_id_11, user_id, tool_id, 11, FALSE, 'infer_types', 'Whether to infer the types of the dataset.', 'bool', NULL, TRUE, FALSE, user_id, user_id),
     (param_id_12, user_id, tool_id, 12, FALSE, 'sheet_name', 'The name of the sheet to save the dataset to.', 'str', NULL, 'Sheet1', TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: SaveToSharePoint
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SaveToSharePoint') THEN
@@ -2769,7 +2726,8 @@ BEGIN
     (param_id_11, user_id, tool_id, 11, FALSE, 'apply_quote', 'When true, wrap every header and field value with quote_char.', 'bool', NULL, FALSE, FALSE, user_id, user_id),
     (param_id_12, user_id, tool_id, 12, FALSE, 'infer_types', 'Whether to infer the types of the dataset.', 'bool', NULL, TRUE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: SearchNews
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SearchNews') THEN
@@ -2794,7 +2752,8 @@ BEGIN
     (param_id_2, user_id, tool_id, 2, TRUE, 'when', 'this is how recent None, 7d, 1h, 30d, 14d', 'dropdown', '["1h", "24h", "7d", "14d", "30d", "all"]', '24h', TRUE, user_id, user_id),
     (param_id_3, user_id, tool_id, 3, FALSE, 'max_results', 'The maximum number of results to return.', 'int', NULL, 50, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: SelectColumn
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SelectColumn') THEN
@@ -2819,7 +2778,8 @@ BEGIN
     (param_id_2, user_id, tool_id, 2, TRUE, 'columns', 'The columns to select from the dataset.', 'select_table', NULL, NULL, FALSE, user_id, user_id),
     (param_id_3, user_id, tool_id, 3, FALSE, 'include_unknown_fields', 'Include Unknown/remain columns', 'bool', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: SendEmail
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SendEmail') THEN
@@ -2868,7 +2828,8 @@ BEGIN
     (param_id_14, user_id, tool_id, 14, FALSE, 'attachment_filename_2', 'Second attachment filename pattern. Supports [field_name] tokens.', 'column', NULL, NULL, TRUE, user_id, user_id),
     (param_id_15, user_id, tool_id, 15, FALSE, 'save_as_draft', 'When true, create the message in Drafts without sending.', 'bool', NULL, TRUE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: SendWhatsappMessage
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SendWhatsappMessage') THEN
@@ -2901,7 +2862,8 @@ BEGIN
     (param_id_6, user_id, tool_id, 6, FALSE, 'message_is_field', 'Whether message is a dataset column name.', 'bool', NULL, TRUE, FALSE, user_id, user_id),
     (param_id_7, user_id, tool_id, 7, FALSE, 'enabled', 'Whether the tool should send messages.', 'bool', NULL, TRUE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: SerpAPI
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SerpAPI') THEN
@@ -2940,7 +2902,8 @@ BEGIN
     (param_id_9, user_id, tool_id, 9, FALSE, 'include_shopping', 'Include Google Shopping results if True.', 'bool', NULL, NULL, FALSE, user_id, user_id),
     (param_id_10, user_id, tool_id, 10, FALSE, 'output_file', 'File path to save JSON results (optional).', 'hidden', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: SortData
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SortData') THEN
@@ -2963,7 +2926,8 @@ BEGIN
     (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Dataset to be used within this tool as input.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, TRUE, 'sort', 'Comma-separated list of columns to sort by, with optional sort direction (asc or desc).', 'sort_table', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: SummarizeData
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SummarizeData') THEN
@@ -2990,7 +2954,8 @@ BEGIN
     (param_id_3, user_id, tool_id, 3, TRUE, 'action', 'The actions to apply to the columns.', 'summarize_table', NULL, NULL, TRUE, user_id, user_id),
     (param_id_4, user_id, tool_id, 4, FALSE, 'concat_separator', 'The separator used when an action is concat.', 'str', NULL, '', FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: SyncProjectInputFile
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SyncProjectInputFile') THEN
@@ -3011,7 +2976,8 @@ BEGIN
     VALUES
     (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Dataset to be used within this tool as input.', 'step_output', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: TagOutlookCategory
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'TagOutlookCategory') THEN
@@ -3038,7 +3004,8 @@ BEGIN
     (param_id_3, user_id, tool_id, 3, FALSE, 'column_list', 'The dataset columns used to generate Outlook category labels.', 'column_list', NULL, NULL, TRUE, user_id, user_id),
     (param_id_4, user_id, tool_id, 4, FALSE, 'column_tag', 'An optional prefix added to each generated Outlook category label.', 'str', NULL, NULL, TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: TextToColumn
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'TextToColumn') THEN
@@ -3073,7 +3040,8 @@ BEGIN
     (param_id_7, user_id, tool_id, 7, FALSE, 'trim_values', 'Whether to remove leading and trailing spaces from each split value.', 'bool', NULL, TRUE, FALSE, user_id, user_id),
     (param_id_8, user_id, tool_id, 8, FALSE, 'max_columns', 'Maximum number of columns to create. Leave empty to create all detected columns.', 'int', NULL, NULL, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: TextToRow
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'TextToRow') THEN
@@ -3108,7 +3076,8 @@ BEGIN
     (param_id_7, user_id, tool_id, 7, FALSE, 'max_rows', 'Maximum number of rows to create per input row. Leave empty to create all detected parts.', 'int', NULL, NULL, FALSE, user_id, user_id),
     (param_id_8, user_id, tool_id, 8, FALSE, 'skip_empty', 'Whether to skip empty values after splitting.', 'bool', NULL, FALSE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: TransposeData
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'TransposeData') THEN
@@ -3133,7 +3102,8 @@ BEGIN
     (param_id_2, user_id, tool_id, 2, TRUE, 'key_fields', 'The columns to keep as keys.', 'column_list', NULL, NULL, TRUE, user_id, user_id),
     (param_id_3, user_id, tool_id, 3, TRUE, 'data_fields', 'The columns to transpose into name/value rows.', 'column_list', NULL, NULL, TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: Union
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'Union') THEN
@@ -3158,7 +3128,8 @@ BEGIN
     (param_id_2, user_id, tool_id, 2, TRUE, 'mode', 'Mode for the union. Supported values: name, position. ', 'dropdown', '["name", "position"]', 'name', FALSE, user_id, user_id),
     (param_id_3, user_id, tool_id, 3, FALSE, 'include_extra_columns', 'Include extra columns from the right dataset.', 'bool', NULL, TRUE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: UpdateInstantMessage
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'UpdateInstantMessage') THEN
@@ -3183,7 +3154,8 @@ BEGIN
     (param_id_2, user_id, tool_id, 2, FALSE, 'eval_column', 'Columns containing values mapped to patch fields.', 'column_list', NULL, NULL, TRUE, user_id, user_id),
     (param_id_3, user_id, tool_id, 3, FALSE, 'columns', 'Target patch field names (classification, category, sensitivity).', 'str', NULL, NULL, TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: UpdateProjectFiles
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'UpdateProjectFiles') THEN
@@ -3210,7 +3182,8 @@ BEGIN
     (param_id_3, user_id, tool_id, 3, FALSE, 'extract_text', 'Column containing extracted text to store on the project file record.', 'column', NULL, NULL, TRUE, user_id, user_id),
     (param_id_4, user_id, tool_id, 4, FALSE, 'extract_json', 'Column containing extracted JSON to store on the project file record.', 'column', NULL, NULL, TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: UserData
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'UserData') THEN
@@ -3233,7 +3206,8 @@ BEGIN
     (param_id_1, user_id, tool_id, 1, FALSE, 'data', 'Dataset to be used within this tool as input.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, FALSE, 'allow_updates', 'When true, allow the user to update this value at run time.', 'bool', NULL, TRUE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: UserDataColumn
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'UserDataColumn') THEN
@@ -3258,7 +3232,8 @@ BEGIN
     (param_id_2, user_id, tool_id, 2, TRUE, 'column', 'The column name to be captured.', 'column', NULL, NULL, TRUE, user_id, user_id),
     (param_id_3, user_id, tool_id, 3, FALSE, 'allow_updates', 'When true, allow the user to update this value at run time.', 'bool', NULL, FALSE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: UserList
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'UserList') THEN
@@ -3281,7 +3256,8 @@ BEGIN
     (param_id_1, user_id, tool_id, 1, TRUE, 'query_list', 'User list input.', 'multi_line_list', NULL, NULL, TRUE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, FALSE, 'allow_updates', 'When true, allow the user to update this value at run time.', 'bool', NULL, FALSE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: UserProject
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'UserProject') THEN
@@ -3306,7 +3282,8 @@ BEGIN
     (param_id_2, user_id, tool_id, 2, FALSE, 'process_name', 'Process Name', 'str', NULL, NULL, TRUE, user_id, user_id),
     (param_id_3, user_id, tool_id, 3, FALSE, 'project_file_id', 'User file id.', 'project_file_id', NULL, NULL, TRUE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: UserQuery
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'UserQuery') THEN
@@ -3329,7 +3306,8 @@ BEGIN
     (param_id_1, user_id, tool_id, 1, TRUE, 'query', 'User question or request text.', 'multi_line', NULL, NULL, TRUE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, FALSE, 'allow_updates', 'When true, allow the user to update this value at run time.', 'bool', NULL, FALSE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: UserTable
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'UserTable') THEN
@@ -3352,7 +3330,8 @@ BEGIN
     (param_id_1, user_id, tool_id, 1, TRUE, 'query_table', 'User table input.', 'input_table', NULL, NULL, TRUE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, FALSE, 'allow_updates', 'When true, allow the user to update this value at run time.', 'bool', NULL, FALSE, FALSE, user_id, user_id);
 
----------------------------------
+
+    ---------------------------------
     -- TOOL NAME: WriteDatabase
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'WriteDatabase') THEN
@@ -3384,6 +3363,133 @@ BEGIN
     (param_id_5, user_id, tool_id, 5, FALSE, 'key_columns', 'Columns used to match existing records for update mode.', 'list', NULL, '[]', TRUE, user_id, user_id),
     (param_id_6, user_id, tool_id, 6, FALSE, 'update_columns', 'Columns to update. Leave empty to update all non-key matching columns.', 'list', NULL, '[]', TRUE, user_id, user_id),
     (param_id_7, user_id, tool_id, 7, FALSE, 'batch_size', 'Number of records to write per batch.', 'int', NULL, 2000, FALSE, user_id, user_id);
+
+
+
+    ---------------------------------
+    -- TOOL NAME: ProcessKnowledgeBaseAssets
+    ---------------------------------
+    IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ProcessKnowledgeBaseAssets') THEN
+        SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ProcessKnowledgeBaseAssets';
+        UPDATE public.smartflow_tool SET action = 'process', content = 'file', name = 'processKnowledgeBaseAssets', description = 'Re-process knowledge base assets (chunk and embed) for refresh or reindex schedules.', output_suffix = NULL WHERE tool = 'ProcessKnowledgeBaseAssets';
+        RAISE NOTICE 'Existing Tool [%]: id=%','ProcessKnowledgeBaseAssets', tool_id;
+        DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
+    ELSE
+        tool_id := uuid_generate_v7();
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by)
+    VALUES (tool_id, user_id, TRUE, 'process', 'file', 'ProcessKnowledgeBaseAssets', 'processKnowledgeBaseAssets', 'Re-process knowledge base assets (chunk and embed) for refresh or reindex schedules.', 'active', NULL, False, False, user_id, user_id);
+        RAISE NOTICE 'New Tool [%]: id=%','ProcessKnowledgeBaseAssets', tool_id;
+    END IF;
+
+    param_id_1 := uuid_generate_v7();
+    param_id_2 := uuid_generate_v7();
+
+    INSERT INTO public.smartflow_tool_param (id, user_id, smartflow_tool_id, seq_no, is_required, name, description, type, options, default_value, allow_variable, created_by, updated_by)
+    VALUES
+    (param_id_1, user_id, tool_id, 1, TRUE, 'knowledge_base_id', 'The knowledge base whose assets should be processed.', 'knowledge_base_id', NULL, NULL, FALSE, user_id, user_id),
+    (param_id_2, user_id, tool_id, 2, FALSE, 'scope', 'Which assets to process: outdated (new/outdated/error) or all processable assets.', 'dropdown', '["outdated", "all"]', 'outdated', FALSE, user_id, user_id);
+
+
+    ---------------------------------
+    -- TOOL NAME: CreateS3Connection
+    ---------------------------------
+    IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CreateS3Connection') THEN
+        SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'CreateS3Connection';
+        UPDATE public.smartflow_tool SET action = 'platform', content = 'file', name = 'createS3Connection', description = 'Create a cloud storage setting. Creates cloud_connection_credential when keys are provided, or reuses cloud_connection_credential_id.', output_suffix = NULL WHERE tool = 'CreateS3Connection';
+        RAISE NOTICE 'Existing Tool [%]: id=%','CreateS3Connection', tool_id;
+        DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
+    ELSE
+        tool_id := uuid_generate_v7();
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by)
+    VALUES (tool_id, user_id, TRUE, 'platform', 'file', 'CreateS3Connection', 'createS3Connection', 'Create a cloud storage setting. Creates cloud_connection_credential when keys are provided, or reuses cloud_connection_credential_id.', 'active', NULL, False, False, user_id, user_id);
+        RAISE NOTICE 'New Tool [%]: id=%','CreateS3Connection', tool_id;
+    END IF;
+
+    param_id_1 := uuid_generate_v7();
+    param_id_2 := uuid_generate_v7();
+    param_id_3 := uuid_generate_v7();
+    param_id_4 := uuid_generate_v7();
+    param_id_5 := uuid_generate_v7();
+    param_id_6 := uuid_generate_v7();
+    param_id_7 := uuid_generate_v7();
+    param_id_8 := uuid_generate_v7();
+    param_id_9 := uuid_generate_v7();
+
+    INSERT INTO public.smartflow_tool_param (id, user_id, smartflow_tool_id, seq_no, is_required, name, description, type, options, default_value, allow_variable, created_by, updated_by)
+    VALUES
+    (param_id_1, user_id, tool_id, 1, FALSE, 'id', 'Optional setting id. If omitted, a new id is generated.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_2, user_id, tool_id, 2, TRUE, 'name', 'Display name for the cloud storage setting.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_3, user_id, tool_id, 3, FALSE, 'cloud_connection_credential_id', 'Existing cloud_connection_credential id. When set, provider/keys are not required.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_4, user_id, tool_id, 4, FALSE, 'provider', 'Cloud provider key from cloud_provider (e.g. aws, azure). Required when creating a new credential.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_5, user_id, tool_id, 5, FALSE, 'access_key_id', 'Access key for a new credential. Required when cloud_connection_credential_id is omitted.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_6, user_id, tool_id, 6, FALSE, 'secret_access_key', 'Secret key for a new credential. Required when cloud_connection_credential_id is omitted.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_7, user_id, tool_id, 7, TRUE, 'region', 'Region for the storage setting.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_8, user_id, tool_id, 8, FALSE, 'bucket', 'Optional default bucket or container name.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_9, user_id, tool_id, 9, FALSE, 'prefix', 'Optional default key prefix (folder).', 'str', NULL, NULL, TRUE, user_id, user_id);
+
+
+    ---------------------------------
+    -- TOOL NAME: ListS3Files
+    ---------------------------------
+    IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ListS3Files') THEN
+        SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ListS3Files';
+        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'listS3Files', description = 'List S3 objects using a registered connection with optional bucket, prefix, filename pattern, and subfolder search criteria.', output_suffix = NULL WHERE tool = 'ListS3Files';
+        RAISE NOTICE 'Existing Tool [%]: id=%','ListS3Files', tool_id;
+        DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
+    ELSE
+        tool_id := uuid_generate_v7();
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by)
+    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'ListS3Files', 'listS3Files', 'List S3 objects using a registered connection with optional bucket, prefix, filename pattern, and subfolder search criteria.', 'active', NULL, False, False, user_id, user_id);
+        RAISE NOTICE 'New Tool [%]: id=%','ListS3Files', tool_id;
+    END IF;
+
+    param_id_1 := uuid_generate_v7();
+    param_id_2 := uuid_generate_v7();
+    param_id_3 := uuid_generate_v7();
+    param_id_4 := uuid_generate_v7();
+    param_id_5 := uuid_generate_v7();
+
+    INSERT INTO public.smartflow_tool_param (id, user_id, smartflow_tool_id, seq_no, is_required, name, description, type, options, default_value, allow_variable, created_by, updated_by)
+    VALUES
+    (param_id_1, user_id, tool_id, 1, TRUE, 'connection_id', 'Registered S3 connection identifier from CreateS3Connection.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_2, user_id, tool_id, 2, FALSE, 'bucket', 'S3 bucket to list. Defaults to the connection bucket when omitted.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_3, user_id, tool_id, 3, FALSE, 'folder_path', 'S3 key prefix (folder) to list objects from.', 'str', NULL, '', TRUE, user_id, user_id),
+    (param_id_4, user_id, tool_id, 4, FALSE, 'file_name', 'Optional filename or keyword used to filter objects.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_5, user_id, tool_id, 5, FALSE, 'include_subfolder', 'Whether to include objects from subfolders recursively.', 'bool', NULL, FALSE, FALSE, user_id, user_id);
+
+
+    ---------------------------------
+    -- TOOL NAME: SaveToS3
+    ---------------------------------
+    IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SaveToS3') THEN
+        SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SaveToS3';
+        UPDATE public.smartflow_tool SET action = 'output', content = 'file', name = 'saveToS3', description = 'Serialize content and upload a file to AWS S3 using a registered connection (txt, md, csv, json, xlsx, parquet, duckdb, docx, pptx).', output_suffix = NULL WHERE tool = 'SaveToS3';
+        RAISE NOTICE 'Existing Tool [%]: id=%','SaveToS3', tool_id;
+        DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
+    ELSE
+        tool_id := uuid_generate_v7();
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by)
+    VALUES (tool_id, user_id, TRUE, 'output', 'file', 'SaveToS3', 'saveToS3', 'Serialize content and upload a file to AWS S3 using a registered connection (txt, md, csv, json, xlsx, parquet, duckdb, docx, pptx).', 'active', NULL, False, False, user_id, user_id);
+        RAISE NOTICE 'New Tool [%]: id=%','SaveToS3', tool_id;
+    END IF;
+
+    param_id_1 := uuid_generate_v7();
+    param_id_2 := uuid_generate_v7();
+    param_id_3 := uuid_generate_v7();
+    param_id_4 := uuid_generate_v7();
+    param_id_5 := uuid_generate_v7();
+    param_id_6 := uuid_generate_v7();
+    param_id_7 := uuid_generate_v7();
+
+    INSERT INTO public.smartflow_tool_param (id, user_id, smartflow_tool_id, seq_no, is_required, name, description, type, options, default_value, allow_variable, created_by, updated_by)
+    VALUES
+    (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Dataset to be saved to S3.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
+    (param_id_2, user_id, tool_id, 2, TRUE, 'connection_id', 'Registered S3 connection identifier from CreateS3Connection.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_3, user_id, tool_id, 3, FALSE, 'bucket', 'Destination S3 bucket. Defaults to the connection bucket when omitted.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_4, user_id, tool_id, 4, FALSE, 'folder_path', 'S3 key prefix (folder) for the uploaded file.', 'str', NULL, '', TRUE, user_id, user_id),
+    (param_id_5, user_id, tool_id, 5, TRUE, 'filename', 'Destination file name.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_6, user_id, tool_id, 6, TRUE, 'output_format', 'Serialization format for the uploaded file.', 'dropdown', '["txt", "md", "csv", "json", "xlsx", "parquet", "duckdb", "docx", "pptx", "png", "jpg", "jpeg", "webp", "gif", "bmp", "tif", "tiff"]', 'csv', FALSE, user_id, user_id),
+    (param_id_7, user_id, tool_id, 7, FALSE, 'upload_mode', 'S3 upload mode when the object already exists.', 'dropdown', '["overwrite", "add", "update"]', 'overwrite', FALSE, user_id, user_id);
 
 END;
 $$

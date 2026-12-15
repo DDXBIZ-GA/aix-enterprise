@@ -5,6 +5,7 @@ console_server/ssl/*
 deploy/.env.console
 deploy/.env.db
 deploy/nginx/platform-auth.conf
+deploy/nginx/console-web-local.conf
 database/updates/archive/*
 !database/updates/archive/.gitkeep
 ai_worker/

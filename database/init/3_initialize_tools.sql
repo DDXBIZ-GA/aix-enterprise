@@ -28,13 +28,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'AddDatabaseConnection') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'AddDatabaseConnection';
-        UPDATE public.smartflow_tool SET action = 'platform', content = 'database', name = 'addDatabaseConnection', description = 'Add and register a reusable external database connection.', output_suffix = NULL WHERE tool = 'AddDatabaseConnection';
+        UPDATE public.smartflow_tool SET action = 'platform', content = 'database', name = 'addDatabaseConnection', description = 'Add and register a reusable external database connection.', output_suffix = NULL, search_tags = NULL WHERE tool = 'AddDatabaseConnection';
         RAISE NOTICE 'Existing Tool [%]: id=%','AddDatabaseConnection', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'platform', 'database', 'AddDatabaseConnection', 'addDatabaseConnection', 'Add and register a reusable external database connection.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'platform', 'database', 'AddDatabaseConnection', 'addDatabaseConnection', 'Add and register a reusable external database connection.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','AddDatabaseConnection', tool_id;
     END IF;
 
@@ -74,13 +74,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'AddRecordID') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'AddRecordID';
-        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'addRecordID', description = 'Add a sequential record ID column, optionally partitioned and ordered.', output_suffix = NULL WHERE tool = 'AddRecordID';
+        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'addRecordID', description = 'Add a sequential record ID column, optionally partitioned and ordered.', output_suffix = NULL, search_tags = NULL WHERE tool = 'AddRecordID';
         RAISE NOTICE 'Existing Tool [%]: id=%','AddRecordID', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'AddRecordID', 'addRecordID', 'Add a sequential record ID column, optionally partitioned and ordered.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'AddRecordID', 'addRecordID', 'Add a sequential record ID column, optionally partitioned and ordered.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','AddRecordID', tool_id;
     END IF;
 
@@ -110,13 +110,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'AiLlmQuery') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'AiLlmQuery';
-        UPDATE public.smartflow_tool SET action = 'ai', content = 'data', name = 'aiLlmQuery', description = 'Execute an LLM query against input data, processing each record in the dataset separately.', output_suffix = NULL WHERE tool = 'AiLlmQuery';
+        UPDATE public.smartflow_tool SET action = 'ai', content = 'data', name = 'aiLlmQuery', description = 'Execute an LLM query against input data, processing each record in the dataset separately.', output_suffix = NULL, search_tags = NULL WHERE tool = 'AiLlmQuery';
         RAISE NOTICE 'Existing Tool [%]: id=%','AiLlmQuery', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'ai', 'data', 'AiLlmQuery', 'aiLlmQuery', 'Execute an LLM query against input data, processing each record in the dataset separately.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'ai', 'data', 'AiLlmQuery', 'aiLlmQuery', 'Execute an LLM query against input data, processing each record in the dataset separately.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','AiLlmQuery', tool_id;
     END IF;
 
@@ -142,13 +142,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'AppendColumns') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'AppendColumns';
-        UPDATE public.smartflow_tool SET action = 'combine', content = 'data', name = 'appendColumns', description = 'Combine two datasets side-by-side by row position, appending columns from data2 to the right of data.', output_suffix = NULL WHERE tool = 'AppendColumns';
+        UPDATE public.smartflow_tool SET action = 'combine', content = 'data', name = 'appendColumns', description = 'Combine two datasets side-by-side by row position, appending columns from data2 to the right of data.', output_suffix = NULL, search_tags = '["Side by Side Merge", "Row by Row Merge"]' WHERE tool = 'AppendColumns';
         RAISE NOTICE 'Existing Tool [%]: id=%','AppendColumns', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'combine', 'data', 'AppendColumns', 'appendColumns', 'Combine two datasets side-by-side by row position, appending columns from data2 to the right of data.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'combine', 'data', 'AppendColumns', 'appendColumns', 'Combine two datasets side-by-side by row position, appending columns from data2 to the right of data.', 'active', NULL, False, False, user_id, user_id, '["Side by Side Merge", "Row by Row Merge"]');
         RAISE NOTICE 'New Tool [%]: id=%','AppendColumns', tool_id;
     END IF;
 
@@ -166,13 +166,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'AppendRows') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'AppendRows';
-        UPDATE public.smartflow_tool SET action = 'combine', content = 'data', name = 'appendRows', description = 'Vertically stack two datasets with identical column names and order (strict schema).', output_suffix = NULL WHERE tool = 'AppendRows';
+        UPDATE public.smartflow_tool SET action = 'combine', content = 'data', name = 'appendRows', description = 'Vertically stack two datasets with identical column names and order (strict schema).', output_suffix = NULL, search_tags = '["stack"]' WHERE tool = 'AppendRows';
         RAISE NOTICE 'Existing Tool [%]: id=%','AppendRows', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'combine', 'data', 'AppendRows', 'appendRows', 'Vertically stack two datasets with identical column names and order (strict schema).', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'combine', 'data', 'AppendRows', 'appendRows', 'Vertically stack two datasets with identical column names and order (strict schema).', 'active', NULL, False, False, user_id, user_id, '["stack"]');
         RAISE NOTICE 'New Tool [%]: id=%','AppendRows', tool_id;
     END IF;
 
@@ -190,13 +190,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ApplyFormula') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ApplyFormula';
-        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'applyFormula', description = 'Create or overwrite columns using row-level formula expressions.', output_suffix = NULL WHERE tool = 'ApplyFormula';
+        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'applyFormula', description = 'Create or overwrite columns using row-level formula expressions.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ApplyFormula';
         RAISE NOTICE 'Existing Tool [%]: id=%','ApplyFormula', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'ApplyFormula', 'applyFormula', 'Create or overwrite columns using row-level formula expressions.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'ApplyFormula', 'applyFormula', 'Create or overwrite columns using row-level formula expressions.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ApplyFormula', tool_id;
     END IF;
 
@@ -214,13 +214,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'AskAssistant') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'AskAssistant';
-        UPDATE public.smartflow_tool SET action = 'ai', content = 'data', name = 'askAssistant', description = 'Ask an assistant a question and return relevant information.', output_suffix = NULL WHERE tool = 'AskAssistant';
+        UPDATE public.smartflow_tool SET action = 'ai', content = 'data', name = 'askAssistant', description = 'Ask an assistant a question and return relevant information.', output_suffix = NULL, search_tags = NULL WHERE tool = 'AskAssistant';
         RAISE NOTICE 'Existing Tool [%]: id=%','AskAssistant', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'ai', 'data', 'AskAssistant', 'askAssistant', 'Ask an assistant a question and return relevant information.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'ai', 'data', 'AskAssistant', 'askAssistant', 'Ask an assistant a question and return relevant information.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','AskAssistant', tool_id;
     END IF;
 
@@ -240,13 +240,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'Block') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'Block';
-        UPDATE public.smartflow_tool SET action = 'developer', content = 'workflow', name = 'block', description = 'Stop the pipeline execution and wait for the user to continue.', output_suffix = NULL WHERE tool = 'Block';
+        UPDATE public.smartflow_tool SET action = 'developer', content = 'workflow', name = 'block', description = 'Stop the pipeline execution and wait for the user to continue.', output_suffix = NULL, search_tags = '["Stop"]' WHERE tool = 'Block';
         RAISE NOTICE 'Existing Tool [%]: id=%','Block', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'developer', 'workflow', 'Block', 'block', 'Stop the pipeline execution and wait for the user to continue.', 'active', NULL, False, True, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'developer', 'workflow', 'Block', 'block', 'Stop the pipeline execution and wait for the user to continue.', 'active', NULL, False, True, user_id, user_id, '["Stop"]');
         RAISE NOTICE 'New Tool [%]: id=%','Block', tool_id;
     END IF;
 
@@ -260,13 +260,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'BlockUntilDone') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'BlockUntilDone';
-        UPDATE public.smartflow_tool SET action = 'developer', content = 'workflow', name = 'blockUntilDone', description = 'Pass data through unchanged while preserving Alteryx Block Until Done compatibility.', output_suffix = NULL WHERE tool = 'BlockUntilDone';
+        UPDATE public.smartflow_tool SET action = 'developer', content = 'workflow', name = 'blockUntilDone', description = 'Pass data through unchanged while preserving Alteryx Block Until Done compatibility.', output_suffix = NULL, search_tags = NULL WHERE tool = 'BlockUntilDone';
         RAISE NOTICE 'Existing Tool [%]: id=%','BlockUntilDone', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'developer', 'workflow', 'BlockUntilDone', 'blockUntilDone', 'Pass data through unchanged while preserving Alteryx Block Until Done compatibility.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'developer', 'workflow', 'BlockUntilDone', 'blockUntilDone', 'Pass data through unchanged while preserving Alteryx Block Until Done compatibility.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','BlockUntilDone', tool_id;
     END IF;
 
@@ -282,13 +282,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CallRestApi') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'CallRestApi';
-        UPDATE public.smartflow_tool SET action = 'extract', content = 'api', name = 'callRestApi', description = 'Call an external REST API endpoint with configurable authentication, headers, query parameters, and payload.', output_suffix = NULL WHERE tool = 'CallRestApi';
+        UPDATE public.smartflow_tool SET action = 'extract', content = 'api', name = 'callRestApi', description = 'Call an external REST API endpoint with configurable authentication, headers, query parameters, and payload.', output_suffix = NULL, search_tags = NULL WHERE tool = 'CallRestApi';
         RAISE NOTICE 'Existing Tool [%]: id=%','CallRestApi', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'extract', 'api', 'CallRestApi', 'callRestApi', 'Call an external REST API endpoint with configurable authentication, headers, query parameters, and payload.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'extract', 'api', 'CallRestApi', 'callRestApi', 'Call an external REST API endpoint with configurable authentication, headers, query parameters, and payload.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','CallRestApi', tool_id;
     END IF;
 
@@ -328,13 +328,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CleanText') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'CleanText';
-        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'cleanText', description = 'Trim, normalize whitespace, strip invisible characters, optionally remove punctuation from text columns.', output_suffix = NULL WHERE tool = 'CleanText';
+        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'cleanText', description = 'Trim, normalize whitespace, strip invisible characters, optionally remove punctuation from text columns.', output_suffix = NULL, search_tags = '["Cleansing"]' WHERE tool = 'CleanText';
         RAISE NOTICE 'Existing Tool [%]: id=%','CleanText', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'CleanText', 'cleanText', 'Trim, normalize whitespace, strip invisible characters, optionally remove punctuation from text columns.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'CleanText', 'cleanText', 'Trim, normalize whitespace, strip invisible characters, optionally remove punctuation from text columns.', 'active', NULL, False, False, user_id, user_id, '["Cleansing"]');
         RAISE NOTICE 'New Tool [%]: id=%','CleanText', tool_id;
     END IF;
 
@@ -366,13 +366,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CompareDocument') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'CompareDocument';
-        UPDATE public.smartflow_tool SET action = 'platform', content = 'document', name = 'compareDocument', description = 'Compare student report documents for same-student progression and cross-student similarity using an application/rubric configuration.', output_suffix = '["comparison", "section_comparison", "keyword_comparison", "summary_comparison"]' WHERE tool = 'CompareDocument';
+        UPDATE public.smartflow_tool SET action = 'platform', content = 'document', name = 'compareDocument', description = 'Compare student report documents for same-student progression and cross-student similarity using an application/rubric configuration.', output_suffix = '["comparison", "section_comparison", "keyword_comparison", "summary_comparison"]', search_tags = NULL WHERE tool = 'CompareDocument';
         RAISE NOTICE 'Existing Tool [%]: id=%','CompareDocument', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'platform', 'document', 'CompareDocument', 'compareDocument', 'Compare student report documents for same-student progression and cross-student similarity using an application/rubric configuration.', 'active', '["comparison", "section_comparison", "keyword_comparison", "summary_comparison"]', False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'platform', 'document', 'CompareDocument', 'compareDocument', 'Compare student report documents for same-student progression and cross-student similarity using an application/rubric configuration.', 'active', '["comparison", "section_comparison", "keyword_comparison", "summary_comparison"]', False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','CompareDocument', tool_id;
     END IF;
 
@@ -404,13 +404,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ComposeDocX') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ComposeDocX';
-        UPDATE public.smartflow_tool SET action = 'format_compose', content = 'document', name = 'composeDocX', description = 'Merge a dataset into a DOCX template and return file_bytes per output for downstream save or email tools.', output_suffix = NULL WHERE tool = 'ComposeDocX';
+        UPDATE public.smartflow_tool SET action = 'format_compose', content = 'document', name = 'composeDocX', description = 'Merge a dataset into a DOCX template and return file_bytes per output for downstream save or email tools.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ComposeDocX';
         RAISE NOTICE 'Existing Tool [%]: id=%','ComposeDocX', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'format_compose', 'document', 'ComposeDocX', 'composeDocX', 'Merge a dataset into a DOCX template and return file_bytes per output for downstream save or email tools.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'format_compose', 'document', 'ComposeDocX', 'composeDocX', 'Merge a dataset into a DOCX template and return file_bytes per output for downstream save or email tools.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ComposeDocX', tool_id;
     END IF;
 
@@ -430,13 +430,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ComposeExcel') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ComposeExcel';
-        UPDATE public.smartflow_tool SET action = 'format_compose', content = 'excel', name = 'composeExcel', description = 'Build an Excel workbook from an optional XLSXSchema JSON plan and/or plain upstream datasets.', output_suffix = NULL WHERE tool = 'ComposeExcel';
+        UPDATE public.smartflow_tool SET action = 'format_compose', content = 'excel', name = 'composeExcel', description = 'Build an Excel workbook from an optional XLSXSchema JSON plan and/or plain upstream datasets.', output_suffix = NULL, search_tags = '["xlsx"]' WHERE tool = 'ComposeExcel';
         RAISE NOTICE 'Existing Tool [%]: id=%','ComposeExcel', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'format_compose', 'excel', 'ComposeExcel', 'composeExcel', 'Build an Excel workbook from an optional XLSXSchema JSON plan and/or plain upstream datasets.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'format_compose', 'excel', 'ComposeExcel', 'composeExcel', 'Build an Excel workbook from an optional XLSXSchema JSON plan and/or plain upstream datasets.', 'active', NULL, False, False, user_id, user_id, '["xlsx"]');
         RAISE NOTICE 'New Tool [%]: id=%','ComposeExcel', tool_id;
     END IF;
 
@@ -458,13 +458,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ComposeHTML') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ComposeHTML';
-        UPDATE public.smartflow_tool SET action = 'format_compose', content = 'html', name = 'composeHTML', description = 'Merge a dataset into an HTML, TXT, or Markdown template and return file_bytes per output for downstream save or email tools.', output_suffix = NULL WHERE tool = 'ComposeHTML';
+        UPDATE public.smartflow_tool SET action = 'format_compose', content = 'html', name = 'composeHTML', description = 'Merge a dataset into an HTML, TXT, or Markdown template and return file_bytes per output for downstream save or email tools.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ComposeHTML';
         RAISE NOTICE 'Existing Tool [%]: id=%','ComposeHTML', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'format_compose', 'html', 'ComposeHTML', 'composeHTML', 'Merge a dataset into an HTML, TXT, or Markdown template and return file_bytes per output for downstream save or email tools.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'format_compose', 'html', 'ComposeHTML', 'composeHTML', 'Merge a dataset into an HTML, TXT, or Markdown template and return file_bytes per output for downstream save or email tools.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ComposeHTML', tool_id;
     END IF;
 
@@ -488,13 +488,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ComposePPTX') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ComposePPTX';
-        UPDATE public.smartflow_tool SET action = 'format_compose', content = 'powerpoint', name = 'composePPTX', description = 'Build a PowerPoint deck from a PPTXSchema JSON plan with inline slide data and optional upstream datasets.', output_suffix = NULL WHERE tool = 'ComposePPTX';
+        UPDATE public.smartflow_tool SET action = 'format_compose', content = 'powerpoint', name = 'composePPTX', description = 'Build a PowerPoint deck from a PPTXSchema JSON plan with inline slide data and optional upstream datasets.', output_suffix = NULL, search_tags = '["PowerPoint"]' WHERE tool = 'ComposePPTX';
         RAISE NOTICE 'Existing Tool [%]: id=%','ComposePPTX', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'format_compose', 'powerpoint', 'ComposePPTX', 'composePPTX', 'Build a PowerPoint deck from a PPTXSchema JSON plan with inline slide data and optional upstream datasets.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'format_compose', 'powerpoint', 'ComposePPTX', 'composePPTX', 'Build a PowerPoint deck from a PPTXSchema JSON plan with inline slide data and optional upstream datasets.', 'active', NULL, False, False, user_id, user_id, '["PowerPoint"]');
         RAISE NOTICE 'New Tool [%]: id=%','ComposePPTX', tool_id;
     END IF;
 
@@ -514,13 +514,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ConvertAYXtoAIX') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ConvertAYXtoAIX';
-        UPDATE public.smartflow_tool SET action = 'platform', content = 'workflow', name = 'convertAYXtoAIX', description = 'Convert Alteryx workflow files into AiX Smartflow pipeline definitions.', output_suffix = NULL WHERE tool = 'ConvertAYXtoAIX';
+        UPDATE public.smartflow_tool SET action = 'platform', content = 'workflow', name = 'convertAYXtoAIX', description = 'Convert Alteryx workflow files into AiX Smartflow pipeline definitions.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ConvertAYXtoAIX';
         RAISE NOTICE 'Existing Tool [%]: id=%','ConvertAYXtoAIX', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'platform', 'workflow', 'ConvertAYXtoAIX', 'convertAYXtoAIX', 'Convert Alteryx workflow files into AiX Smartflow pipeline definitions.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'platform', 'workflow', 'ConvertAYXtoAIX', 'convertAYXtoAIX', 'Convert Alteryx workflow files into AiX Smartflow pipeline definitions.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ConvertAYXtoAIX', tool_id;
     END IF;
 
@@ -546,13 +546,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ConvertDocumentToImage') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ConvertDocumentToImage';
-        UPDATE public.smartflow_tool SET action = 'read', content = 'image', name = 'convertDocumentToImage', description = 'Convert PDF and image files from a file-list dataset into one PNG row per page (file_bytes) for DescribeImage or Save* tools.', output_suffix = NULL WHERE tool = 'ConvertDocumentToImage';
+        UPDATE public.smartflow_tool SET action = 'read', content = 'image', name = 'convertDocumentToImage', description = 'Convert PDF and image files from a file-list dataset into one PNG row per page (file_bytes) for DescribeImage or Save* tools.', output_suffix = NULL, search_tags = '["PDF to Image"]' WHERE tool = 'ConvertDocumentToImage';
         RAISE NOTICE 'Existing Tool [%]: id=%','ConvertDocumentToImage', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'read', 'image', 'ConvertDocumentToImage', 'convertDocumentToImage', 'Convert PDF and image files from a file-list dataset into one PNG row per page (file_bytes) for DescribeImage or Save* tools.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'read', 'image', 'ConvertDocumentToImage', 'convertDocumentToImage', 'Convert PDF and image files from a file-list dataset into one PNG row per page (file_bytes) for DescribeImage or Save* tools.', 'active', NULL, False, False, user_id, user_id, '["PDF to Image"]');
         RAISE NOTICE 'New Tool [%]: id=%','ConvertDocumentToImage', tool_id;
     END IF;
 
@@ -572,13 +572,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CreateDropboxConnection') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'CreateDropboxConnection';
-        UPDATE public.smartflow_tool SET action = 'platform', content = 'file', name = 'createDropboxConnection', description = 'Create and register a reusable Dropbox connection.', output_suffix = NULL WHERE tool = 'CreateDropboxConnection';
+        UPDATE public.smartflow_tool SET action = 'platform', content = 'file', name = 'createDropboxConnection', description = 'Create and register a reusable Dropbox connection.', output_suffix = NULL, search_tags = NULL WHERE tool = 'CreateDropboxConnection';
         RAISE NOTICE 'Existing Tool [%]: id=%','CreateDropboxConnection', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'platform', 'file', 'CreateDropboxConnection', 'createDropboxConnection', 'Create and register a reusable Dropbox connection.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'platform', 'file', 'CreateDropboxConnection', 'createDropboxConnection', 'Create and register a reusable Dropbox connection.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','CreateDropboxConnection', tool_id;
     END IF;
 
@@ -606,13 +606,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CreateJsonInput') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'CreateJsonInput';
-        UPDATE public.smartflow_tool SET action = 'input', content = 'json', name = 'createJsonInput', description = 'Create a structured dataset from user-provided JSON (object, array of objects, or JSON string).', output_suffix = NULL WHERE tool = 'CreateJsonInput';
+        UPDATE public.smartflow_tool SET action = 'input', content = 'json', name = 'createJsonInput', description = 'Create a structured dataset from user-provided JSON (object, array of objects, or JSON string).', output_suffix = NULL, search_tags = NULL WHERE tool = 'CreateJsonInput';
         RAISE NOTICE 'Existing Tool [%]: id=%','CreateJsonInput', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'input', 'json', 'CreateJsonInput', 'createJsonInput', 'Create a structured dataset from user-provided JSON (object, array of objects, or JSON string).', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'input', 'json', 'CreateJsonInput', 'createJsonInput', 'Create a structured dataset from user-provided JSON (object, array of objects, or JSON string).', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','CreateJsonInput', tool_id;
     END IF;
 
@@ -628,13 +628,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CreateProject') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'CreateProject';
-        UPDATE public.smartflow_tool SET action = 'project', content = 'setting', name = 'createProject', description = 'Create a new project with a name, optional description, folder, and source.', output_suffix = NULL WHERE tool = 'CreateProject';
+        UPDATE public.smartflow_tool SET action = 'project', content = 'setting', name = 'createProject', description = 'Create a new project with a name, optional description, folder, and source.', output_suffix = NULL, search_tags = '["Convert Alteryx"]' WHERE tool = 'CreateProject';
         RAISE NOTICE 'Existing Tool [%]: id=%','CreateProject', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'project', 'setting', 'CreateProject', 'createProject', 'Create a new project with a name, optional description, folder, and source.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'project', 'setting', 'CreateProject', 'createProject', 'Create a new project with a name, optional description, folder, and source.', 'active', NULL, False, False, user_id, user_id, '["Convert Alteryx"]');
         RAISE NOTICE 'New Tool [%]: id=%','CreateProject', tool_id;
     END IF;
 
@@ -656,13 +656,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CrossJoin') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'CrossJoin';
-        UPDATE public.smartflow_tool SET action = 'combine', content = 'data', name = 'crossJoin', description = 'Cartesian product of two datasets (every row * every row).', output_suffix = NULL WHERE tool = 'CrossJoin';
+        UPDATE public.smartflow_tool SET action = 'combine', content = 'data', name = 'crossJoin', description = 'Cartesian product of two datasets (every row * every row).', output_suffix = NULL, search_tags = '["cartesian", "multiply rows"]' WHERE tool = 'CrossJoin';
         RAISE NOTICE 'Existing Tool [%]: id=%','CrossJoin', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'combine', 'data', 'CrossJoin', 'crossJoin', 'Cartesian product of two datasets (every row * every row).', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'combine', 'data', 'CrossJoin', 'crossJoin', 'Cartesian product of two datasets (every row * every row).', 'active', NULL, False, False, user_id, user_id, '["cartesian", "multiply rows"]');
         RAISE NOTICE 'New Tool [%]: id=%','CrossJoin', tool_id;
     END IF;
 
@@ -680,13 +680,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CrossTabData') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'CrossTabData';
-        UPDATE public.smartflow_tool SET action = 'transform', content = 'data', name = 'crossTabData', description = 'Pivot: group rows and spread header_field values into columns with aggregations.', output_suffix = NULL WHERE tool = 'CrossTabData';
+        UPDATE public.smartflow_tool SET action = 'transform', content = 'data', name = 'crossTabData', description = 'Pivot: group rows and spread header_field values into columns with aggregations.', output_suffix = NULL, search_tags = '["Pivot Table"]' WHERE tool = 'CrossTabData';
         RAISE NOTICE 'Existing Tool [%]: id=%','CrossTabData', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'transform', 'data', 'CrossTabData', 'crossTabData', 'Pivot: group rows and spread header_field values into columns with aggregations.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'transform', 'data', 'CrossTabData', 'crossTabData', 'Pivot: group rows and spread header_field values into columns with aggregations.', 'active', NULL, False, False, user_id, user_id, '["Pivot Table"]');
         RAISE NOTICE 'New Tool [%]: id=%','CrossTabData', tool_id;
     END IF;
 
@@ -712,13 +712,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'DescribeImage') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'DescribeImage';
-        UPDATE public.smartflow_tool SET action = 'ai', content = 'image', name = 'describeImage', description = 'Describe images from a multi-source file-list dataset using a vision LLM (not OCR).', output_suffix = NULL WHERE tool = 'DescribeImage';
+        UPDATE public.smartflow_tool SET action = 'ai', content = 'image', name = 'describeImage', description = 'Describe images from a multi-source file-list dataset using a vision LLM (not OCR).', output_suffix = NULL, search_tags = NULL WHERE tool = 'DescribeImage';
         RAISE NOTICE 'Existing Tool [%]: id=%','DescribeImage', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'ai', 'image', 'DescribeImage', 'describeImage', 'Describe images from a multi-source file-list dataset using a vision LLM (not OCR).', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'ai', 'image', 'DescribeImage', 'describeImage', 'Describe images from a multi-source file-list dataset using a vision LLM (not OCR).', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','DescribeImage', tool_id;
     END IF;
 
@@ -746,13 +746,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'Download') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'Download';
-        UPDATE public.smartflow_tool SET action = 'extract', content = 'web', name = 'download', description = 'Fetch URL content for each input row into DownloadData and DownloadHeaders; use downstream tools to parse or transform the response.', output_suffix = NULL WHERE tool = 'Download';
+        UPDATE public.smartflow_tool SET action = 'extract', content = 'web', name = 'download', description = 'Fetch URL content for each input row into DownloadData and DownloadHeaders; use downstream tools to parse or transform the response.', output_suffix = NULL, search_tags = '["URL"]' WHERE tool = 'Download';
         RAISE NOTICE 'Existing Tool [%]: id=%','Download', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'extract', 'web', 'Download', 'download', 'Fetch URL content for each input row into DownloadData and DownloadHeaders; use downstream tools to parse or transform the response.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'extract', 'web', 'Download', 'download', 'Fetch URL content for each input row into DownloadData and DownloadHeaders; use downstream tools to parse or transform the response.', 'active', NULL, False, False, user_id, user_id, '["URL"]');
         RAISE NOTICE 'New Tool [%]: id=%','Download', tool_id;
     END IF;
 
@@ -792,13 +792,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'DynamicApplyFormula') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'DynamicApplyFormula';
-        UPDATE public.smartflow_tool SET action = 'developer', content = 'data', name = 'dynamicApplyFormula', description = 'Apply row-level formula rules from a formula table dataset onto a primary dataset.', output_suffix = NULL WHERE tool = 'DynamicApplyFormula';
+        UPDATE public.smartflow_tool SET action = 'developer', content = 'data', name = 'dynamicApplyFormula', description = 'Apply row-level formula rules from a formula table dataset onto a primary dataset.', output_suffix = NULL, search_tags = NULL WHERE tool = 'DynamicApplyFormula';
         RAISE NOTICE 'Existing Tool [%]: id=%','DynamicApplyFormula', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'developer', 'data', 'DynamicApplyFormula', 'dynamicApplyFormula', 'Apply row-level formula rules from a formula table dataset onto a primary dataset.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'developer', 'data', 'DynamicApplyFormula', 'dynamicApplyFormula', 'Apply row-level formula rules from a formula table dataset onto a primary dataset.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','DynamicApplyFormula', tool_id;
     END IF;
 
@@ -826,13 +826,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'DynamicRenameColumn') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'DynamicRenameColumn';
-        UPDATE public.smartflow_tool SET action = 'developer', content = 'data', name = 'dynamicRenameColumn', description = 'Rename columns dynamically using a lookup dataset, right-input metadata, or first-row headers.', output_suffix = NULL WHERE tool = 'DynamicRenameColumn';
+        UPDATE public.smartflow_tool SET action = 'developer', content = 'data', name = 'dynamicRenameColumn', description = 'Rename columns dynamically using a lookup dataset, right-input metadata, or first-row headers.', output_suffix = NULL, search_tags = NULL WHERE tool = 'DynamicRenameColumn';
         RAISE NOTICE 'Existing Tool [%]: id=%','DynamicRenameColumn', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'developer', 'data', 'DynamicRenameColumn', 'dynamicRenameColumn', 'Rename columns dynamically using a lookup dataset, right-input metadata, or first-row headers.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'developer', 'data', 'DynamicRenameColumn', 'dynamicRenameColumn', 'Rename columns dynamically using a lookup dataset, right-input metadata, or first-row headers.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','DynamicRenameColumn', tool_id;
     END IF;
 
@@ -862,13 +862,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'DynamicReplace') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'DynamicReplace';
-        UPDATE public.smartflow_tool SET action = 'developer', content = 'data', name = 'dynamicReplace', description = 'Resolve a template string by replacing a token with a runtime value from an upstream step.', output_suffix = NULL WHERE tool = 'DynamicReplace';
+        UPDATE public.smartflow_tool SET action = 'developer', content = 'data', name = 'dynamicReplace', description = 'Resolve a template string by replacing a token with a runtime value from an upstream step.', output_suffix = NULL, search_tags = NULL WHERE tool = 'DynamicReplace';
         RAISE NOTICE 'Existing Tool [%]: id=%','DynamicReplace', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'developer', 'data', 'DynamicReplace', 'dynamicReplace', 'Resolve a template string by replacing a token with a runtime value from an upstream step.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'developer', 'data', 'DynamicReplace', 'dynamicReplace', 'Resolve a template string by replacing a token with a runtime value from an upstream step.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','DynamicReplace', tool_id;
     END IF;
 
@@ -890,13 +890,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'DynamicSelectColumn') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'DynamicSelectColumn';
-        UPDATE public.smartflow_tool SET action = 'developer', content = 'data', name = 'dynamicSelectColumn', description = 'Keep or drop columns using a field-metadata expression evaluated per column.', output_suffix = NULL WHERE tool = 'DynamicSelectColumn';
+        UPDATE public.smartflow_tool SET action = 'developer', content = 'data', name = 'dynamicSelectColumn', description = 'Keep or drop columns using a field-metadata expression evaluated per column.', output_suffix = NULL, search_tags = NULL WHERE tool = 'DynamicSelectColumn';
         RAISE NOTICE 'Existing Tool [%]: id=%','DynamicSelectColumn', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'developer', 'data', 'DynamicSelectColumn', 'dynamicSelectColumn', 'Keep or drop columns using a field-metadata expression evaluated per column.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'developer', 'data', 'DynamicSelectColumn', 'dynamicSelectColumn', 'Keep or drop columns using a field-metadata expression evaluated per column.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','DynamicSelectColumn', tool_id;
     END IF;
 
@@ -914,13 +914,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'DynamicSelectFromList') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'DynamicSelectFromList';
-        UPDATE public.smartflow_tool SET action = 'developer', content = 'data', name = 'dynamicSelectFromList', description = 'Keep columns on the primary dataset whose names appear in a field list dataset.', output_suffix = NULL WHERE tool = 'DynamicSelectFromList';
+        UPDATE public.smartflow_tool SET action = 'developer', content = 'data', name = 'dynamicSelectFromList', description = 'Keep columns on the primary dataset whose names appear in a field list dataset.', output_suffix = NULL, search_tags = NULL WHERE tool = 'DynamicSelectFromList';
         RAISE NOTICE 'Existing Tool [%]: id=%','DynamicSelectFromList', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'developer', 'data', 'DynamicSelectFromList', 'dynamicSelectFromList', 'Keep columns on the primary dataset whose names appear in a field list dataset.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'developer', 'data', 'DynamicSelectFromList', 'dynamicSelectFromList', 'Keep columns on the primary dataset whose names appear in a field list dataset.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','DynamicSelectFromList', tool_id;
     END IF;
 
@@ -944,13 +944,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'DynamicSQL') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'DynamicSQL';
-        UPDATE public.smartflow_tool SET action = 'developer', content = 'database', name = 'dynamicSQL', description = 'Execute a SQL template once per input row, applying string replacements from column values, and merge all query results into one dataset.', output_suffix = NULL WHERE tool = 'DynamicSQL';
+        UPDATE public.smartflow_tool SET action = 'developer', content = 'database', name = 'dynamicSQL', description = 'Execute a SQL template once per input row, applying string replacements from column values, and merge all query results into one dataset.', output_suffix = NULL, search_tags = NULL WHERE tool = 'DynamicSQL';
         RAISE NOTICE 'Existing Tool [%]: id=%','DynamicSQL', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'developer', 'database', 'DynamicSQL', 'dynamicSQL', 'Execute a SQL template once per input row, applying string replacements from column values, and merge all query results into one dataset.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'developer', 'database', 'DynamicSQL', 'dynamicSQL', 'Execute a SQL template once per input row, applying string replacements from column values, and merge all query results into one dataset.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','DynamicSQL', tool_id;
     END IF;
 
@@ -980,13 +980,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ExtractApiResult') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ExtractApiResult';
-        UPDATE public.smartflow_tool SET action = 'extract', content = 'api', name = 'extractApiResult', description = 'Extract a nested object or list from an API response using a dot path.', output_suffix = NULL WHERE tool = 'ExtractApiResult';
+        UPDATE public.smartflow_tool SET action = 'extract', content = 'api', name = 'extractApiResult', description = 'Extract a nested object or list from an API response using a dot path.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ExtractApiResult';
         RAISE NOTICE 'Existing Tool [%]: id=%','ExtractApiResult', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'extract', 'api', 'ExtractApiResult', 'extractApiResult', 'Extract a nested object or list from an API response using a dot path.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'extract', 'api', 'ExtractApiResult', 'extractApiResult', 'Extract a nested object or list from an API response using a dot path.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ExtractApiResult', tool_id;
     END IF;
 
@@ -1004,13 +1004,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ExtractContent2Text') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ExtractContent2Text';
-        UPDATE public.smartflow_tool SET action = 'extract', content = 'document', name = 'extractContent2Text', description = 'Extract plain text from multi-source file-list documents (PDF, Word, PowerPoint, Excel), optionally per page.', output_suffix = NULL WHERE tool = 'ExtractContent2Text';
+        UPDATE public.smartflow_tool SET action = 'extract', content = 'document', name = 'extractContent2Text', description = 'Extract plain text from multi-source file-list documents (PDF, Word, PowerPoint, Excel), optionally per page.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ExtractContent2Text';
         RAISE NOTICE 'Existing Tool [%]: id=%','ExtractContent2Text', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'extract', 'document', 'ExtractContent2Text', 'extractContent2Text', 'Extract plain text from multi-source file-list documents (PDF, Word, PowerPoint, Excel), optionally per page.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'extract', 'document', 'ExtractContent2Text', 'extractContent2Text', 'Extract plain text from multi-source file-list documents (PDF, Word, PowerPoint, Excel), optionally per page.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ExtractContent2Text', tool_id;
     END IF;
 
@@ -1036,13 +1036,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ExtractWebContent') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ExtractWebContent';
-        UPDATE public.smartflow_tool SET action = 'extract', content = 'web', name = 'extractWebContent', description = 'Fetch and extract page text and metadata from URLs in a dataset.', output_suffix = NULL WHERE tool = 'ExtractWebContent';
+        UPDATE public.smartflow_tool SET action = 'extract', content = 'web', name = 'extractWebContent', description = 'Fetch and extract page text and metadata from URLs in a dataset.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ExtractWebContent';
         RAISE NOTICE 'Existing Tool [%]: id=%','ExtractWebContent', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'extract', 'web', 'ExtractWebContent', 'extractWebContent', 'Fetch and extract page text and metadata from URLs in a dataset.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'extract', 'web', 'ExtractWebContent', 'extractWebContent', 'Fetch and extract page text and metadata from URLs in a dataset.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ExtractWebContent', tool_id;
     END IF;
 
@@ -1064,13 +1064,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'FieldInfo') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'FieldInfo';
-        UPDATE public.smartflow_tool SET action = 'developer', content = 'data', name = 'fieldInfo', description = 'Emit one row per input column with Name, Type, and Size metadata.', output_suffix = NULL WHERE tool = 'FieldInfo';
+        UPDATE public.smartflow_tool SET action = 'developer', content = 'data', name = 'fieldInfo', description = 'Emit one row per input column with Name, Type, and Size metadata.', output_suffix = NULL, search_tags = NULL WHERE tool = 'FieldInfo';
         RAISE NOTICE 'Existing Tool [%]: id=%','FieldInfo', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'developer', 'data', 'FieldInfo', 'fieldInfo', 'Emit one row per input column with Name, Type, and Size metadata.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'developer', 'data', 'FieldInfo', 'fieldInfo', 'Emit one row per input column with Name, Type, and Size metadata.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','FieldInfo', tool_id;
     END IF;
 
@@ -1086,13 +1086,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'FilterData') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'FilterData';
-        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'filterData', description = 'Split a dataset into true and false outputs using a row-level filter expression.', output_suffix = '["true", "false"]' WHERE tool = 'FilterData';
+        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'filterData', description = 'Split a dataset into true and false outputs using a row-level filter expression.', output_suffix = '["true", "false"]', search_tags = NULL WHERE tool = 'FilterData';
         RAISE NOTICE 'Existing Tool [%]: id=%','FilterData', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'FilterData', 'filterData', 'Split a dataset into true and false outputs using a row-level filter expression.', 'active', '["true", "false"]', False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'FilterData', 'filterData', 'Split a dataset into true and false outputs using a row-level filter expression.', 'active', '["true", "false"]', False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','FilterData', tool_id;
     END IF;
 
@@ -1110,13 +1110,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'FindReplace') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'FindReplace';
-        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'findReplace', description = 'Find values in a column using a lookup dataset and replace matched text or append lookup fields (Alteryx Find Replace).', output_suffix = NULL WHERE tool = 'FindReplace';
+        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'findReplace', description = 'Find values in a column using a lookup dataset and replace matched text or append lookup fields (Alteryx Find Replace).', output_suffix = NULL, search_tags = NULL WHERE tool = 'FindReplace';
         RAISE NOTICE 'Existing Tool [%]: id=%','FindReplace', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'FindReplace', 'findReplace', 'Find values in a column using a lookup dataset and replace matched text or append lookup fields (Alteryx Find Replace).', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'FindReplace', 'findReplace', 'Find values in a column using a lookup dataset and replace matched text or append lookup fields (Alteryx Find Replace).', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','FindReplace', tool_id;
     END IF;
 
@@ -1152,13 +1152,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'FlattenData') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'FlattenData';
-        UPDATE public.smartflow_tool SET action = 'transform', content = 'data', name = 'flattenData', description = 'Flatten nested structures into columns; optionally explode array paths into rows.', output_suffix = NULL WHERE tool = 'FlattenData';
+        UPDATE public.smartflow_tool SET action = 'transform', content = 'data', name = 'flattenData', description = 'Flatten nested structures into columns; optionally explode array paths into rows.', output_suffix = NULL, search_tags = NULL WHERE tool = 'FlattenData';
         RAISE NOTICE 'Existing Tool [%]: id=%','FlattenData', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'transform', 'data', 'FlattenData', 'flattenData', 'Flatten nested structures into columns; optionally explode array paths into rows.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'transform', 'data', 'FlattenData', 'flattenData', 'Flatten nested structures into columns; optionally explode array paths into rows.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','FlattenData', tool_id;
     END IF;
 
@@ -1180,13 +1180,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'GenerateRows') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'GenerateRows';
-        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'generateRows', description = 'Expand each input record into rows using an Alteryx-style init / condition / loop expression.', output_suffix = NULL WHERE tool = 'GenerateRows';
+        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'generateRows', description = 'Expand each input record into rows using an Alteryx-style init / condition / loop expression.', output_suffix = NULL, search_tags = NULL WHERE tool = 'GenerateRows';
         RAISE NOTICE 'Existing Tool [%]: id=%','GenerateRows', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'GenerateRows', 'generateRows', 'Expand each input record into rows using an Alteryx-style init / condition / loop expression.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'GenerateRows', 'generateRows', 'Expand each input record into rows using an Alteryx-style init / condition / loop expression.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','GenerateRows', tool_id;
     END IF;
 
@@ -1212,13 +1212,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'GetKnowledgeBaseFiles') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'GetKnowledgeBaseFiles';
-        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'getKnowledgeBaseFiles', description = 'Get the files from a knowledge base.', output_suffix = NULL WHERE tool = 'GetKnowledgeBaseFiles';
+        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'getKnowledgeBaseFiles', description = 'Get the files from a knowledge base.', output_suffix = NULL, search_tags = '["Get KB"]' WHERE tool = 'GetKnowledgeBaseFiles';
         RAISE NOTICE 'Existing Tool [%]: id=%','GetKnowledgeBaseFiles', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'GetKnowledgeBaseFiles', 'getKnowledgeBaseFiles', 'Get the files from a knowledge base.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'GetKnowledgeBaseFiles', 'getKnowledgeBaseFiles', 'Get the files from a knowledge base.', 'active', NULL, False, False, user_id, user_id, '["Get KB"]');
         RAISE NOTICE 'New Tool [%]: id=%','GetKnowledgeBaseFiles', tool_id;
     END IF;
 
@@ -1234,13 +1234,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'HandleMissingValues') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'HandleMissingValues';
-        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'handleMissingValues', description = 'Fill or convert null, empty, or whitespace values using declarative actions.', output_suffix = NULL WHERE tool = 'HandleMissingValues';
+        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'handleMissingValues', description = 'Fill or convert null, empty, or whitespace values using declarative actions.', output_suffix = NULL, search_tags = NULL WHERE tool = 'HandleMissingValues';
         RAISE NOTICE 'Existing Tool [%]: id=%','HandleMissingValues', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'HandleMissingValues', 'handleMissingValues', 'Fill or convert null, empty, or whitespace values using declarative actions.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'HandleMissingValues', 'handleMissingValues', 'Fill or convert null, empty, or whitespace values using declarative actions.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','HandleMissingValues', tool_id;
     END IF;
 
@@ -1264,13 +1264,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ImportSmartflow') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ImportSmartflow';
-        UPDATE public.smartflow_tool SET action = 'platform', content = 'workflow', name = 'importSmartflow', description = 'Read AiX Smartflow import JSON files and optionally create assistant and pipeline records in AppServer.', output_suffix = NULL WHERE tool = 'ImportSmartflow';
+        UPDATE public.smartflow_tool SET action = 'platform', content = 'workflow', name = 'importSmartflow', description = 'Read AiX Smartflow import JSON files and optionally create assistant and pipeline records in AppServer.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ImportSmartflow';
         RAISE NOTICE 'Existing Tool [%]: id=%','ImportSmartflow', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'platform', 'workflow', 'ImportSmartflow', 'importSmartflow', 'Read AiX Smartflow import JSON files and optionally create assistant and pipeline records in AppServer.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'platform', 'workflow', 'ImportSmartflow', 'importSmartflow', 'Read AiX Smartflow import JSON files and optionally create assistant and pipeline records in AppServer.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ImportSmartflow', tool_id;
     END IF;
 
@@ -1288,13 +1288,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'InspectPPTXTemplate') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'InspectPPTXTemplate';
-        UPDATE public.smartflow_tool SET action = 'format_compose', content = 'powerpoint', name = 'inspectPPTXTemplate', description = 'Read a PowerPoint template and generate an editable JSON mapping of layouts and named panels.', output_suffix = '["templateMapping", "layoutCatalog"]' WHERE tool = 'InspectPPTXTemplate';
+        UPDATE public.smartflow_tool SET action = 'format_compose', content = 'powerpoint', name = 'inspectPPTXTemplate', description = 'Read a PowerPoint template and generate an editable JSON mapping of layouts and named panels.', output_suffix = '["templateMapping", "layoutCatalog"]', search_tags = '["PowerPoint"]' WHERE tool = 'InspectPPTXTemplate';
         RAISE NOTICE 'Existing Tool [%]: id=%','InspectPPTXTemplate', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'format_compose', 'powerpoint', 'InspectPPTXTemplate', 'inspectPPTXTemplate', 'Read a PowerPoint template and generate an editable JSON mapping of layouts and named panels.', 'active', '["templateMapping", "layoutCatalog"]', False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'format_compose', 'powerpoint', 'InspectPPTXTemplate', 'inspectPPTXTemplate', 'Read a PowerPoint template and generate an editable JSON mapping of layouts and named panels.', 'active', '["templateMapping", "layoutCatalog"]', False, False, user_id, user_id, '["PowerPoint"]');
         RAISE NOTICE 'New Tool [%]: id=%','InspectPPTXTemplate', tool_id;
     END IF;
 
@@ -1310,13 +1310,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'JoinData') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'JoinData';
-        UPDATE public.smartflow_tool SET action = 'combine', content = 'data', name = 'joinData', description = 'Join two datasets on keys; outputs matched rows plus left-only and right-only unmatched rows.', output_suffix = '["left", "join", "right"]' WHERE tool = 'JoinData';
+        UPDATE public.smartflow_tool SET action = 'combine', content = 'data', name = 'joinData', description = 'Join two datasets on keys; outputs matched rows plus left-only and right-only unmatched rows.', output_suffix = '["left", "join", "right"]', search_tags = NULL WHERE tool = 'JoinData';
         RAISE NOTICE 'Existing Tool [%]: id=%','JoinData', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'combine', 'data', 'JoinData', 'joinData', 'Join two datasets on keys; outputs matched rows plus left-only and right-only unmatched rows.', 'active', '["left", "join", "right"]', False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'combine', 'data', 'JoinData', 'joinData', 'Join two datasets on keys; outputs matched rows plus left-only and right-only unmatched rows.', 'active', '["left", "join", "right"]', False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','JoinData', tool_id;
     END IF;
 
@@ -1340,13 +1340,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'JoinMultiple') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'JoinMultiple';
-        UPDATE public.smartflow_tool SET action = 'combine', content = 'data', name = 'joinMultiple', description = 'Inner-join three or more datasets sequentially on shared or mapped key columns.', output_suffix = NULL WHERE tool = 'JoinMultiple';
+        UPDATE public.smartflow_tool SET action = 'combine', content = 'data', name = 'joinMultiple', description = 'Inner-join three or more datasets sequentially on shared or mapped key columns.', output_suffix = NULL, search_tags = NULL WHERE tool = 'JoinMultiple';
         RAISE NOTICE 'Existing Tool [%]: id=%','JoinMultiple', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'combine', 'data', 'JoinMultiple', 'joinMultiple', 'Inner-join three or more datasets sequentially on shared or mapped key columns.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'combine', 'data', 'JoinMultiple', 'joinMultiple', 'Inner-join three or more datasets sequentially on shared or mapped key columns.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','JoinMultiple', tool_id;
     END IF;
 
@@ -1366,13 +1366,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'JSONParse') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'JSONParse';
-        UPDATE public.smartflow_tool SET action = 'parse', content = 'json', name = 'jSONParse', description = 'Expand top-level fields from a JSON object column into dataset columns.', output_suffix = NULL WHERE tool = 'JSONParse';
+        UPDATE public.smartflow_tool SET action = 'parse', content = 'json', name = 'jSONParse', description = 'Expand top-level fields from a JSON object column into dataset columns.', output_suffix = NULL, search_tags = NULL WHERE tool = 'JSONParse';
         RAISE NOTICE 'Existing Tool [%]: id=%','JSONParse', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'parse', 'json', 'JSONParse', 'jSONParse', 'Expand top-level fields from a JSON object column into dataset columns.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'parse', 'json', 'JSONParse', 'jSONParse', 'Expand top-level fields from a JSON object column into dataset columns.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','JSONParse', tool_id;
     END IF;
 
@@ -1392,13 +1392,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ListDropboxFiles') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ListDropboxFiles';
-        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'listDropboxFiles', description = 'List Dropbox files using a registered connection with optional folder, filename pattern, and subfolder search criteria.', output_suffix = NULL WHERE tool = 'ListDropboxFiles';
+        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'listDropboxFiles', description = 'List Dropbox files using a registered connection with optional folder, filename pattern, and subfolder search criteria.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ListDropboxFiles';
         RAISE NOTICE 'Existing Tool [%]: id=%','ListDropboxFiles', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'ListDropboxFiles', 'listDropboxFiles', 'List Dropbox files using a registered connection with optional folder, filename pattern, and subfolder search criteria.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'ListDropboxFiles', 'listDropboxFiles', 'List Dropbox files using a registered connection with optional folder, filename pattern, and subfolder search criteria.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ListDropboxFiles', tool_id;
     END IF;
 
@@ -1420,13 +1420,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ListInstantMessages') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ListInstantMessages';
-        UPDATE public.smartflow_tool SET action = 'list_source', content = 'message', name = 'listInstantMessages', description = 'List instant messaging records from supported messaging sources such as Teams, LINE, WhatsApp, or all sources, using process status filters.', output_suffix = NULL WHERE tool = 'ListInstantMessages';
+        UPDATE public.smartflow_tool SET action = 'list_source', content = 'message', name = 'listInstantMessages', description = 'List instant messaging records from supported messaging sources such as Teams, LINE, WhatsApp, or all sources, using process status filters.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ListInstantMessages';
         RAISE NOTICE 'Existing Tool [%]: id=%','ListInstantMessages', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'list_source', 'message', 'ListInstantMessages', 'listInstantMessages', 'List instant messaging records from supported messaging sources such as Teams, LINE, WhatsApp, or all sources, using process status filters.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'list_source', 'message', 'ListInstantMessages', 'listInstantMessages', 'List instant messaging records from supported messaging sources such as Teams, LINE, WhatsApp, or all sources, using process status filters.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ListInstantMessages', tool_id;
     END IF;
 
@@ -1444,13 +1444,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ListKnowledgeBaseFiles') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ListKnowledgeBaseFiles';
-        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'listKnowledgeBaseFiles', description = 'List the files from a knowledge base.', output_suffix = NULL WHERE tool = 'ListKnowledgeBaseFiles';
+        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'listKnowledgeBaseFiles', description = 'List the files from a knowledge base.', output_suffix = NULL, search_tags = '["List KB"]' WHERE tool = 'ListKnowledgeBaseFiles';
         RAISE NOTICE 'Existing Tool [%]: id=%','ListKnowledgeBaseFiles', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'ListKnowledgeBaseFiles', 'listKnowledgeBaseFiles', 'List the files from a knowledge base.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'ListKnowledgeBaseFiles', 'listKnowledgeBaseFiles', 'List the files from a knowledge base.', 'active', NULL, False, False, user_id, user_id, '["List KB"]');
         RAISE NOTICE 'New Tool [%]: id=%','ListKnowledgeBaseFiles', tool_id;
     END IF;
 
@@ -1468,13 +1468,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ListLocalFiles') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ListLocalFiles';
-        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'listLocalFiles', description = 'List files from local or network folders using folder path, filename pattern, and optional subfolder search criteria.', output_suffix = NULL WHERE tool = 'ListLocalFiles';
+        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'listLocalFiles', description = 'List files from local or network folders using folder path, filename pattern, and optional subfolder search criteria.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ListLocalFiles';
         RAISE NOTICE 'Existing Tool [%]: id=%','ListLocalFiles', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'ListLocalFiles', 'listLocalFiles', 'List files from local or network folders using folder path, filename pattern, and optional subfolder search criteria.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'ListLocalFiles', 'listLocalFiles', 'List files from local or network folders using folder path, filename pattern, and optional subfolder search criteria.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ListLocalFiles', tool_id;
     END IF;
 
@@ -1494,13 +1494,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ListOneDriveFiles') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ListOneDriveFiles';
-        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'listOneDriveFiles', description = 'List OneDrive files using optional user, folder, filename pattern, and subfolder search criteria.', output_suffix = NULL WHERE tool = 'ListOneDriveFiles';
+        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'listOneDriveFiles', description = 'List OneDrive files using optional user, folder, filename pattern, and subfolder search criteria.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ListOneDriveFiles';
         RAISE NOTICE 'Existing Tool [%]: id=%','ListOneDriveFiles', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'ListOneDriveFiles', 'listOneDriveFiles', 'List OneDrive files using optional user, folder, filename pattern, and subfolder search criteria.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'ListOneDriveFiles', 'listOneDriveFiles', 'List OneDrive files using optional user, folder, filename pattern, and subfolder search criteria.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ListOneDriveFiles', tool_id;
     END IF;
 
@@ -1522,13 +1522,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ListOutlookEmails') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ListOutlookEmails';
-        UPDATE public.smartflow_tool SET action = 'list_source', content = 'email', name = 'listOutlookEmails', description = 'List Outlook emails from a mailbox and folder using filters such as unread, category, date range, and limits.', output_suffix = NULL WHERE tool = 'ListOutlookEmails';
+        UPDATE public.smartflow_tool SET action = 'list_source', content = 'email', name = 'listOutlookEmails', description = 'List Outlook emails from a mailbox and folder using filters such as unread, category, date range, and limits.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ListOutlookEmails';
         RAISE NOTICE 'Existing Tool [%]: id=%','ListOutlookEmails', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'list_source', 'email', 'ListOutlookEmails', 'listOutlookEmails', 'List Outlook emails from a mailbox and folder using filters such as unread, category, date range, and limits.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'list_source', 'email', 'ListOutlookEmails', 'listOutlookEmails', 'List Outlook emails from a mailbox and folder using filters such as unread, category, date range, and limits.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ListOutlookEmails', tool_id;
     END IF;
 
@@ -1556,13 +1556,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ListProjectWorkingFiles') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ListProjectWorkingFiles';
-        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'listProjectWorkingFiles', description = 'List files from the project working folder using the project identifier.', output_suffix = NULL WHERE tool = 'ListProjectWorkingFiles';
+        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'listProjectWorkingFiles', description = 'List files from the project working folder using the project identifier.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ListProjectWorkingFiles';
         RAISE NOTICE 'Existing Tool [%]: id=%','ListProjectWorkingFiles', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'ListProjectWorkingFiles', 'listProjectWorkingFiles', 'List files from the project working folder using the project identifier.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'ListProjectWorkingFiles', 'listProjectWorkingFiles', 'List files from the project working folder using the project identifier.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ListProjectWorkingFiles', tool_id;
     END IF;
 
@@ -1580,13 +1580,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ListSharePointFiles') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ListSharePointFiles';
-        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'listSharePointFiles', description = 'List SharePoint document library files using optional library, folder, filename pattern, and subfolder search criteria.', output_suffix = NULL WHERE tool = 'ListSharePointFiles';
+        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'listSharePointFiles', description = 'List SharePoint document library files using optional library, folder, filename pattern, and subfolder search criteria.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ListSharePointFiles';
         RAISE NOTICE 'Existing Tool [%]: id=%','ListSharePointFiles', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'ListSharePointFiles', 'listSharePointFiles', 'List SharePoint document library files using optional library, folder, filename pattern, and subfolder search criteria.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'ListSharePointFiles', 'listSharePointFiles', 'List SharePoint document library files using optional library, folder, filename pattern, and subfolder search criteria.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ListSharePointFiles', tool_id;
     END IF;
 
@@ -1608,13 +1608,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'MoveOutlookEmail') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'MoveOutlookEmail';
-        UPDATE public.smartflow_tool SET action = 'output', content = 'email', name = 'moveOutlookEmail', description = 'Move Outlook email messages to a specified folder.', output_suffix = NULL WHERE tool = 'MoveOutlookEmail';
+        UPDATE public.smartflow_tool SET action = 'output', content = 'email', name = 'moveOutlookEmail', description = 'Move Outlook email messages to a specified folder.', output_suffix = NULL, search_tags = NULL WHERE tool = 'MoveOutlookEmail';
         RAISE NOTICE 'Existing Tool [%]: id=%','MoveOutlookEmail', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'output', 'email', 'MoveOutlookEmail', 'moveOutlookEmail', 'Move Outlook email messages to a specified folder.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'output', 'email', 'MoveOutlookEmail', 'moveOutlookEmail', 'Move Outlook email messages to a specified folder.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','MoveOutlookEmail', tool_id;
     END IF;
 
@@ -1636,13 +1636,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'MultiFieldFormula') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'MultiFieldFormula';
-        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'multiFieldFormula', description = 'Apply one formula template across multiple columns using the [_CurrentField_] placeholder.', output_suffix = NULL WHERE tool = 'MultiFieldFormula';
+        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'multiFieldFormula', description = 'Apply one formula template across multiple columns using the [_CurrentField_] placeholder.', output_suffix = NULL, search_tags = NULL WHERE tool = 'MultiFieldFormula';
         RAISE NOTICE 'Existing Tool [%]: id=%','MultiFieldFormula', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'MultiFieldFormula', 'multiFieldFormula', 'Apply one formula template across multiple columns using the [_CurrentField_] placeholder.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'MultiFieldFormula', 'multiFieldFormula', 'Apply one formula template across multiple columns using the [_CurrentField_] placeholder.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','MultiFieldFormula', tool_id;
     END IF;
 
@@ -1666,13 +1666,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'MultiRowFormula') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'MultiRowFormula';
-        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'multiRowFormula', description = 'Create or update a column using values from prior or subsequent rows within a group.', output_suffix = NULL WHERE tool = 'MultiRowFormula';
+        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'multiRowFormula', description = 'Create or update a column using values from prior or subsequent rows within a group.', output_suffix = NULL, search_tags = NULL WHERE tool = 'MultiRowFormula';
         RAISE NOTICE 'Existing Tool [%]: id=%','MultiRowFormula', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'MultiRowFormula', 'multiRowFormula', 'Create or update a column using values from prior or subsequent rows within a group.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'MultiRowFormula', 'multiRowFormula', 'Create or update a column using values from prior or subsequent rows within a group.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','MultiRowFormula', tool_id;
     END IF;
 
@@ -1700,13 +1700,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'OutputDelimitedFormat') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'OutputDelimitedFormat';
-        UPDATE public.smartflow_tool SET action = 'output', content = 'text', name = 'outputDelimitedFormat', description = 'Serialize dataset to delimited text (CSV, TSV, pipe, etc.).', output_suffix = NULL WHERE tool = 'OutputDelimitedFormat';
+        UPDATE public.smartflow_tool SET action = 'output', content = 'text', name = 'outputDelimitedFormat', description = 'Serialize dataset to delimited text (CSV, TSV, pipe, etc.).', output_suffix = NULL, search_tags = '["Output CSV", "Output Delimited"]' WHERE tool = 'OutputDelimitedFormat';
         RAISE NOTICE 'Existing Tool [%]: id=%','OutputDelimitedFormat', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'output', 'text', 'OutputDelimitedFormat', 'outputDelimitedFormat', 'Serialize dataset to delimited text (CSV, TSV, pipe, etc.).', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'output', 'text', 'OutputDelimitedFormat', 'outputDelimitedFormat', 'Serialize dataset to delimited text (CSV, TSV, pipe, etc.).', 'active', NULL, False, False, user_id, user_id, '["Output CSV", "Output Delimited"]');
         RAISE NOTICE 'New Tool [%]: id=%','OutputDelimitedFormat', tool_id;
     END IF;
 
@@ -1728,13 +1728,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'OutputJSONFormat') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'OutputJSONFormat';
-        UPDATE public.smartflow_tool SET action = 'output', content = 'json', name = 'outputJSONFormat', description = 'Build JSON text from rows using a template; field references use one-element string arrays.', output_suffix = NULL WHERE tool = 'OutputJSONFormat';
+        UPDATE public.smartflow_tool SET action = 'output', content = 'json', name = 'outputJSONFormat', description = 'Build JSON text from rows using a template; field references use one-element string arrays.', output_suffix = NULL, search_tags = NULL WHERE tool = 'OutputJSONFormat';
         RAISE NOTICE 'Existing Tool [%]: id=%','OutputJSONFormat', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'output', 'json', 'OutputJSONFormat', 'outputJSONFormat', 'Build JSON text from rows using a template; field references use one-element string arrays.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'output', 'json', 'OutputJSONFormat', 'outputJSONFormat', 'Build JSON text from rows using a template; field references use one-element string arrays.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','OutputJSONFormat', tool_id;
     END IF;
 
@@ -1752,13 +1752,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'OutputMarkdownFormat') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'OutputMarkdownFormat';
-        UPDATE public.smartflow_tool SET action = 'output', content = 'text', name = 'outputMarkdownFormat', description = 'Render a dataset as a Markdown pipe table string.', output_suffix = NULL WHERE tool = 'OutputMarkdownFormat';
+        UPDATE public.smartflow_tool SET action = 'output', content = 'text', name = 'outputMarkdownFormat', description = 'Render a dataset as a Markdown pipe table string.', output_suffix = NULL, search_tags = '["Output md"]' WHERE tool = 'OutputMarkdownFormat';
         RAISE NOTICE 'Existing Tool [%]: id=%','OutputMarkdownFormat', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'output', 'text', 'OutputMarkdownFormat', 'outputMarkdownFormat', 'Render a dataset as a Markdown pipe table string.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'output', 'text', 'OutputMarkdownFormat', 'outputMarkdownFormat', 'Render a dataset as a Markdown pipe table string.', 'active', NULL, False, False, user_id, user_id, '["Output md"]');
         RAISE NOTICE 'New Tool [%]: id=%','OutputMarkdownFormat', tool_id;
     END IF;
 
@@ -1774,13 +1774,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ProcessKnowledgeBaseFiles') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ProcessKnowledgeBaseFiles';
-        UPDATE public.smartflow_tool SET action = 'knowledge_base', content = 'file', name = 'processKnowledgeBaseFiles', description = 'Process knowledge base files whose status matches the selection and whose filename is in the input dataset.', output_suffix = NULL WHERE tool = 'ProcessKnowledgeBaseFiles';
+        UPDATE public.smartflow_tool SET action = 'knowledge_base', content = 'file', name = 'processKnowledgeBaseFiles', description = 'Process knowledge base files whose status matches the selection and whose filename is in the input dataset.', output_suffix = NULL, search_tags = '["RAG", "Refresh KB"]' WHERE tool = 'ProcessKnowledgeBaseFiles';
         RAISE NOTICE 'Existing Tool [%]: id=%','ProcessKnowledgeBaseFiles', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'knowledge_base', 'file', 'ProcessKnowledgeBaseFiles', 'processKnowledgeBaseFiles', 'Process knowledge base files whose status matches the selection and whose filename is in the input dataset.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'knowledge_base', 'file', 'ProcessKnowledgeBaseFiles', 'processKnowledgeBaseFiles', 'Process knowledge base files whose status matches the selection and whose filename is in the input dataset.', 'active', NULL, False, False, user_id, user_id, '["RAG", "Refresh KB"]');
         RAISE NOTICE 'New Tool [%]: id=%','ProcessKnowledgeBaseFiles', tool_id;
     END IF;
 
@@ -1802,13 +1802,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'Rank') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'Rank';
-        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'rank', description = 'Rank rows using ordinal, dense, standard, modified competition, or fractional ranking.', output_suffix = NULL WHERE tool = 'Rank';
+        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'rank', description = 'Rank rows using ordinal, dense, standard, modified competition, or fractional ranking.', output_suffix = NULL, search_tags = NULL WHERE tool = 'Rank';
         RAISE NOTICE 'Existing Tool [%]: id=%','Rank', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'Rank', 'rank', 'Rank rows using ordinal, dense, standard, modified competition, or fractional ranking.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'Rank', 'rank', 'Rank rows using ordinal, dense, standard, modified competition, or fractional ranking.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','Rank', tool_id;
     END IF;
 
@@ -1832,13 +1832,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReadDatabase') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ReadDatabase';
-        UPDATE public.smartflow_tool SET action = 'read', content = 'database', name = 'readDatabase', description = 'Read data from an external database table, view, or custom SQL query.', output_suffix = NULL WHERE tool = 'ReadDatabase';
+        UPDATE public.smartflow_tool SET action = 'read', content = 'database', name = 'readDatabase', description = 'Read data from an external database table, view, or custom SQL query.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ReadDatabase';
         RAISE NOTICE 'Existing Tool [%]: id=%','ReadDatabase', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'read', 'database', 'ReadDatabase', 'readDatabase', 'Read data from an external database table, view, or custom SQL query.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'read', 'database', 'ReadDatabase', 'readDatabase', 'Read data from an external database table, view, or custom SQL query.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ReadDatabase', tool_id;
     END IF;
 
@@ -1862,13 +1862,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReadDocument') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ReadDocument';
-        UPDATE public.smartflow_tool SET action = 'read', content = 'document', name = 'readDocument', description = 'Read PDF, DOCX, PPTX, Markdown, and image documents from a file-list dataset and return Markdown content columns (and optional structured document JSON) per file.', output_suffix = NULL WHERE tool = 'ReadDocument';
+        UPDATE public.smartflow_tool SET action = 'read', content = 'document', name = 'readDocument', description = 'Read PDF, DOCX, PPTX, Markdown, and image documents from a file-list dataset and return Markdown content columns (and optional structured document JSON) per file.', output_suffix = NULL, search_tags = '["Read PDF", "Read DOCX", "Read PPTX", "Read PowerPoint", "Read Markdown", "Read md", "Read Image", "Read JPG", "Read JPEG", "Read PNG"]' WHERE tool = 'ReadDocument';
         RAISE NOTICE 'Existing Tool [%]: id=%','ReadDocument', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'read', 'document', 'ReadDocument', 'readDocument', 'Read PDF, DOCX, PPTX, Markdown, and image documents from a file-list dataset and return Markdown content columns (and optional structured document JSON) per file.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'read', 'document', 'ReadDocument', 'readDocument', 'Read PDF, DOCX, PPTX, Markdown, and image documents from a file-list dataset and return Markdown content columns (and optional structured document JSON) per file.', 'active', NULL, False, False, user_id, user_id, '["Read PDF", "Read DOCX", "Read PPTX", "Read PowerPoint", "Read Markdown", "Read md", "Read Image", "Read JPG", "Read JPEG", "Read PNG"]');
         RAISE NOTICE 'New Tool [%]: id=%','ReadDocument', tool_id;
     END IF;
 
@@ -1896,13 +1896,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReadDuckDBInput') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ReadDuckDBInput';
-        UPDATE public.smartflow_tool SET action = 'read', content = 'database', name = 'readDuckDBInput', description = 'Read DuckDB database files from a file-list dataset via table name or SQL query, merged to base schema.', output_suffix = NULL WHERE tool = 'ReadDuckDBInput';
+        UPDATE public.smartflow_tool SET action = 'read', content = 'database', name = 'readDuckDBInput', description = 'Read DuckDB database files from a file-list dataset via table name or SQL query, merged to base schema.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ReadDuckDBInput';
         RAISE NOTICE 'Existing Tool [%]: id=%','ReadDuckDBInput', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'read', 'database', 'ReadDuckDBInput', 'readDuckDBInput', 'Read DuckDB database files from a file-list dataset via table name or SQL query, merged to base schema.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'read', 'database', 'ReadDuckDBInput', 'readDuckDBInput', 'Read DuckDB database files from a file-list dataset via table name or SQL query, merged to base schema.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ReadDuckDBInput', tool_id;
     END IF;
 
@@ -1938,13 +1938,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReadExcelInput') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ReadExcelInput';
-        UPDATE public.smartflow_tool SET action = 'read', content = 'excel', name = 'readExcelInput', description = 'Read Excel files from a file-list dataset, selected sheet, merged and aligned to a base schema.', output_suffix = NULL WHERE tool = 'ReadExcelInput';
+        UPDATE public.smartflow_tool SET action = 'read', content = 'excel', name = 'readExcelInput', description = 'Read Excel files from a file-list dataset, selected sheet, merged and aligned to a base schema.', output_suffix = NULL, search_tags = '["Read XLSX"]' WHERE tool = 'ReadExcelInput';
         RAISE NOTICE 'Existing Tool [%]: id=%','ReadExcelInput', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'read', 'excel', 'ReadExcelInput', 'readExcelInput', 'Read Excel files from a file-list dataset, selected sheet, merged and aligned to a base schema.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'read', 'excel', 'ReadExcelInput', 'readExcelInput', 'Read Excel files from a file-list dataset, selected sheet, merged and aligned to a base schema.', 'active', NULL, False, False, user_id, user_id, '["Read XLSX"]');
         RAISE NOTICE 'New Tool [%]: id=%','ReadExcelInput', tool_id;
     END IF;
 
@@ -1984,13 +1984,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReadJSONInput') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ReadJSONInput';
-        UPDATE public.smartflow_tool SET action = 'read', content = 'json', name = 'readJSONInput', description = 'Read JSON or JSONL files from a file-list dataset, normalize to rows, merge with base-schema alignment.', output_suffix = NULL WHERE tool = 'ReadJSONInput';
+        UPDATE public.smartflow_tool SET action = 'read', content = 'json', name = 'readJSONInput', description = 'Read JSON or JSONL files from a file-list dataset, normalize to rows, merge with base-schema alignment.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ReadJSONInput';
         RAISE NOTICE 'Existing Tool [%]: id=%','ReadJSONInput', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'read', 'json', 'ReadJSONInput', 'readJSONInput', 'Read JSON or JSONL files from a file-list dataset, normalize to rows, merge with base-schema alignment.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'read', 'json', 'ReadJSONInput', 'readJSONInput', 'Read JSON or JSONL files from a file-list dataset, normalize to rows, merge with base-schema alignment.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ReadJSONInput', tool_id;
     END IF;
 
@@ -2026,13 +2026,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReadParquetFile') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ReadParquetFile';
-        UPDATE public.smartflow_tool SET action = 'read', content = 'parquet', name = 'readParquetFile', description = 'Read Parquet files from a file-list dataset and merge them into a unified dataset using a base schema.', output_suffix = NULL WHERE tool = 'ReadParquetFile';
+        UPDATE public.smartflow_tool SET action = 'read', content = 'parquet', name = 'readParquetFile', description = 'Read Parquet files from a file-list dataset and merge them into a unified dataset using a base schema.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ReadParquetFile';
         RAISE NOTICE 'Existing Tool [%]: id=%','ReadParquetFile', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'read', 'parquet', 'ReadParquetFile', 'readParquetFile', 'Read Parquet files from a file-list dataset and merge them into a unified dataset using a base schema.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'read', 'parquet', 'ReadParquetFile', 'readParquetFile', 'Read Parquet files from a file-list dataset and merge them into a unified dataset using a base schema.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ReadParquetFile', tool_id;
     END IF;
 
@@ -2062,13 +2062,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReadTextInput') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ReadTextInput';
-        UPDATE public.smartflow_tool SET action = 'read', content = 'text', name = 'readTextInput', description = 'Read delimited text files from a file-list dataset and merge into one dataset aligned to a base schema.', output_suffix = NULL WHERE tool = 'ReadTextInput';
+        UPDATE public.smartflow_tool SET action = 'read', content = 'text', name = 'readTextInput', description = 'Read delimited text files from a file-list dataset and merge into one dataset aligned to a base schema.', output_suffix = NULL, search_tags = '["Read CSV", "Read TXT", "Read Delimited"]' WHERE tool = 'ReadTextInput';
         RAISE NOTICE 'Existing Tool [%]: id=%','ReadTextInput', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'read', 'text', 'ReadTextInput', 'readTextInput', 'Read delimited text files from a file-list dataset and merge into one dataset aligned to a base schema.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'read', 'text', 'ReadTextInput', 'readTextInput', 'Read delimited text files from a file-list dataset and merge into one dataset aligned to a base schema.', 'active', NULL, False, False, user_id, user_id, '["Read CSV", "Read TXT", "Read Delimited"]');
         RAISE NOTICE 'New Tool [%]: id=%','ReadTextInput', tool_id;
     END IF;
 
@@ -2110,13 +2110,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReadXmlAYXInput') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ReadXmlAYXInput';
-        UPDATE public.smartflow_tool SET action = 'read', content = 'workflow', name = 'readXmlAYXInput', description = 'Read Alteryx workflow XML files from a file-list dataset and convert workflow nodes into graph-ready rows.', output_suffix = NULL WHERE tool = 'ReadXmlAYXInput';
+        UPDATE public.smartflow_tool SET action = 'read', content = 'workflow', name = 'readXmlAYXInput', description = 'Read Alteryx workflow XML files from a file-list dataset and convert workflow nodes into graph-ready rows.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ReadXmlAYXInput';
         RAISE NOTICE 'Existing Tool [%]: id=%','ReadXmlAYXInput', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'read', 'workflow', 'ReadXmlAYXInput', 'readXmlAYXInput', 'Read Alteryx workflow XML files from a file-list dataset and convert workflow nodes into graph-ready rows.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'read', 'workflow', 'ReadXmlAYXInput', 'readXmlAYXInput', 'Read Alteryx workflow XML files from a file-list dataset and convert workflow nodes into graph-ready rows.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ReadXmlAYXInput', tool_id;
     END IF;
 
@@ -2144,13 +2144,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReadXMLInput') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ReadXMLInput';
-        UPDATE public.smartflow_tool SET action = 'read', content = 'xml', name = 'readXMLInput', description = 'Read generic XML files from a file-list dataset and return XML either as parsed records or raw text.', output_suffix = NULL WHERE tool = 'ReadXMLInput';
+        UPDATE public.smartflow_tool SET action = 'read', content = 'xml', name = 'readXMLInput', description = 'Read generic XML files from a file-list dataset and return XML either as parsed records or raw text.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ReadXMLInput';
         RAISE NOTICE 'Existing Tool [%]: id=%','ReadXMLInput', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'read', 'xml', 'ReadXMLInput', 'readXMLInput', 'Read generic XML files from a file-list dataset and return XML either as parsed records or raw text.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'read', 'xml', 'ReadXMLInput', 'readXMLInput', 'Read generic XML files from a file-list dataset and return XML either as parsed records or raw text.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ReadXMLInput', tool_id;
     END IF;
 
@@ -2192,13 +2192,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReadYXDBInput') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ReadYXDBInput';
-        UPDATE public.smartflow_tool SET action = 'read', content = 'file', name = 'readYXDBInput', description = 'Read Alteryx YXDB files from a file-list dataset and merge them into a unified dataset using a base schema.', output_suffix = NULL WHERE tool = 'ReadYXDBInput';
+        UPDATE public.smartflow_tool SET action = 'read', content = 'file', name = 'readYXDBInput', description = 'Read Alteryx YXDB files from a file-list dataset and merge them into a unified dataset using a base schema.', output_suffix = NULL, search_tags = '["Alteryx"]' WHERE tool = 'ReadYXDBInput';
         RAISE NOTICE 'Existing Tool [%]: id=%','ReadYXDBInput', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'read', 'file', 'ReadYXDBInput', 'readYXDBInput', 'Read Alteryx YXDB files from a file-list dataset and merge them into a unified dataset using a base schema.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'read', 'file', 'ReadYXDBInput', 'readYXDBInput', 'Read Alteryx YXDB files from a file-list dataset and merge them into a unified dataset using a base schema.', 'active', NULL, False, False, user_id, user_id, '["Alteryx"]');
         RAISE NOTICE 'New Tool [%]: id=%','ReadYXDBInput', tool_id;
     END IF;
 
@@ -2228,13 +2228,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'RegEx') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'RegEx';
-        UPDATE public.smartflow_tool SET action = 'parse', content = 'data', name = 'regEx', description = 'Parse, match, replace, or tokenize text in a column using a regular expression.', output_suffix = NULL WHERE tool = 'RegEx';
+        UPDATE public.smartflow_tool SET action = 'parse', content = 'data', name = 'regEx', description = 'Parse, match, replace, or tokenize text in a column using a regular expression.', output_suffix = NULL, search_tags = NULL WHERE tool = 'RegEx';
         RAISE NOTICE 'Existing Tool [%]: id=%','RegEx', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'parse', 'data', 'RegEx', 'regEx', 'Parse, match, replace, or tokenize text in a column using a regular expression.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'parse', 'data', 'RegEx', 'regEx', 'Parse, match, replace, or tokenize text in a column using a regular expression.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','RegEx', tool_id;
     END IF;
 
@@ -2268,13 +2268,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'RemoveDuplicate') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'RemoveDuplicate';
-        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'removeDuplicate', description = 'Remove duplicate rows by selected columns or all columns.', output_suffix = NULL WHERE tool = 'RemoveDuplicate';
+        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'removeDuplicate', description = 'Remove duplicate rows by selected columns or all columns.', output_suffix = NULL, search_tags = '["Dedupe", "Unique"]' WHERE tool = 'RemoveDuplicate';
         RAISE NOTICE 'Existing Tool [%]: id=%','RemoveDuplicate', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'RemoveDuplicate', 'removeDuplicate', 'Remove duplicate rows by selected columns or all columns.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'RemoveDuplicate', 'removeDuplicate', 'Remove duplicate rows by selected columns or all columns.', 'active', NULL, False, False, user_id, user_id, '["Dedupe", "Unique"]');
         RAISE NOTICE 'New Tool [%]: id=%','RemoveDuplicate', tool_id;
     END IF;
 
@@ -2294,13 +2294,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'RemoveEmptyRow') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'RemoveEmptyRow';
-        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'removeEmptyRow', description = 'Remove rows where checked columns are empty (all or any empty depending on mode).', output_suffix = NULL WHERE tool = 'RemoveEmptyRow';
+        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'removeEmptyRow', description = 'Remove rows where checked columns are empty (all or any empty depending on mode).', output_suffix = NULL, search_tags = NULL WHERE tool = 'RemoveEmptyRow';
         RAISE NOTICE 'Existing Tool [%]: id=%','RemoveEmptyRow', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'RemoveEmptyRow', 'removeEmptyRow', 'Remove rows where checked columns are empty (all or any empty depending on mode).', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'RemoveEmptyRow', 'removeEmptyRow', 'Remove rows where checked columns are empty (all or any empty depending on mode).', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','RemoveEmptyRow', tool_id;
     END IF;
 
@@ -2320,13 +2320,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ReplaceValues') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ReplaceValues';
-        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'replaceValues', description = 'Find and replace values in specified columns (exact or substring match).', output_suffix = NULL WHERE tool = 'ReplaceValues';
+        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'replaceValues', description = 'Find and replace values in specified columns (exact or substring match).', output_suffix = NULL, search_tags = NULL WHERE tool = 'ReplaceValues';
         RAISE NOTICE 'Existing Tool [%]: id=%','ReplaceValues', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'ReplaceValues', 'replaceValues', 'Find and replace values in specified columns (exact or substring match).', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'ReplaceValues', 'replaceValues', 'Find and replace values in specified columns (exact or substring match).', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ReplaceValues', tool_id;
     END IF;
 
@@ -2352,13 +2352,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ResetProjectFiles') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ResetProjectFiles';
-        UPDATE public.smartflow_tool SET action = 'output', content = 'file', name = 'resetProjectFiles', description = 'Delete project working files and file records so they can be rebuilt from input.', output_suffix = NULL WHERE tool = 'ResetProjectFiles';
+        UPDATE public.smartflow_tool SET action = 'output', content = 'file', name = 'resetProjectFiles', description = 'Delete project working files and file records so they can be rebuilt from input.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ResetProjectFiles';
         RAISE NOTICE 'Existing Tool [%]: id=%','ResetProjectFiles', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'output', 'file', 'ResetProjectFiles', 'resetProjectFiles', 'Delete project working files and file records so they can be rebuilt from input.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'output', 'file', 'ResetProjectFiles', 'resetProjectFiles', 'Delete project working files and file records so they can be rebuilt from input.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ResetProjectFiles', tool_id;
     END IF;
 
@@ -2376,13 +2376,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'RunningTotal') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'RunningTotal';
-        UPDATE public.smartflow_tool SET action = 'transform', content = 'data', name = 'runningTotal', description = 'Compute a running aggregate over a numeric column, optionally partitioned by group columns.', output_suffix = NULL WHERE tool = 'RunningTotal';
+        UPDATE public.smartflow_tool SET action = 'transform', content = 'data', name = 'runningTotal', description = 'Compute a running aggregate over a numeric column, optionally partitioned by group columns.', output_suffix = NULL, search_tags = NULL WHERE tool = 'RunningTotal';
         RAISE NOTICE 'Existing Tool [%]: id=%','RunningTotal', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'transform', 'data', 'RunningTotal', 'runningTotal', 'Compute a running aggregate over a numeric column, optionally partitioned by group columns.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'transform', 'data', 'RunningTotal', 'runningTotal', 'Compute a running aggregate over a numeric column, optionally partitioned by group columns.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','RunningTotal', tool_id;
     END IF;
 
@@ -2408,13 +2408,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'RunSmartflow') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'RunSmartflow';
-        UPDATE public.smartflow_tool SET action = 'developer', content = 'workflow', name = 'runSmartflow', description = 'Run a smartflow.', output_suffix = NULL WHERE tool = 'RunSmartflow';
+        UPDATE public.smartflow_tool SET action = 'developer', content = 'workflow', name = 'runSmartflow', description = 'Run a smartflow.', output_suffix = NULL, search_tags = NULL WHERE tool = 'RunSmartflow';
         RAISE NOTICE 'Existing Tool [%]: id=%','RunSmartflow', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'developer', 'workflow', 'RunSmartflow', 'runSmartflow', 'Run a smartflow.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'developer', 'workflow', 'RunSmartflow', 'runSmartflow', 'Run a smartflow.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','RunSmartflow', tool_id;
     END IF;
 
@@ -2432,13 +2432,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'Sample') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'Sample';
-        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'sample', description = 'Select a subset of rows using first, last, skip, interval, percent, or random sampling.', output_suffix = NULL WHERE tool = 'Sample';
+        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'sample', description = 'Select a subset of rows using first, last, skip, interval, percent, or random sampling.', output_suffix = NULL, search_tags = '["Top", "Bottom", "First", "Last", "Random"]' WHERE tool = 'Sample';
         RAISE NOTICE 'Existing Tool [%]: id=%','Sample', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'Sample', 'sample', 'Select a subset of rows using first, last, skip, interval, percent, or random sampling.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'Sample', 'sample', 'Select a subset of rows using first, last, skip, interval, percent, or random sampling.', 'active', NULL, False, False, user_id, user_id, '["Top", "Bottom", "First", "Last", "Random"]');
         RAISE NOTICE 'New Tool [%]: id=%','Sample', tool_id;
     END IF;
 
@@ -2460,13 +2460,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SaveFileOutput') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SaveFileOutput';
-        UPDATE public.smartflow_tool SET action = 'output', content = 'file', name = 'saveFileOutput', description = 'Serialize content or pass through file_bytes rows and save one or more files to a local or network folder.', output_suffix = NULL WHERE tool = 'SaveFileOutput';
+        UPDATE public.smartflow_tool SET action = 'output', content = 'file', name = 'saveFileOutput', description = 'Serialize content or pass through file_bytes rows and save one or more files to a local or network folder.', output_suffix = NULL, search_tags = '["Save to Local Drive", "Save to Local Folder", "Save to Network Drive", "Save to Network Folder"]' WHERE tool = 'SaveFileOutput';
         RAISE NOTICE 'Existing Tool [%]: id=%','SaveFileOutput', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'output', 'file', 'SaveFileOutput', 'saveFileOutput', 'Serialize content or pass through file_bytes rows and save one or more files to a local or network folder.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'output', 'file', 'SaveFileOutput', 'saveFileOutput', 'Serialize content or pass through file_bytes rows and save one or more files to a local or network folder.', 'active', NULL, False, False, user_id, user_id, '["Save to Local Drive", "Save to Local Folder", "Save to Network Drive", "Save to Network Folder"]');
         RAISE NOTICE 'New Tool [%]: id=%','SaveFileOutput', tool_id;
     END IF;
 
@@ -2506,13 +2506,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SaveOutlookAttachment') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SaveOutlookAttachment';
-        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'saveOutlookAttachment', description = 'Save file attachments from Outlook email records to OneDrive, SharePoint, or a network folder.', output_suffix = NULL WHERE tool = 'SaveOutlookAttachment';
+        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'saveOutlookAttachment', description = 'Save file attachments from Outlook email records to OneDrive, SharePoint, or a network folder.', output_suffix = NULL, search_tags = NULL WHERE tool = 'SaveOutlookAttachment';
         RAISE NOTICE 'Existing Tool [%]: id=%','SaveOutlookAttachment', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'SaveOutlookAttachment', 'saveOutlookAttachment', 'Save file attachments from Outlook email records to OneDrive, SharePoint, or a network folder.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'SaveOutlookAttachment', 'saveOutlookAttachment', 'Save file attachments from Outlook email records to OneDrive, SharePoint, or a network folder.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','SaveOutlookAttachment', tool_id;
     END IF;
 
@@ -2540,13 +2540,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SaveOutlookAttachmentToKnowledgeBase') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SaveOutlookAttachmentToKnowledgeBase';
-        UPDATE public.smartflow_tool SET action = 'knowledge_base', content = 'file', name = 'saveOutlookAttachmentToKnowledgeBase', description = 'Save file attachments from Outlook email records into a knowledge base.', output_suffix = NULL WHERE tool = 'SaveOutlookAttachmentToKnowledgeBase';
+        UPDATE public.smartflow_tool SET action = 'knowledge_base', content = 'file', name = 'saveOutlookAttachmentToKnowledgeBase', description = 'Save file attachments from Outlook email records into a knowledge base.', output_suffix = NULL, search_tags = '["Save Outlook to KB"]' WHERE tool = 'SaveOutlookAttachmentToKnowledgeBase';
         RAISE NOTICE 'Existing Tool [%]: id=%','SaveOutlookAttachmentToKnowledgeBase', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'knowledge_base', 'file', 'SaveOutlookAttachmentToKnowledgeBase', 'saveOutlookAttachmentToKnowledgeBase', 'Save file attachments from Outlook email records into a knowledge base.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'knowledge_base', 'file', 'SaveOutlookAttachmentToKnowledgeBase', 'saveOutlookAttachmentToKnowledgeBase', 'Save file attachments from Outlook email records into a knowledge base.', 'active', NULL, False, False, user_id, user_id, '["Save Outlook to KB"]');
         RAISE NOTICE 'New Tool [%]: id=%','SaveOutlookAttachmentToKnowledgeBase', tool_id;
     END IF;
 
@@ -2570,13 +2570,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SaveToDropbox') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SaveToDropbox';
-        UPDATE public.smartflow_tool SET action = 'output', content = 'file', name = 'saveToDropbox', description = 'Serialize content and upload a file to Dropbox using a registered connection (txt, md, csv, json, xlsx, parquet, duckdb, docx, pptx).', output_suffix = NULL WHERE tool = 'SaveToDropbox';
+        UPDATE public.smartflow_tool SET action = 'output', content = 'file', name = 'saveToDropbox', description = 'Serialize content and upload a file to Dropbox using a registered connection (txt, md, csv, json, xlsx, parquet, duckdb, docx, pptx).', output_suffix = NULL, search_tags = NULL WHERE tool = 'SaveToDropbox';
         RAISE NOTICE 'Existing Tool [%]: id=%','SaveToDropbox', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'output', 'file', 'SaveToDropbox', 'saveToDropbox', 'Serialize content and upload a file to Dropbox using a registered connection (txt, md, csv, json, xlsx, parquet, duckdb, docx, pptx).', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'output', 'file', 'SaveToDropbox', 'saveToDropbox', 'Serialize content and upload a file to Dropbox using a registered connection (txt, md, csv, json, xlsx, parquet, duckdb, docx, pptx).', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','SaveToDropbox', tool_id;
     END IF;
 
@@ -2602,13 +2602,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SaveToKnowledgeBase') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SaveToKnowledgeBase';
-        UPDATE public.smartflow_tool SET action = 'output', content = 'file', name = 'saveToKnowledgeBase', description = 'Serialize content or pass through file_bytes rows and save one or more files to a knowledge base.', output_suffix = NULL WHERE tool = 'SaveToKnowledgeBase';
+        UPDATE public.smartflow_tool SET action = 'output', content = 'file', name = 'saveToKnowledgeBase', description = 'Serialize content or pass through file_bytes rows and save one or more files to a knowledge base.', output_suffix = NULL, search_tags = '["Save KB"]' WHERE tool = 'SaveToKnowledgeBase';
         RAISE NOTICE 'Existing Tool [%]: id=%','SaveToKnowledgeBase', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'output', 'file', 'SaveToKnowledgeBase', 'saveToKnowledgeBase', 'Serialize content or pass through file_bytes rows and save one or more files to a knowledge base.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'output', 'file', 'SaveToKnowledgeBase', 'saveToKnowledgeBase', 'Serialize content or pass through file_bytes rows and save one or more files to a knowledge base.', 'active', NULL, False, False, user_id, user_id, '["Save KB"]');
         RAISE NOTICE 'New Tool [%]: id=%','SaveToKnowledgeBase', tool_id;
     END IF;
 
@@ -2644,13 +2644,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SaveToOneDrive') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SaveToOneDrive';
-        UPDATE public.smartflow_tool SET action = 'output', content = 'file', name = 'saveToOneDrive', description = 'Serialize content or pass through file_bytes rows and upload one or more files to OneDrive.', output_suffix = NULL WHERE tool = 'SaveToOneDrive';
+        UPDATE public.smartflow_tool SET action = 'output', content = 'file', name = 'saveToOneDrive', description = 'Serialize content or pass through file_bytes rows and upload one or more files to OneDrive.', output_suffix = NULL, search_tags = NULL WHERE tool = 'SaveToOneDrive';
         RAISE NOTICE 'Existing Tool [%]: id=%','SaveToOneDrive', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'output', 'file', 'SaveToOneDrive', 'saveToOneDrive', 'Serialize content or pass through file_bytes rows and upload one or more files to OneDrive.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'output', 'file', 'SaveToOneDrive', 'saveToOneDrive', 'Serialize content or pass through file_bytes rows and upload one or more files to OneDrive.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','SaveToOneDrive', tool_id;
     END IF;
 
@@ -2688,13 +2688,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SaveToSharePoint') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SaveToSharePoint';
-        UPDATE public.smartflow_tool SET action = 'output', content = 'file', name = 'saveToSharePoint', description = 'Serialize content or pass through file_bytes rows and upload one or more files to SharePoint.', output_suffix = NULL WHERE tool = 'SaveToSharePoint';
+        UPDATE public.smartflow_tool SET action = 'output', content = 'file', name = 'saveToSharePoint', description = 'Serialize content or pass through file_bytes rows and upload one or more files to SharePoint.', output_suffix = NULL, search_tags = NULL WHERE tool = 'SaveToSharePoint';
         RAISE NOTICE 'Existing Tool [%]: id=%','SaveToSharePoint', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'output', 'file', 'SaveToSharePoint', 'saveToSharePoint', 'Serialize content or pass through file_bytes rows and upload one or more files to SharePoint.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'output', 'file', 'SaveToSharePoint', 'saveToSharePoint', 'Serialize content or pass through file_bytes rows and upload one or more files to SharePoint.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','SaveToSharePoint', tool_id;
     END IF;
 
@@ -2732,13 +2732,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SearchNews') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SearchNews';
-        UPDATE public.smartflow_tool SET action = 'list_source', content = 'web', name = 'searchNews', description = 'Search Google News via RSS; no API key required.', output_suffix = NULL WHERE tool = 'SearchNews';
+        UPDATE public.smartflow_tool SET action = 'list_source', content = 'web', name = 'searchNews', description = 'Search Google News via RSS; no API key required.', output_suffix = NULL, search_tags = '["Google News"]' WHERE tool = 'SearchNews';
         RAISE NOTICE 'Existing Tool [%]: id=%','SearchNews', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'list_source', 'web', 'SearchNews', 'searchNews', 'Search Google News via RSS; no API key required.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'list_source', 'web', 'SearchNews', 'searchNews', 'Search Google News via RSS; no API key required.', 'active', NULL, False, False, user_id, user_id, '["Google News"]');
         RAISE NOTICE 'New Tool [%]: id=%','SearchNews', tool_id;
     END IF;
 
@@ -2758,13 +2758,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SelectColumn') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SelectColumn';
-        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'selectColumn', description = 'Select, reorder, and rename columns; include remaining columns via *Unknown.', output_suffix = NULL WHERE tool = 'SelectColumn';
+        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'selectColumn', description = 'Select, reorder, and rename columns; include remaining columns via *Unknown.', output_suffix = NULL, search_tags = '["Rename Columns", "Reorder"]' WHERE tool = 'SelectColumn';
         RAISE NOTICE 'Existing Tool [%]: id=%','SelectColumn', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'SelectColumn', 'selectColumn', 'Select, reorder, and rename columns; include remaining columns via *Unknown.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'SelectColumn', 'selectColumn', 'Select, reorder, and rename columns; include remaining columns via *Unknown.', 'active', NULL, False, False, user_id, user_id, '["Rename Columns", "Reorder"]');
         RAISE NOTICE 'New Tool [%]: id=%','SelectColumn', tool_id;
     END IF;
 
@@ -2784,13 +2784,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SendEmail') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SendEmail';
-        UPDATE public.smartflow_tool SET action = 'output', content = 'email', name = 'sendEmail', description = 'Send one Outlook email per input dataset row via Microsoft Graph using static values or column references for mailbox, recipients, subject, body, and attachments.', output_suffix = NULL WHERE tool = 'SendEmail';
+        UPDATE public.smartflow_tool SET action = 'output', content = 'email', name = 'sendEmail', description = 'Send one Outlook email per input dataset row via Microsoft Graph using static values or column references for mailbox, recipients, subject, body, and attachments.', output_suffix = NULL, search_tags = '["Send Outlook"]' WHERE tool = 'SendEmail';
         RAISE NOTICE 'Existing Tool [%]: id=%','SendEmail', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'output', 'email', 'SendEmail', 'sendEmail', 'Send one Outlook email per input dataset row via Microsoft Graph using static values or column references for mailbox, recipients, subject, body, and attachments.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'output', 'email', 'SendEmail', 'sendEmail', 'Send one Outlook email per input dataset row via Microsoft Graph using static values or column references for mailbox, recipients, subject, body, and attachments.', 'active', NULL, False, False, user_id, user_id, '["Send Outlook"]');
         RAISE NOTICE 'New Tool [%]: id=%','SendEmail', tool_id;
     END IF;
 
@@ -2834,13 +2834,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SendWhatsappMessage') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SendWhatsappMessage';
-        UPDATE public.smartflow_tool SET action = 'output', content = 'message', name = 'sendWhatsappMessage', description = 'Send one WhatsApp message per input row using static values or dataset column references.', output_suffix = NULL WHERE tool = 'SendWhatsappMessage';
+        UPDATE public.smartflow_tool SET action = 'output', content = 'message', name = 'sendWhatsappMessage', description = 'Send one WhatsApp message per input row using static values or dataset column references.', output_suffix = NULL, search_tags = NULL WHERE tool = 'SendWhatsappMessage';
         RAISE NOTICE 'Existing Tool [%]: id=%','SendWhatsappMessage', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'output', 'message', 'SendWhatsappMessage', 'sendWhatsappMessage', 'Send one WhatsApp message per input row using static values or dataset column references.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'output', 'message', 'SendWhatsappMessage', 'sendWhatsappMessage', 'Send one WhatsApp message per input row using static values or dataset column references.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','SendWhatsappMessage', tool_id;
     END IF;
 
@@ -2868,13 +2868,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SerpAPI') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SerpAPI';
-        UPDATE public.smartflow_tool SET action = 'list_source', content = 'web', name = 'serpAPI', description = 'Run a SerpAPI web search and return normalized search result rows.', output_suffix = NULL WHERE tool = 'SerpAPI';
+        UPDATE public.smartflow_tool SET action = 'list_source', content = 'web', name = 'serpAPI', description = 'Run a SerpAPI web search and return normalized search result rows.', output_suffix = NULL, search_tags = NULL WHERE tool = 'SerpAPI';
         RAISE NOTICE 'Existing Tool [%]: id=%','SerpAPI', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'list_source', 'web', 'SerpAPI', 'serpAPI', 'Run a SerpAPI web search and return normalized search result rows.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'list_source', 'web', 'SerpAPI', 'serpAPI', 'Run a SerpAPI web search and return normalized search result rows.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','SerpAPI', tool_id;
     END IF;
 
@@ -2908,13 +2908,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SortData') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SortData';
-        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'sortData', description = 'Sort rows by one or more columns ascending or descending.', output_suffix = NULL WHERE tool = 'SortData';
+        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'sortData', description = 'Sort rows by one or more columns ascending or descending.', output_suffix = NULL, search_tags = NULL WHERE tool = 'SortData';
         RAISE NOTICE 'Existing Tool [%]: id=%','SortData', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'SortData', 'sortData', 'Sort rows by one or more columns ascending or descending.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'SortData', 'sortData', 'Sort rows by one or more columns ascending or descending.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','SortData', tool_id;
     END IF;
 
@@ -2932,13 +2932,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SummarizeData') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SummarizeData';
-        UPDATE public.smartflow_tool SET action = 'transform', content = 'data', name = 'summarizeData', description = 'Group by fields and compute aggregations (sum, count, min, max, average, etc.).', output_suffix = NULL WHERE tool = 'SummarizeData';
+        UPDATE public.smartflow_tool SET action = 'transform', content = 'data', name = 'summarizeData', description = 'Group by fields and compute aggregations (sum, count, min, max, average, etc.).', output_suffix = NULL, search_tags = '["Group by"]' WHERE tool = 'SummarizeData';
         RAISE NOTICE 'Existing Tool [%]: id=%','SummarizeData', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'transform', 'data', 'SummarizeData', 'summarizeData', 'Group by fields and compute aggregations (sum, count, min, max, average, etc.).', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'transform', 'data', 'SummarizeData', 'summarizeData', 'Group by fields and compute aggregations (sum, count, min, max, average, etc.).', 'active', NULL, False, False, user_id, user_id, '["Group by"]');
         RAISE NOTICE 'New Tool [%]: id=%','SummarizeData', tool_id;
     END IF;
 
@@ -2960,13 +2960,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SyncProjectInputFile') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SyncProjectInputFile';
-        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'syncProjectInputFile', description = 'Sync project input files into the working folder using the project identifier.', output_suffix = NULL WHERE tool = 'SyncProjectInputFile';
+        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'syncProjectInputFile', description = 'Sync project input files into the working folder using the project identifier.', output_suffix = NULL, search_tags = NULL WHERE tool = 'SyncProjectInputFile';
         RAISE NOTICE 'Existing Tool [%]: id=%','SyncProjectInputFile', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'SyncProjectInputFile', 'syncProjectInputFile', 'Sync project input files into the working folder using the project identifier.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'SyncProjectInputFile', 'syncProjectInputFile', 'Sync project input files into the working folder using the project identifier.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','SyncProjectInputFile', tool_id;
     END IF;
 
@@ -2982,13 +2982,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'TagOutlookCategory') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'TagOutlookCategory';
-        UPDATE public.smartflow_tool SET action = 'output', content = 'email', name = 'tagOutlookCategory', description = 'Apply Outlook category tags to emails based on values from specified dataset columns.', output_suffix = NULL WHERE tool = 'TagOutlookCategory';
+        UPDATE public.smartflow_tool SET action = 'output', content = 'email', name = 'tagOutlookCategory', description = 'Apply Outlook category tags to emails based on values from specified dataset columns.', output_suffix = NULL, search_tags = NULL WHERE tool = 'TagOutlookCategory';
         RAISE NOTICE 'Existing Tool [%]: id=%','TagOutlookCategory', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'output', 'email', 'TagOutlookCategory', 'tagOutlookCategory', 'Apply Outlook category tags to emails based on values from specified dataset columns.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'output', 'email', 'TagOutlookCategory', 'tagOutlookCategory', 'Apply Outlook category tags to emails based on values from specified dataset columns.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','TagOutlookCategory', tool_id;
     END IF;
 
@@ -3010,13 +3010,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'TextToColumn') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'TextToColumn';
-        UPDATE public.smartflow_tool SET action = 'parse', content = 'data', name = 'textToColumn', description = 'Split a delimited text field into multiple dataset columns.', output_suffix = NULL WHERE tool = 'TextToColumn';
+        UPDATE public.smartflow_tool SET action = 'parse', content = 'data', name = 'textToColumn', description = 'Split a delimited text field into multiple dataset columns.', output_suffix = NULL, search_tags = '["Split to Column"]' WHERE tool = 'TextToColumn';
         RAISE NOTICE 'Existing Tool [%]: id=%','TextToColumn', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'parse', 'data', 'TextToColumn', 'textToColumn', 'Split a delimited text field into multiple dataset columns.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'parse', 'data', 'TextToColumn', 'textToColumn', 'Split a delimited text field into multiple dataset columns.', 'active', NULL, False, False, user_id, user_id, '["Split to Column"]');
         RAISE NOTICE 'New Tool [%]: id=%','TextToColumn', tool_id;
     END IF;
 
@@ -3046,13 +3046,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'TextToRow') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'TextToRow';
-        UPDATE public.smartflow_tool SET action = 'parse', content = 'data', name = 'textToRow', description = 'Split a delimited text field into one output row per value.', output_suffix = NULL WHERE tool = 'TextToRow';
+        UPDATE public.smartflow_tool SET action = 'parse', content = 'data', name = 'textToRow', description = 'Split a delimited text field into one output row per value.', output_suffix = NULL, search_tags = '["Split to Row"]' WHERE tool = 'TextToRow';
         RAISE NOTICE 'Existing Tool [%]: id=%','TextToRow', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'parse', 'data', 'TextToRow', 'textToRow', 'Split a delimited text field into one output row per value.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'parse', 'data', 'TextToRow', 'textToRow', 'Split a delimited text field into one output row per value.', 'active', NULL, False, False, user_id, user_id, '["Split to Row"]');
         RAISE NOTICE 'New Tool [%]: id=%','TextToRow', tool_id;
     END IF;
 
@@ -3082,13 +3082,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'TransposeData') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'TransposeData';
-        UPDATE public.smartflow_tool SET action = 'transform', content = 'data', name = 'transposeData', description = 'Unpivot: keep key fields and turn measure columns into name/value rows.', output_suffix = NULL WHERE tool = 'TransposeData';
+        UPDATE public.smartflow_tool SET action = 'transform', content = 'data', name = 'transposeData', description = 'Unpivot: keep key fields and turn measure columns into name/value rows.', output_suffix = NULL, search_tags = '["Unpivot"]' WHERE tool = 'TransposeData';
         RAISE NOTICE 'Existing Tool [%]: id=%','TransposeData', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'transform', 'data', 'TransposeData', 'transposeData', 'Unpivot: keep key fields and turn measure columns into name/value rows.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'transform', 'data', 'TransposeData', 'transposeData', 'Unpivot: keep key fields and turn measure columns into name/value rows.', 'active', NULL, False, False, user_id, user_id, '["Unpivot"]');
         RAISE NOTICE 'New Tool [%]: id=%','TransposeData', tool_id;
     END IF;
 
@@ -3108,13 +3108,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'Union') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'Union';
-        UPDATE public.smartflow_tool SET action = 'combine', content = 'data', name = 'union', description = 'Union two datasets vertically with flexible alignment by column name or position.', output_suffix = NULL WHERE tool = 'Union';
+        UPDATE public.smartflow_tool SET action = 'combine', content = 'data', name = 'union', description = 'Union two datasets vertically with flexible alignment by column name or position.', output_suffix = NULL, search_tags = '["stack"]' WHERE tool = 'Union';
         RAISE NOTICE 'Existing Tool [%]: id=%','Union', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'combine', 'data', 'Union', 'union', 'Union two datasets vertically with flexible alignment by column name or position.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'combine', 'data', 'Union', 'union', 'Union two datasets vertically with flexible alignment by column name or position.', 'active', NULL, False, False, user_id, user_id, '["stack"]');
         RAISE NOTICE 'New Tool [%]: id=%','Union', tool_id;
     END IF;
 
@@ -3134,13 +3134,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'UpdateInstantMessage') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'UpdateInstantMessage';
-        UPDATE public.smartflow_tool SET action = 'output', content = 'message', name = 'updateInstantMessage', description = 'Update instant message processing status on supported messaging platforms.', output_suffix = NULL WHERE tool = 'UpdateInstantMessage';
+        UPDATE public.smartflow_tool SET action = 'output', content = 'message', name = 'updateInstantMessage', description = 'Update instant message processing status on supported messaging platforms.', output_suffix = NULL, search_tags = NULL WHERE tool = 'UpdateInstantMessage';
         RAISE NOTICE 'Existing Tool [%]: id=%','UpdateInstantMessage', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'output', 'message', 'UpdateInstantMessage', 'updateInstantMessage', 'Update instant message processing status on supported messaging platforms.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'output', 'message', 'UpdateInstantMessage', 'updateInstantMessage', 'Update instant message processing status on supported messaging platforms.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','UpdateInstantMessage', tool_id;
     END IF;
 
@@ -3160,13 +3160,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'UpdateProjectFiles') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'UpdateProjectFiles';
-        UPDATE public.smartflow_tool SET action = 'output', content = 'file', name = 'updateProjectFiles', description = 'Update project working-file records with status and optional extracted text or JSON.', output_suffix = NULL WHERE tool = 'UpdateProjectFiles';
+        UPDATE public.smartflow_tool SET action = 'output', content = 'file', name = 'updateProjectFiles', description = 'Update project working-file records with status and optional extracted text or JSON.', output_suffix = NULL, search_tags = NULL WHERE tool = 'UpdateProjectFiles';
         RAISE NOTICE 'Existing Tool [%]: id=%','UpdateProjectFiles', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'output', 'file', 'UpdateProjectFiles', 'updateProjectFiles', 'Update project working-file records with status and optional extracted text or JSON.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'output', 'file', 'UpdateProjectFiles', 'updateProjectFiles', 'Update project working-file records with status and optional extracted text or JSON.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','UpdateProjectFiles', tool_id;
     END IF;
 
@@ -3188,13 +3188,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'UserData') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'UserData';
-        UPDATE public.smartflow_tool SET action = 'input', content = 'text', name = 'userData', description = 'Capture user data for downstream processing.', output_suffix = NULL WHERE tool = 'UserData';
+        UPDATE public.smartflow_tool SET action = 'input', content = 'text', name = 'userData', description = 'Capture user data for downstream processing.', output_suffix = NULL, search_tags = NULL WHERE tool = 'UserData';
         RAISE NOTICE 'Existing Tool [%]: id=%','UserData', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'input', 'text', 'UserData', 'userData', 'Capture user data for downstream processing.', 'active', NULL, False, True, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'input', 'text', 'UserData', 'userData', 'Capture user data for downstream processing.', 'active', NULL, False, True, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','UserData', tool_id;
     END IF;
 
@@ -3212,13 +3212,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'UserDataColumn') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'UserDataColumn';
-        UPDATE public.smartflow_tool SET action = 'input', content = 'data', name = 'userDataColumn', description = 'Capture user data column for downstream processing.', output_suffix = NULL WHERE tool = 'UserDataColumn';
+        UPDATE public.smartflow_tool SET action = 'input', content = 'data', name = 'userDataColumn', description = 'Capture user data column for downstream processing.', output_suffix = NULL, search_tags = NULL WHERE tool = 'UserDataColumn';
         RAISE NOTICE 'Existing Tool [%]: id=%','UserDataColumn', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'input', 'data', 'UserDataColumn', 'userDataColumn', 'Capture user data column for downstream processing.', 'active', NULL, False, True, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'input', 'data', 'UserDataColumn', 'userDataColumn', 'Capture user data column for downstream processing.', 'active', NULL, False, True, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','UserDataColumn', tool_id;
     END IF;
 
@@ -3238,13 +3238,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'UserList') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'UserList';
-        UPDATE public.smartflow_tool SET action = 'input', content = 'list', name = 'userList', description = 'Capture multiline user input and convert each non-empty line into a dataset row for downstream processing.', output_suffix = NULL WHERE tool = 'UserList';
+        UPDATE public.smartflow_tool SET action = 'input', content = 'list', name = 'userList', description = 'Capture multiline user input and convert each non-empty line into a dataset row for downstream processing.', output_suffix = NULL, search_tags = NULL WHERE tool = 'UserList';
         RAISE NOTICE 'Existing Tool [%]: id=%','UserList', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'input', 'list', 'UserList', 'userList', 'Capture multiline user input and convert each non-empty line into a dataset row for downstream processing.', 'active', NULL, False, True, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'input', 'list', 'UserList', 'userList', 'Capture multiline user input and convert each non-empty line into a dataset row for downstream processing.', 'active', NULL, False, True, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','UserList', tool_id;
     END IF;
 
@@ -3262,13 +3262,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'UserProject') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'UserProject';
-        UPDATE public.smartflow_tool SET action = 'input', content = 'list', name = 'userProject', description = 'Capture user project input and convert it into a dataframe for downstream processing.', output_suffix = NULL WHERE tool = 'UserProject';
+        UPDATE public.smartflow_tool SET action = 'input', content = 'list', name = 'userProject', description = 'Capture user project input and convert it into a dataframe for downstream processing.', output_suffix = NULL, search_tags = NULL WHERE tool = 'UserProject';
         RAISE NOTICE 'Existing Tool [%]: id=%','UserProject', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'input', 'list', 'UserProject', 'userProject', 'Capture user project input and convert it into a dataframe for downstream processing.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'input', 'list', 'UserProject', 'userProject', 'Capture user project input and convert it into a dataframe for downstream processing.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','UserProject', tool_id;
     END IF;
 
@@ -3288,13 +3288,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'UserQuery') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'UserQuery';
-        UPDATE public.smartflow_tool SET action = 'input', content = 'text', name = 'userQuery', description = 'Capture a natural-language query string for downstream LLM or search steps.', output_suffix = NULL WHERE tool = 'UserQuery';
+        UPDATE public.smartflow_tool SET action = 'input', content = 'text', name = 'userQuery', description = 'Capture a natural-language query string for downstream LLM or search steps.', output_suffix = NULL, search_tags = NULL WHERE tool = 'UserQuery';
         RAISE NOTICE 'Existing Tool [%]: id=%','UserQuery', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'input', 'text', 'UserQuery', 'userQuery', 'Capture a natural-language query string for downstream LLM or search steps.', 'active', NULL, False, True, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'input', 'text', 'UserQuery', 'userQuery', 'Capture a natural-language query string for downstream LLM or search steps.', 'active', NULL, False, True, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','UserQuery', tool_id;
     END IF;
 
@@ -3312,13 +3312,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'UserTable') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'UserTable';
-        UPDATE public.smartflow_tool SET action = 'input', content = 'data', name = 'userTable', description = 'Capture a user''s table input and pass it to downstream tools.', output_suffix = NULL WHERE tool = 'UserTable';
+        UPDATE public.smartflow_tool SET action = 'input', content = 'data', name = 'userTable', description = 'Capture a user''s table input and pass it to downstream tools.', output_suffix = NULL, search_tags = NULL WHERE tool = 'UserTable';
         RAISE NOTICE 'Existing Tool [%]: id=%','UserTable', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'input', 'data', 'UserTable', 'userTable', 'Capture a user''s table input and pass it to downstream tools.', 'active', NULL, False, True, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'input', 'data', 'UserTable', 'userTable', 'Capture a user''s table input and pass it to downstream tools.', 'active', NULL, False, True, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','UserTable', tool_id;
     END IF;
 
@@ -3336,13 +3336,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'WriteDatabase') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'WriteDatabase';
-        UPDATE public.smartflow_tool SET action = 'output', content = 'database', name = 'writeDatabase', description = 'Write a dataset to an external database table using insert, replace, create, or update behavior.', output_suffix = NULL WHERE tool = 'WriteDatabase';
+        UPDATE public.smartflow_tool SET action = 'output', content = 'database', name = 'writeDatabase', description = 'Write a dataset to an external database table using insert, replace, create, or update behavior.', output_suffix = NULL, search_tags = NULL WHERE tool = 'WriteDatabase';
         RAISE NOTICE 'Existing Tool [%]: id=%','WriteDatabase', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by) 
-    VALUES (tool_id, user_id, TRUE, 'output', 'database', 'WriteDatabase', 'writeDatabase', 'Write a dataset to an external database table using insert, replace, create, or update behavior.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'output', 'database', 'WriteDatabase', 'writeDatabase', 'Write a dataset to an external database table using insert, replace, create, or update behavior.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','WriteDatabase', tool_id;
     END IF;
 
@@ -3371,13 +3371,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ProcessKnowledgeBaseAssets') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ProcessKnowledgeBaseAssets';
-        UPDATE public.smartflow_tool SET action = 'process', content = 'file', name = 'processKnowledgeBaseAssets', description = 'Re-process knowledge base assets (chunk and embed) for refresh or reindex schedules.', output_suffix = NULL WHERE tool = 'ProcessKnowledgeBaseAssets';
+        UPDATE public.smartflow_tool SET action = 'process', content = 'file', name = 'processKnowledgeBaseAssets', description = 'Re-process knowledge base assets (chunk and embed) for refresh or reindex schedules.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ProcessKnowledgeBaseAssets';
         RAISE NOTICE 'Existing Tool [%]: id=%','ProcessKnowledgeBaseAssets', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by)
-    VALUES (tool_id, user_id, TRUE, 'process', 'file', 'ProcessKnowledgeBaseAssets', 'processKnowledgeBaseAssets', 'Re-process knowledge base assets (chunk and embed) for refresh or reindex schedules.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags)
+    VALUES (tool_id, user_id, TRUE, 'process', 'file', 'ProcessKnowledgeBaseAssets', 'processKnowledgeBaseAssets', 'Re-process knowledge base assets (chunk and embed) for refresh or reindex schedules.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ProcessKnowledgeBaseAssets', tool_id;
     END IF;
 
@@ -3395,13 +3395,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CreateS3Connection') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'CreateS3Connection';
-        UPDATE public.smartflow_tool SET action = 'platform', content = 'file', name = 'createS3Connection', description = 'Create a cloud storage setting. Creates cloud_connection_credential when keys are provided, or reuses cloud_connection_credential_id.', output_suffix = NULL WHERE tool = 'CreateS3Connection';
+        UPDATE public.smartflow_tool SET action = 'platform', content = 'file', name = 'createS3Connection', description = 'Create a cloud storage setting. Creates cloud_connection_credential when keys are provided, or reuses cloud_connection_credential_id.', output_suffix = NULL, search_tags = NULL WHERE tool = 'CreateS3Connection';
         RAISE NOTICE 'Existing Tool [%]: id=%','CreateS3Connection', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by)
-    VALUES (tool_id, user_id, TRUE, 'platform', 'file', 'CreateS3Connection', 'createS3Connection', 'Create a cloud storage setting. Creates cloud_connection_credential when keys are provided, or reuses cloud_connection_credential_id.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags)
+    VALUES (tool_id, user_id, TRUE, 'platform', 'file', 'CreateS3Connection', 'createS3Connection', 'Create a cloud storage setting. Creates cloud_connection_credential when keys are provided, or reuses cloud_connection_credential_id.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','CreateS3Connection', tool_id;
     END IF;
 
@@ -3433,13 +3433,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ListS3Files') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ListS3Files';
-        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'listS3Files', description = 'List S3 objects using a registered connection with optional bucket, prefix, filename pattern, and subfolder search criteria.', output_suffix = NULL WHERE tool = 'ListS3Files';
+        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'listS3Files', description = 'List S3 objects using a registered connection with optional bucket, prefix, filename pattern, and subfolder search criteria.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ListS3Files';
         RAISE NOTICE 'Existing Tool [%]: id=%','ListS3Files', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by)
-    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'ListS3Files', 'listS3Files', 'List S3 objects using a registered connection with optional bucket, prefix, filename pattern, and subfolder search criteria.', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags)
+    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'ListS3Files', 'listS3Files', 'List S3 objects using a registered connection with optional bucket, prefix, filename pattern, and subfolder search criteria.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','ListS3Files', tool_id;
     END IF;
 
@@ -3463,13 +3463,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SaveToS3') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SaveToS3';
-        UPDATE public.smartflow_tool SET action = 'output', content = 'file', name = 'saveToS3', description = 'Serialize content and upload a file to AWS S3 using a registered connection (txt, md, csv, json, xlsx, parquet, duckdb, docx, pptx).', output_suffix = NULL WHERE tool = 'SaveToS3';
+        UPDATE public.smartflow_tool SET action = 'output', content = 'file', name = 'saveToS3', description = 'Serialize content and upload a file to AWS S3 using a registered connection (txt, md, csv, json, xlsx, parquet, duckdb, docx, pptx).', output_suffix = NULL, search_tags = NULL WHERE tool = 'SaveToS3';
         RAISE NOTICE 'Existing Tool [%]: id=%','SaveToS3', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by)
-    VALUES (tool_id, user_id, TRUE, 'output', 'file', 'SaveToS3', 'saveToS3', 'Serialize content and upload a file to AWS S3 using a registered connection (txt, md, csv, json, xlsx, parquet, duckdb, docx, pptx).', 'active', NULL, False, False, user_id, user_id);
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags)
+    VALUES (tool_id, user_id, TRUE, 'output', 'file', 'SaveToS3', 'saveToS3', 'Serialize content and upload a file to AWS S3 using a registered connection (txt, md, csv, json, xlsx, parquet, duckdb, docx, pptx).', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','SaveToS3', tool_id;
     END IF;
 

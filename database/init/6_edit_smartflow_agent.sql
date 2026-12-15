@@ -89,7 +89,7 @@ BEGIN
     user_id, smartflow_pipeline_id, smartflow_tool_id, seq_no, name, status, output_name, position_x, position_y, created_by, updated_by
   )
   VALUES (
-    v_user_id, v_smartflow_pipeline_id, v_tool_id, v_step_seq, v_step_name, 'active', v_step_output, 854.7213089505992, -68.0562801302354, v_user_id, v_user_id
+    v_user_id, v_smartflow_pipeline_id, v_tool_id, v_step_seq, v_step_name, 'active', v_step_output, 258, 80, v_user_id, v_user_id
   )
   RETURNING id INTO v_smartflow_step_id;
 
@@ -123,7 +123,7 @@ BEGIN
     user_id, smartflow_pipeline_id, smartflow_tool_id, seq_no, name, status, output_name, position_x, position_y, created_by, updated_by
   )
   VALUES (
-    v_user_id, v_smartflow_pipeline_id, v_tool_id, v_step_seq, v_step_name, 'active', v_step_output, 1381.8880033394735, -157.51433436845696, v_user_id, v_user_id
+    v_user_id, v_smartflow_pipeline_id, v_tool_id, v_step_seq, v_step_name, 'active', v_step_output, 750, 80, v_user_id, v_user_id
   )
   RETURNING id INTO v_smartflow_step_id;
 
@@ -174,7 +174,7 @@ BEGIN
     user_id, smartflow_pipeline_id, smartflow_tool_id, seq_no, name, status, output_name, position_x, position_y, created_by, updated_by
   )
   VALUES (
-    v_user_id, v_smartflow_pipeline_id, v_tool_id, v_step_seq, v_step_name, 'active', v_step_output, 848.3738796935047, 137.87216734491585, v_user_id, v_user_id
+    v_user_id, v_smartflow_pipeline_id, v_tool_id, v_step_seq, v_step_name, 'active', v_step_output, 80, 252, v_user_id, v_user_id
   )
   RETURNING id INTO v_smartflow_step_id;
 
@@ -970,7 +970,7 @@ BEGIN
     user_id, smartflow_pipeline_id, smartflow_tool_id, seq_no, name, status, output_name, position_x, position_y, created_by, updated_by
   )
   VALUES (
-    v_user_id, v_smartflow_pipeline_id, v_tool_id, v_step_seq, v_step_name, 'active', v_step_output, NULL, NULL, v_user_id, v_user_id
+    v_user_id, v_smartflow_pipeline_id, v_tool_id, v_step_seq, v_step_name, 'active', v_step_output, 348, 252, v_user_id, v_user_id
   )
   RETURNING id INTO v_smartflow_step_id;
 
@@ -1435,7 +1435,7 @@ EXISTING SMARTFLOW:
     user_id, smartflow_pipeline_id, smartflow_tool_id, seq_no, name, status, output_name, position_x, position_y, created_by, updated_by
   )
   VALUES (
-    v_user_id, v_smartflow_pipeline_id, v_tool_id, v_step_seq, v_step_name, 'active', v_step_output, 1674.8864256213678, 274.6094080733209, v_user_id, v_user_id
+    v_user_id, v_smartflow_pipeline_id, v_tool_id, v_step_seq, v_step_name, 'active', v_step_output, 348, 424, v_user_id, v_user_id
   )
   RETURNING id INTO v_smartflow_step_id;
 
@@ -1906,7 +1906,7 @@ EXISTING SMARTFLOW:
     user_id, smartflow_pipeline_id, smartflow_tool_id, seq_no, name, status, output_name, position_x, position_y, created_by, updated_by
   )
   VALUES (
-    v_user_id, v_smartflow_pipeline_id, v_tool_id, v_step_seq, v_step_name, 'active', v_step_output, NULL, NULL, v_user_id, v_user_id
+    v_user_id, v_smartflow_pipeline_id, v_tool_id, v_step_seq, v_step_name, 'active', v_step_output, 616, 338, v_user_id, v_user_id
   )
   RETURNING id INTO v_smartflow_step_id;
 
@@ -2110,7 +2110,7 @@ EXISTING SMARTFLOW:
     user_id, smartflow_pipeline_id, smartflow_tool_id, seq_no, name, status, output_name, position_x, position_y, created_by, updated_by
   )
   VALUES (
-    v_user_id, v_smartflow_pipeline_id, v_tool_id, v_step_seq, v_step_name, 'active', v_step_output, 2157.5924849843313, 121.75008715488855, v_user_id, v_user_id
+    v_user_id, v_smartflow_pipeline_id, v_tool_id, v_step_seq, v_step_name, 'active', v_step_output, 884, 338, v_user_id, v_user_id
   )
   RETURNING id INTO v_smartflow_step_id;
 
@@ -2161,7 +2161,7 @@ EXISTING SMARTFLOW:
     user_id, smartflow_pipeline_id, smartflow_tool_id, seq_no, name, status, output_name, position_x, position_y, created_by, updated_by
   )
   VALUES (
-    v_user_id, v_smartflow_pipeline_id, v_tool_id, v_step_seq, v_step_name, 'active', v_step_output, 2420, 137.14306640625, v_user_id, v_user_id
+    v_user_id, v_smartflow_pipeline_id, v_tool_id, v_step_seq, v_step_name, 'active', v_step_output, 1152, 338, v_user_id, v_user_id
   )
   RETURNING id INTO v_smartflow_step_id;
 
@@ -2552,7 +2552,7 @@ Return ONLY the complete updated Smartflow JSON object.$sfval$;
     user_id, smartflow_pipeline_id, smartflow_tool_id, seq_no, name, status, output_name, position_x, position_y, created_by, updated_by
   )
   VALUES (
-    v_user_id, v_smartflow_pipeline_id, v_tool_id, v_step_seq, v_step_name, 'active', v_step_output, 2675.99951171875, 138.28570556640625, v_user_id, v_user_id
+    v_user_id, v_smartflow_pipeline_id, v_tool_id, v_step_seq, v_step_name, 'active', v_step_output, 1420, 338, v_user_id, v_user_id
   )
   RETURNING id INTO v_smartflow_step_id;
 

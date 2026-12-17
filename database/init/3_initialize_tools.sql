@@ -2268,13 +2268,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'RemoveDuplicate') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'RemoveDuplicate';
-        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'removeDuplicate', description = 'Remove duplicate rows by selected columns or all columns.', output_suffix = NULL, search_tags = '["Dedupe", "Unique"]' WHERE tool = 'RemoveDuplicate';
+        UPDATE public.smartflow_tool SET action = 'preparation', content = 'data', name = 'removeDuplicate', description = 'Remove duplicate rows by selected columns or all columns.', output_suffix = '["unique", "duplicate"]', search_tags = '["Dedupe", "Unique"]' WHERE tool = 'RemoveDuplicate';
         RAISE NOTICE 'Existing Tool [%]: id=%','RemoveDuplicate', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
         INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
-    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'RemoveDuplicate', 'removeDuplicate', 'Remove duplicate rows by selected columns or all columns.', 'active', NULL, False, False, user_id, user_id, '["Dedupe", "Unique"]');
+    VALUES (tool_id, user_id, TRUE, 'preparation', 'data', 'RemoveDuplicate', 'removeDuplicate', 'Remove duplicate rows by selected columns or all columns.', 'active', '["unique", "duplicate"]', False, False, user_id, user_id, '["Dedupe", "Unique"]');
         RAISE NOTICE 'New Tool [%]: id=%','RemoveDuplicate', tool_id;
     END IF;
 

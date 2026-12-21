@@ -652,6 +652,44 @@ BEGIN
 
 
     ---------------------------------
+    -- TOOL NAME: CreateS3Connection
+    ---------------------------------
+    IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CreateS3Connection') THEN
+        SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'CreateS3Connection';
+        UPDATE public.smartflow_tool SET action = 'platform', content = 'file', name = 'createS3Connection', description = 'Create a cloud storage setting. Creates cloud_connection_credential when keys are provided, or reuses cloud_connection_credential_id.', output_suffix = NULL, search_tags = '["S3", "AWS", "Cloud Storage"]' WHERE tool = 'CreateS3Connection';
+        RAISE NOTICE 'Existing Tool [%]: id=%','CreateS3Connection', tool_id;
+        DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
+    ELSE
+        tool_id := uuid_generate_v7();
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'platform', 'file', 'CreateS3Connection', 'createS3Connection', 'Create a cloud storage setting. Creates cloud_connection_credential when keys are provided, or reuses cloud_connection_credential_id.', 'active', NULL, False, False, user_id, user_id, '["S3", "AWS", "Cloud Storage"]');
+        RAISE NOTICE 'New Tool [%]: id=%','CreateS3Connection', tool_id;
+    END IF;
+
+    param_id_1 := uuid_generate_v7();
+    param_id_2 := uuid_generate_v7();
+    param_id_3 := uuid_generate_v7();
+    param_id_4 := uuid_generate_v7();
+    param_id_5 := uuid_generate_v7();
+    param_id_6 := uuid_generate_v7();
+    param_id_7 := uuid_generate_v7();
+    param_id_8 := uuid_generate_v7();
+    param_id_9 := uuid_generate_v7();
+
+    INSERT INTO public.smartflow_tool_param (id, user_id, smartflow_tool_id, seq_no, is_required, name, description, type, options, default_value, allow_variable, created_by, updated_by)
+    VALUES
+    (param_id_1, user_id, tool_id, 1, FALSE, 'id', 'Optional setting id. If omitted, a new id is generated.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_2, user_id, tool_id, 2, TRUE, 'name', 'Display name for the cloud storage setting.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_3, user_id, tool_id, 3, FALSE, 'cloud_connection_credential_id', 'Existing cloud_connection_credential id. When set, provider/keys are not required.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_4, user_id, tool_id, 4, FALSE, 'provider', 'Cloud provider key from cloud_provider (e.g. aws, azure). Required when creating a new credential.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_5, user_id, tool_id, 5, FALSE, 'access_key_id', 'Access key for a new credential. Required when cloud_connection_credential_id is omitted.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_6, user_id, tool_id, 6, FALSE, 'secret_access_key', 'Secret key for a new credential. Required when cloud_connection_credential_id is omitted.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_7, user_id, tool_id, 7, TRUE, 'region', 'Region for the storage setting.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_8, user_id, tool_id, 8, FALSE, 'bucket', 'Optional default bucket or container name.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_9, user_id, tool_id, 9, FALSE, 'prefix', 'Optional default key prefix (folder).', 'str', NULL, NULL, TRUE, user_id, user_id);
+
+
+    ---------------------------------
     -- TOOL NAME: CrossJoin
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CrossJoin') THEN
@@ -1230,6 +1268,28 @@ BEGIN
 
 
     ---------------------------------
+    -- TOOL NAME: GetPromptTemplate
+    ---------------------------------
+    IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'GetPromptTemplate') THEN
+        SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'GetPromptTemplate';
+        UPDATE public.smartflow_tool SET action = 'preparation', content = 'text', name = 'getPromptTemplate', description = 'Fetch one prompt template by name.', output_suffix = NULL, search_tags = '["prompt"]' WHERE tool = 'GetPromptTemplate';
+        RAISE NOTICE 'Existing Tool [%]: id=%','GetPromptTemplate', tool_id;
+        DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
+    ELSE
+        tool_id := uuid_generate_v7();
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'preparation', 'text', 'GetPromptTemplate', 'getPromptTemplate', 'Fetch one prompt template by name.', 'active', NULL, False, False, user_id, user_id, '["prompt"]');
+        RAISE NOTICE 'New Tool [%]: id=%','GetPromptTemplate', tool_id;
+    END IF;
+
+    param_id_1 := uuid_generate_v7();
+
+    INSERT INTO public.smartflow_tool_param (id, user_id, smartflow_tool_id, seq_no, is_required, name, description, type, options, default_value, allow_variable, created_by, updated_by)
+    VALUES
+    (param_id_1, user_id, tool_id, 1, TRUE, 'name', 'Name of the prompt template to fetch.', 'str', NULL, NULL, TRUE, user_id, user_id);
+
+
+    ---------------------------------
     -- TOOL NAME: HandleMissingValues
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'HandleMissingValues') THEN
@@ -1573,6 +1633,36 @@ BEGIN
     VALUES
     (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Dataset to be used within this tool as input.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, FALSE, 'status', 'Project file statuses to include in the listing.', 'multi_dropdown', '["new", "changed", "processed", "deleted", "failed", "pending", "approved", "not_approved", "completed"]', NULL, FALSE, user_id, user_id);
+
+
+    ---------------------------------
+    -- TOOL NAME: ListS3Files
+    ---------------------------------
+    IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ListS3Files') THEN
+        SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ListS3Files';
+        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'listS3Files', description = 'List S3 objects using a registered connection with optional bucket, prefix, filename pattern, and subfolder search criteria.', output_suffix = NULL, search_tags = '["S3", "AWS"]' WHERE tool = 'ListS3Files';
+        RAISE NOTICE 'Existing Tool [%]: id=%','ListS3Files', tool_id;
+        DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
+    ELSE
+        tool_id := uuid_generate_v7();
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'ListS3Files', 'listS3Files', 'List S3 objects using a registered connection with optional bucket, prefix, filename pattern, and subfolder search criteria.', 'active', NULL, False, False, user_id, user_id, '["S3", "AWS"]');
+        RAISE NOTICE 'New Tool [%]: id=%','ListS3Files', tool_id;
+    END IF;
+
+    param_id_1 := uuid_generate_v7();
+    param_id_2 := uuid_generate_v7();
+    param_id_3 := uuid_generate_v7();
+    param_id_4 := uuid_generate_v7();
+    param_id_5 := uuid_generate_v7();
+
+    INSERT INTO public.smartflow_tool_param (id, user_id, smartflow_tool_id, seq_no, is_required, name, description, type, options, default_value, allow_variable, created_by, updated_by)
+    VALUES
+    (param_id_1, user_id, tool_id, 1, TRUE, 'connection_id', 'Registered S3 connection identifier from CreateS3Connection.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_2, user_id, tool_id, 2, FALSE, 'bucket', 'S3 bucket to list. Defaults to the connection bucket when omitted.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_3, user_id, tool_id, 3, FALSE, 'folder_path', 'S3 key prefix (folder) to list objects from.', 'str', NULL, '', TRUE, user_id, user_id),
+    (param_id_4, user_id, tool_id, 4, FALSE, 'file_name', 'Optional filename or keyword used to filter objects.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_5, user_id, tool_id, 5, FALSE, 'include_subfolder', 'Whether to include objects from subfolders recursively.', 'bool', NULL, FALSE, FALSE, user_id, user_id);
 
 
     ---------------------------------
@@ -2367,7 +2457,7 @@ BEGIN
 
     INSERT INTO public.smartflow_tool_param (id, user_id, smartflow_tool_id, seq_no, is_required, name, description, type, options, default_value, allow_variable, created_by, updated_by)
     VALUES
-    (param_id_1, user_id, tool_id, 1, TRUE, 'project_id', 'Project to use', 'project_id', NULL, NULL, FALSE, user_id, user_id),
+    (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Dataset to be used within this tool as input.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
     (param_id_2, user_id, tool_id, 2, FALSE, 'delete_input', 'Also delete files in the project input folder.', 'bool', NULL, FALSE, FALSE, user_id, user_id);
 
 
@@ -2490,8 +2580,8 @@ BEGIN
     (param_id_2, user_id, tool_id, 2, TRUE, 'folder_path', 'The local or network folder path to save the file to.', 'str', NULL, NULL, TRUE, user_id, user_id),
     (param_id_3, user_id, tool_id, 3, FALSE, 'output_columns', 'Optional columns to include when serializing a dataset. When set, only these columns are saved.', 'column_list', NULL, NULL, TRUE, user_id, user_id),
     (param_id_4, user_id, tool_id, 4, FALSE, 'content_column', 'Optional column whose cell value is the file body. When set, each row is saved as its own file, with no header. The filename pattern can still use [field_name] tokens.', 'column', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_5, user_id, tool_id, 5, FALSE, 'filename', 'Filename pattern. Supports [field_name], [datetime], [date], [current_datetime], and [current_date] tokens.', 'str', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_6, user_id, tool_id, 6, FALSE, 'output_format', 'Format when serializing content. Optional when each input row includes output_format or compose_format.', 'dropdown', '["txt", "md", "html", "csv", "json", "xlsx", "parquet", "duckdb", "db", "docx", "pptx", "png", "jpg", "jpeg", "webp", "gif", "bmp", "tif", "tiff"]', NULL, FALSE, user_id, user_id),
+    (param_id_5, user_id, tool_id, 5, TRUE, 'filename', 'Filename pattern. Supports [field_name], [datetime], [date], [current_datetime], and [current_date] tokens.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_6, user_id, tool_id, 6, TRUE, 'output_format', 'Format when serializing content. Optional when each input row includes output_format or compose_format.', 'dropdown', '["txt", "md", "html", "csv", "json", "xlsx", "parquet", "duckdb", "db", "docx", "pptx", "png", "jpg", "jpeg", "webp", "gif", "bmp", "tif", "tiff"]', NULL, FALSE, user_id, user_id),
     (param_id_7, user_id, tool_id, 7, FALSE, 'delimiter', 'The delimiter to use when saving delimited text files.', 'str', NULL, ',', FALSE, user_id, user_id),
     (param_id_8, user_id, tool_id, 8, FALSE, 'quote_char', 'Quote character used when quoting delimited fields.', 'str', NULL, '"', FALSE, user_id, user_id),
     (param_id_9, user_id, tool_id, 9, FALSE, 'apply_quote', 'When true, wrap every header and field value with quote_char.', 'bool', NULL, FALSE, FALSE, user_id, user_id),
@@ -2540,13 +2630,13 @@ BEGIN
     ---------------------------------
     IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SaveOutlookAttachmentToKnowledgeBase') THEN
         SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SaveOutlookAttachmentToKnowledgeBase';
-        UPDATE public.smartflow_tool SET action = 'knowledge_base', content = 'file', name = 'saveOutlookAttachmentToKnowledgeBase', description = 'Save file attachments from Outlook email records into a knowledge base.', output_suffix = NULL, search_tags = '["Save Outlook to KB"]' WHERE tool = 'SaveOutlookAttachmentToKnowledgeBase';
+        UPDATE public.smartflow_tool SET action = 'knowledge_base', content = 'file', name = 'saveOutlookAttachmentToKnowledgeBase', description = 'Save file attachments from Outlook email records into a knowledge base.', output_suffix = NULL, search_tags = NULL WHERE tool = 'SaveOutlookAttachmentToKnowledgeBase';
         RAISE NOTICE 'Existing Tool [%]: id=%','SaveOutlookAttachmentToKnowledgeBase', tool_id;
         DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
     ELSE
         tool_id := uuid_generate_v7();
         INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
-    VALUES (tool_id, user_id, TRUE, 'knowledge_base', 'file', 'SaveOutlookAttachmentToKnowledgeBase', 'saveOutlookAttachmentToKnowledgeBase', 'Save file attachments from Outlook email records into a knowledge base.', 'active', NULL, False, False, user_id, user_id, '["Save Outlook to KB"]');
+    VALUES (tool_id, user_id, TRUE, 'knowledge_base', 'file', 'SaveOutlookAttachmentToKnowledgeBase', 'saveOutlookAttachmentToKnowledgeBase', 'Save file attachments from Outlook email records into a knowledge base.', 'active', NULL, False, False, user_id, user_id, NULL);
         RAISE NOTICE 'New Tool [%]: id=%','SaveOutlookAttachmentToKnowledgeBase', tool_id;
     END IF;
 
@@ -2681,6 +2771,40 @@ BEGIN
     (param_id_10, user_id, tool_id, 10, FALSE, 'apply_quote', 'When true, wrap every header and field value with quote_char.', 'bool', NULL, FALSE, FALSE, user_id, user_id),
     (param_id_11, user_id, tool_id, 11, FALSE, 'infer_types', 'Whether to infer the types of the dataset.', 'bool', NULL, TRUE, FALSE, user_id, user_id),
     (param_id_12, user_id, tool_id, 12, FALSE, 'sheet_name', 'The name of the sheet to save the dataset to.', 'str', NULL, 'Sheet1', TRUE, user_id, user_id);
+
+
+    ---------------------------------
+    -- TOOL NAME: SaveToS3
+    ---------------------------------
+    IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SaveToS3') THEN
+        SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SaveToS3';
+        UPDATE public.smartflow_tool SET action = 'output', content = 'file', name = 'saveToS3', description = 'Serialize content and upload a file to AWS S3 using a registered connection (txt, md, csv, json, xlsx, parquet, duckdb, docx, pptx).', output_suffix = NULL, search_tags = '["S3", "AWS", "Save to S3"]' WHERE tool = 'SaveToS3';
+        RAISE NOTICE 'Existing Tool [%]: id=%','SaveToS3', tool_id;
+        DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
+    ELSE
+        tool_id := uuid_generate_v7();
+        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags) 
+    VALUES (tool_id, user_id, TRUE, 'output', 'file', 'SaveToS3', 'saveToS3', 'Serialize content and upload a file to AWS S3 using a registered connection (txt, md, csv, json, xlsx, parquet, duckdb, docx, pptx).', 'active', NULL, False, False, user_id, user_id, '["S3", "AWS", "Save to S3"]');
+        RAISE NOTICE 'New Tool [%]: id=%','SaveToS3', tool_id;
+    END IF;
+
+    param_id_1 := uuid_generate_v7();
+    param_id_2 := uuid_generate_v7();
+    param_id_3 := uuid_generate_v7();
+    param_id_4 := uuid_generate_v7();
+    param_id_5 := uuid_generate_v7();
+    param_id_6 := uuid_generate_v7();
+    param_id_7 := uuid_generate_v7();
+
+    INSERT INTO public.smartflow_tool_param (id, user_id, smartflow_tool_id, seq_no, is_required, name, description, type, options, default_value, allow_variable, created_by, updated_by)
+    VALUES
+    (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Dataset to be saved to S3.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
+    (param_id_2, user_id, tool_id, 2, TRUE, 'connection_id', 'Registered S3 connection identifier from CreateS3Connection.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_3, user_id, tool_id, 3, FALSE, 'bucket', 'Destination S3 bucket. Defaults to the connection bucket when omitted.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_4, user_id, tool_id, 4, FALSE, 'folder_path', 'S3 key prefix (folder) for the uploaded file.', 'str', NULL, '', TRUE, user_id, user_id),
+    (param_id_5, user_id, tool_id, 5, TRUE, 'filename', 'Destination file name.', 'str', NULL, NULL, TRUE, user_id, user_id),
+    (param_id_6, user_id, tool_id, 6, TRUE, 'output_format', 'Serialization format for the uploaded file.', 'dropdown', '["txt", "md", "csv", "json", "xlsx", "parquet", "duckdb", "docx", "pptx", "png", "jpg", "jpeg", "webp", "gif", "bmp", "tif", "tiff"]', 'csv', FALSE, user_id, user_id),
+    (param_id_7, user_id, tool_id, 7, FALSE, 'upload_mode', 'S3 upload mode when the object already exists.', 'dropdown', '["overwrite", "add", "update"]', 'overwrite', FALSE, user_id, user_id);
 
 
     ---------------------------------
@@ -3364,132 +3488,6 @@ BEGIN
     (param_id_6, user_id, tool_id, 6, FALSE, 'update_columns', 'Columns to update. Leave empty to update all non-key matching columns.', 'list', NULL, '[]', TRUE, user_id, user_id),
     (param_id_7, user_id, tool_id, 7, FALSE, 'batch_size', 'Number of records to write per batch.', 'int', NULL, 2000, FALSE, user_id, user_id);
 
-
-
-    ---------------------------------
-    -- TOOL NAME: ProcessKnowledgeBaseAssets
-    ---------------------------------
-    IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ProcessKnowledgeBaseAssets') THEN
-        SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ProcessKnowledgeBaseAssets';
-        UPDATE public.smartflow_tool SET action = 'process', content = 'file', name = 'processKnowledgeBaseAssets', description = 'Re-process knowledge base assets (chunk and embed) for refresh or reindex schedules.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ProcessKnowledgeBaseAssets';
-        RAISE NOTICE 'Existing Tool [%]: id=%','ProcessKnowledgeBaseAssets', tool_id;
-        DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
-    ELSE
-        tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags)
-    VALUES (tool_id, user_id, TRUE, 'process', 'file', 'ProcessKnowledgeBaseAssets', 'processKnowledgeBaseAssets', 'Re-process knowledge base assets (chunk and embed) for refresh or reindex schedules.', 'active', NULL, False, False, user_id, user_id, NULL);
-        RAISE NOTICE 'New Tool [%]: id=%','ProcessKnowledgeBaseAssets', tool_id;
-    END IF;
-
-    param_id_1 := uuid_generate_v7();
-    param_id_2 := uuid_generate_v7();
-
-    INSERT INTO public.smartflow_tool_param (id, user_id, smartflow_tool_id, seq_no, is_required, name, description, type, options, default_value, allow_variable, created_by, updated_by)
-    VALUES
-    (param_id_1, user_id, tool_id, 1, TRUE, 'knowledge_base_id', 'The knowledge base whose assets should be processed.', 'knowledge_base_id', NULL, NULL, FALSE, user_id, user_id),
-    (param_id_2, user_id, tool_id, 2, FALSE, 'scope', 'Which assets to process: outdated (new/outdated/error) or all processable assets.', 'dropdown', '["outdated", "all"]', 'outdated', FALSE, user_id, user_id);
-
-
-    ---------------------------------
-    -- TOOL NAME: CreateS3Connection
-    ---------------------------------
-    IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'CreateS3Connection') THEN
-        SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'CreateS3Connection';
-        UPDATE public.smartflow_tool SET action = 'platform', content = 'file', name = 'createS3Connection', description = 'Create a cloud storage setting. Creates cloud_connection_credential when keys are provided, or reuses cloud_connection_credential_id.', output_suffix = NULL, search_tags = NULL WHERE tool = 'CreateS3Connection';
-        RAISE NOTICE 'Existing Tool [%]: id=%','CreateS3Connection', tool_id;
-        DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
-    ELSE
-        tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags)
-    VALUES (tool_id, user_id, TRUE, 'platform', 'file', 'CreateS3Connection', 'createS3Connection', 'Create a cloud storage setting. Creates cloud_connection_credential when keys are provided, or reuses cloud_connection_credential_id.', 'active', NULL, False, False, user_id, user_id, NULL);
-        RAISE NOTICE 'New Tool [%]: id=%','CreateS3Connection', tool_id;
-    END IF;
-
-    param_id_1 := uuid_generate_v7();
-    param_id_2 := uuid_generate_v7();
-    param_id_3 := uuid_generate_v7();
-    param_id_4 := uuid_generate_v7();
-    param_id_5 := uuid_generate_v7();
-    param_id_6 := uuid_generate_v7();
-    param_id_7 := uuid_generate_v7();
-    param_id_8 := uuid_generate_v7();
-    param_id_9 := uuid_generate_v7();
-
-    INSERT INTO public.smartflow_tool_param (id, user_id, smartflow_tool_id, seq_no, is_required, name, description, type, options, default_value, allow_variable, created_by, updated_by)
-    VALUES
-    (param_id_1, user_id, tool_id, 1, FALSE, 'id', 'Optional setting id. If omitted, a new id is generated.', 'str', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_2, user_id, tool_id, 2, TRUE, 'name', 'Display name for the cloud storage setting.', 'str', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_3, user_id, tool_id, 3, FALSE, 'cloud_connection_credential_id', 'Existing cloud_connection_credential id. When set, provider/keys are not required.', 'str', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_4, user_id, tool_id, 4, FALSE, 'provider', 'Cloud provider key from cloud_provider (e.g. aws, azure). Required when creating a new credential.', 'str', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_5, user_id, tool_id, 5, FALSE, 'access_key_id', 'Access key for a new credential. Required when cloud_connection_credential_id is omitted.', 'str', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_6, user_id, tool_id, 6, FALSE, 'secret_access_key', 'Secret key for a new credential. Required when cloud_connection_credential_id is omitted.', 'str', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_7, user_id, tool_id, 7, TRUE, 'region', 'Region for the storage setting.', 'str', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_8, user_id, tool_id, 8, FALSE, 'bucket', 'Optional default bucket or container name.', 'str', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_9, user_id, tool_id, 9, FALSE, 'prefix', 'Optional default key prefix (folder).', 'str', NULL, NULL, TRUE, user_id, user_id);
-
-
-    ---------------------------------
-    -- TOOL NAME: ListS3Files
-    ---------------------------------
-    IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'ListS3Files') THEN
-        SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'ListS3Files';
-        UPDATE public.smartflow_tool SET action = 'list_source', content = 'file', name = 'listS3Files', description = 'List S3 objects using a registered connection with optional bucket, prefix, filename pattern, and subfolder search criteria.', output_suffix = NULL, search_tags = NULL WHERE tool = 'ListS3Files';
-        RAISE NOTICE 'Existing Tool [%]: id=%','ListS3Files', tool_id;
-        DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
-    ELSE
-        tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags)
-    VALUES (tool_id, user_id, TRUE, 'list_source', 'file', 'ListS3Files', 'listS3Files', 'List S3 objects using a registered connection with optional bucket, prefix, filename pattern, and subfolder search criteria.', 'active', NULL, False, False, user_id, user_id, NULL);
-        RAISE NOTICE 'New Tool [%]: id=%','ListS3Files', tool_id;
-    END IF;
-
-    param_id_1 := uuid_generate_v7();
-    param_id_2 := uuid_generate_v7();
-    param_id_3 := uuid_generate_v7();
-    param_id_4 := uuid_generate_v7();
-    param_id_5 := uuid_generate_v7();
-
-    INSERT INTO public.smartflow_tool_param (id, user_id, smartflow_tool_id, seq_no, is_required, name, description, type, options, default_value, allow_variable, created_by, updated_by)
-    VALUES
-    (param_id_1, user_id, tool_id, 1, TRUE, 'connection_id', 'Registered S3 connection identifier from CreateS3Connection.', 'str', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_2, user_id, tool_id, 2, FALSE, 'bucket', 'S3 bucket to list. Defaults to the connection bucket when omitted.', 'str', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_3, user_id, tool_id, 3, FALSE, 'folder_path', 'S3 key prefix (folder) to list objects from.', 'str', NULL, '', TRUE, user_id, user_id),
-    (param_id_4, user_id, tool_id, 4, FALSE, 'file_name', 'Optional filename or keyword used to filter objects.', 'str', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_5, user_id, tool_id, 5, FALSE, 'include_subfolder', 'Whether to include objects from subfolders recursively.', 'bool', NULL, FALSE, FALSE, user_id, user_id);
-
-
-    ---------------------------------
-    -- TOOL NAME: SaveToS3
-    ---------------------------------
-    IF EXISTS (SELECT 1 FROM public.smartflow_tool WHERE tool = 'SaveToS3') THEN
-        SELECT id INTO STRICT tool_id FROM public.smartflow_tool WHERE tool = 'SaveToS3';
-        UPDATE public.smartflow_tool SET action = 'output', content = 'file', name = 'saveToS3', description = 'Serialize content and upload a file to AWS S3 using a registered connection (txt, md, csv, json, xlsx, parquet, duckdb, docx, pptx).', output_suffix = NULL, search_tags = NULL WHERE tool = 'SaveToS3';
-        RAISE NOTICE 'Existing Tool [%]: id=%','SaveToS3', tool_id;
-        DELETE from public.smartflow_tool_param where smartflow_tool_id = tool_id;
-    ELSE
-        tool_id := uuid_generate_v7();
-        INSERT INTO public.smartflow_tool (id, user_id, is_system, action, content, tool, name, description, status, output_suffix, is_input, is_variable, created_by, updated_by, search_tags)
-    VALUES (tool_id, user_id, TRUE, 'output', 'file', 'SaveToS3', 'saveToS3', 'Serialize content and upload a file to AWS S3 using a registered connection (txt, md, csv, json, xlsx, parquet, duckdb, docx, pptx).', 'active', NULL, False, False, user_id, user_id, NULL);
-        RAISE NOTICE 'New Tool [%]: id=%','SaveToS3', tool_id;
-    END IF;
-
-    param_id_1 := uuid_generate_v7();
-    param_id_2 := uuid_generate_v7();
-    param_id_3 := uuid_generate_v7();
-    param_id_4 := uuid_generate_v7();
-    param_id_5 := uuid_generate_v7();
-    param_id_6 := uuid_generate_v7();
-    param_id_7 := uuid_generate_v7();
-
-    INSERT INTO public.smartflow_tool_param (id, user_id, smartflow_tool_id, seq_no, is_required, name, description, type, options, default_value, allow_variable, created_by, updated_by)
-    VALUES
-    (param_id_1, user_id, tool_id, 1, TRUE, 'data', 'Dataset to be saved to S3.', 'step_output', NULL, NULL, FALSE, user_id, user_id),
-    (param_id_2, user_id, tool_id, 2, TRUE, 'connection_id', 'Registered S3 connection identifier from CreateS3Connection.', 'str', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_3, user_id, tool_id, 3, FALSE, 'bucket', 'Destination S3 bucket. Defaults to the connection bucket when omitted.', 'str', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_4, user_id, tool_id, 4, FALSE, 'folder_path', 'S3 key prefix (folder) for the uploaded file.', 'str', NULL, '', TRUE, user_id, user_id),
-    (param_id_5, user_id, tool_id, 5, TRUE, 'filename', 'Destination file name.', 'str', NULL, NULL, TRUE, user_id, user_id),
-    (param_id_6, user_id, tool_id, 6, TRUE, 'output_format', 'Serialization format for the uploaded file.', 'dropdown', '["txt", "md", "csv", "json", "xlsx", "parquet", "duckdb", "docx", "pptx", "png", "jpg", "jpeg", "webp", "gif", "bmp", "tif", "tiff"]', 'csv', FALSE, user_id, user_id),
-    (param_id_7, user_id, tool_id, 7, FALSE, 'upload_mode', 'S3 upload mode when the object already exists.', 'dropdown', '["overwrite", "add", "update"]', 'overwrite', FALSE, user_id, user_id);
 
 END;
 $$

@@ -28,6 +28,7 @@ services:
       DDX_DEPLOY_DIRECTORY: /ddxPlatform/deploy
       DDX_PLATFORM_KEY_FILE: /ddxPlatform/secrets/platform_key
       DDX_ENCRYPTION_KEY_FILE: /ddxPlatform/secrets/encryption_key
+      CONSOLE_ROLE: ${CONSOLE_ROLE:-primary}
     group_add:
       - "${DOCKER_GID:-0}"
     volumes:

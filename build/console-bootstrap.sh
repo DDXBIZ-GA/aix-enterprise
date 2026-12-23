@@ -2,6 +2,7 @@
 # Initial console deploy (AMD64 / ARM64): require --tag, pull GHCR images, start project ddx-aix-console.
 #
 #   ./build/console-bootstrap.sh --tag v2027.1.0.0
+#   ./build/console-bootstrap.sh --tag v2027.1.0.0 --role node
 #   ./build/console-bootstrap.sh --tag v2027.1.0.0 --registry ghcr.io/ddxbiz-ga
 #   ./build/console-bootstrap.sh --tag v2027.1.0.0 --skip-prune
 #   sudo ./build/console-bootstrap.sh --tag v2027.1.0.0   # Linux: chown via prepare-console-host
@@ -13,12 +14,13 @@ set -euo pipefail
 
 TAG=""
 REGISTRY="ghcr.io/ddxbiz-ga"
+ROLE="primary"
 SKIP_PULL=0
 SKIP_PRUNE=0
 NETWORK_NAME="ddx-aix-net"
 
 usage() {
-  sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'
   exit "${1:-0}"
 }
 
@@ -33,6 +35,10 @@ while [ $# -gt 0 ]; do
       REGISTRY="${2:-}"
       shift
       ;;
+    --role)
+      ROLE="${2:-}"
+      shift
+      ;;
     --skip-pull) SKIP_PULL=1 ;;
     --skip-prune) SKIP_PRUNE=1 ;;
     *)
@@ -44,6 +50,13 @@ while [ $# -gt 0 ]; do
 done
 
 [ -n "$TAG" ] || { echo "ERROR: --tag is required (e.g. v2027.1.0.0)" >&2; usage 1; }
+case "$ROLE" in
+  primary|node) ;;
+  *)
+    echo "ERROR: --role must be primary or node" >&2
+    usage 1
+    ;;
+esac
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEPLOY="$ROOT/deploy"
@@ -59,6 +72,7 @@ command -v docker >/dev/null 2>&1 || { echo "ERROR: docker not found" >&2; exit 
 docker compose version >/dev/null 2>&1 || { echo "ERROR: docker compose plugin not found" >&2; exit 1; }
 
 echo "Project:  ddx-aix-console"
+echo "Role:     $ROLE"
 echo "Tag:      $TAG"
 echo "Server:   $SERVER_IMAGE"
 echo "Setup:      $SETUP_IMAGE"
@@ -115,6 +129,7 @@ cat >"$ENV_FILE" <<EOF
 DOCKER_GID=$DOCKER_GID
 CONSOLE_SERVER_IMAGE=$SERVER_IMAGE
 CONSOLE_SETUP_IMAGE=$SETUP_IMAGE
+CONSOLE_ROLE=$ROLE
 EOF
 
 # Prefer network ls over inspect so a missing network never surfaces as a hard failure.

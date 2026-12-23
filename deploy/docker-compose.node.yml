@@ -22,7 +22,7 @@ services:
       - "host.docker.internal:host-gateway"
     environment:
       CONSOLE_URL: ${CONSOLE_URL}
-      ENGINE_REFERENCE: ${ENGINE_REFERENCE:-E1}
+      ENGINE_REFERENCE: ${ENGINE_REFERENCE}
       ALIYUN_API_KEY: ${ALIYUN_API_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
@@ -42,7 +42,7 @@ services:
       - "host.docker.internal:host-gateway"
     environment:
       CONSOLE_URL: ${CONSOLE_URL}
-      WORKER_REFERENCE: ${WORKER_REFERENCE:-W1}
+      WORKER_REFERENCE: ${WORKER_REFERENCE}
       HF_HOME: /ddxPlatform/ai_worker/cache/huggingface
       AZURE_TENANT_ID: ${AZURE_TENANT_ID:-}
       AZURE_CLIENT_ID: ${AZURE_CLIENT_ID:-}

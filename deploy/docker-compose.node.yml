@@ -28,6 +28,9 @@ services:
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
       XAI_API_KEY: ${XAI_API_KEY:-}
       LOCAL_LLM_API_KEY: ${LOCAL_LLM_API_KEY:-local-llm}
+    volumes:
+      # Trusted primary certificate for existing truststore calls.
+      - ${CONSOLE_SSL_BIND:-../console_server/ssl}/primary-ca:/usr/local/share/ca-certificates/aix-primary:ro
     secrets:
       - platform_key
       - encryption_key
@@ -55,9 +58,35 @@ services:
       - ${AI_WORKER_REPO_BIND:-../ai_worker/repository}:/ddxPlatform/ai_worker/repository:rw
       - ${AI_WORKER_OCR_BIND:-../ai_worker/ocr}:/ddxPlatform/ai_worker/ocr:rw
       - ${AI_WORKER_PROJECT_BIND:-/project}:/project:rw
+      # Trusted primary certificate for existing truststore calls.
+      - ${CONSOLE_SSL_BIND:-../console_server/ssl}/primary-ca:/usr/local/share/ca-certificates/aix-primary:ro
     secrets:
       - platform_key
       - encryption_key
+    restart: unless-stopped
+
+  # TLS edge for remote primary AI server calls.
+  # start.sh loads ai-worker.conf / ai-engine.conf from COMPOSE_PROFILES.
+  node-nginx:
+    profiles: ["node-nginx"]
+    image: nginx:alpine
+    container_name: ddx-aix-node-nginx
+    networks:
+      - ddx-aix-net
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      COMPOSE_PROFILES: ${COMPOSE_PROFILES:-}
+      NGINX_SERVER_NAME: ${NGINX_SERVER_NAME:-localhost}
+      APP_SERVER_URL: ${APP_SERVER_URL:-}
+      AI_SERVER_URL: ${AI_SERVER_URL:-}
+    ports:
+      - "5084:5084"
+      - "5087:5087"
+    volumes:
+      - ${NGINX_SNIPPETS_BIND:-./nginx/snippets}:/etc/nginx/profile-snippets:ro
+      - ${NGINX_START_BIND:-./nginx/start.sh}:/nginx-start.sh:ro
+    entrypoint: [ "/bin/sh", "/nginx-start.sh" ]
     restart: unless-stopped
 
 secrets:

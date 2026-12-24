@@ -55,6 +55,9 @@ services:
     secrets:
       - platform_key
       - encryption_key
+    volumes:
+      # Trusted additional-node certificates for the existing truststore calls.
+      - ${CONSOLE_SSL_BIND:-../console_server/ssl}/nodes:/usr/local/share/ca-certificates/aix-nodes:ro
     restart: unless-stopped
 
   web-app:

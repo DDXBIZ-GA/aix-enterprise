@@ -50,18 +50,7 @@ BEGIN
     ----------------------------------------------------
     v_table:= 'App_Setting';
     v_name:=  'knowledge_base_image_model';
-    v_value:=  'qwen3.8-27b';
-    v_options:=  NULL;
-
-    INSERT INTO app_setting(name, value, options, created_by, updated_by)
-    SELECT v_name, v_value, v_options, v_user_id, v_user_id
-    WHERE NOT EXISTS (SELECT 1 FROM app_setting WHERE name = v_name);
-
-	    RAISE NOTICE 'Created % Record: name=%',v_table, v_name;
-
-    v_table:= 'App_Setting';
-    v_name:=  'kBase_Image_Model';
-    v_value:=  'qwen3.8-27b';
+    v_value:=   NULL;
     v_options:=  NULL;
 
     INSERT INTO app_setting(name, value, options, created_by, updated_by)
@@ -82,8 +71,8 @@ BEGIN
 	    RAISE NOTICE 'Created % Record: name=%',v_table, v_name;
 
     v_table:= 'App_Setting';
-    v_name:=  'kBase_Text_Model';
-    v_value:=  'qwen-plus';
+    v_name:=  'knowledge_base_text_model';
+    v_value:=  NULL;
     v_options:=  NULL;
 
     INSERT INTO app_setting(name, value, options, created_by, updated_by)
@@ -91,20 +80,6 @@ BEGIN
     WHERE NOT EXISTS (SELECT 1 FROM app_setting WHERE name = v_name);
 
 	    RAISE NOTICE 'Created % Record: name=%',v_table, v_name;
-
-    v_table:= 'App_Setting';
-    v_name:=  'kBase_Text_Prompt';
-    v_value:=  'RAG KB Text';
-    v_options:=  NULL;
-
-    INSERT INTO app_setting(name, value, options, created_by, updated_by)
-    SELECT v_name, v_value, v_options, v_user_id, v_user_id
-    WHERE NOT EXISTS (SELECT 1 FROM app_setting WHERE name = v_name);
-
-	    RAISE NOTICE 'Created % Record: name=%',v_table, v_name;
-
-
-
 
     ----------------------------------------------------
     --  CREATE PROMPT PURPOSE DATASET
@@ -2603,6 +2578,14 @@ $prompt$;
     RETURNING id INTO v_ref_id;
 
         RAISE NOTICE 'Created % Record: id=%, name=%',v_table, v_ref_id, v_name;
+
+    v_table:= 'Prompt_Templates';
+    v_type:=  'Smartflow';
+
+    SELECT id INTO STRICT v_ref_id
+    FROM public.prompt_purpose
+    WHERE purpose = v_type
+	LIMIT 1;
 
     v_name:=  'PPTXSchema';
     v_value:=  $prompt${{

@@ -132,6 +132,50 @@ CREATE TABLE team (
     updated_by UUID NOT NULL,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
+CREATE TABLE system_scope (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
+    scope_key VARCHAR UNIQUE NOT NULL,
+    scope_type VARCHAR NOT NULL,
+    scope_wildcard VARCHAR NOT NULL,
+    scope_crud JSON NOT NULL,
+    created_by UUID NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_by UUID NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE user_scope (
+    user_id UUID NOT NULL,
+    scope_key VARCHAR NOT NULL,
+    created_by UUID NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_by UUID NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, scope_key),
+    CONSTRAINT fk_user_scope_user FOREIGN KEY (user_id) REFERENCES "user"(id) ON DELETE CASCADE,
+    CONSTRAINT fk_user_scope_key FOREIGN KEY (scope_key) REFERENCES system_scope(scope_key) ON DELETE RESTRICT
+);
+CREATE TABLE team_role (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
+    name VARCHAR NOT NULL,
+    team_id UUID NOT NULL,
+    created_by UUID NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_by UUID NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_team_role_team FOREIGN KEY (team_id) REFERENCES team(id) ON DELETE CASCADE,
+    CONSTRAINT uq_team_role_id_team UNIQUE (id, team_id)
+);
+CREATE TABLE team_role_scope (
+    team_role_id UUID NOT NULL,
+    scope_key VARCHAR NOT NULL,
+    created_by UUID NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_by UUID NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (team_role_id, scope_key),
+    CONSTRAINT fk_team_role_scope_role FOREIGN KEY (team_role_id) REFERENCES team_role(id) ON DELETE CASCADE,
+    CONSTRAINT fk_team_role_scope_key FOREIGN KEY (scope_key) REFERENCES system_scope(scope_key) ON DELETE RESTRICT
+);
 CREATE TABLE knowledge_base (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     user_id UUID NOT NULL,
@@ -234,7 +278,7 @@ CREATE TABLE user_team (
     PRIMARY KEY (user_id, team_id, role_id  ),
     CONSTRAINT fk_user FOREIGN KEY (user_id) REFERENCES "user"(id) ON DELETE CASCADE,
     CONSTRAINT fk_team FOREIGN KEY (team_id) REFERENCES team(id) ON DELETE RESTRICT,
-    CONSTRAINT fk_role FOREIGN KEY (role_id) REFERENCES "role"(id) ON DELETE RESTRICT
+    CONSTRAINT fk_team_role FOREIGN KEY (role_id, team_id) REFERENCES team_role(id, team_id) ON DELETE RESTRICT
 );
 CREATE TABLE knowledge_base_team (
     knowledge_base_id UUID NOT NULL,
@@ -1383,6 +1427,7 @@ CREATE TABLE cloud_provider (
 CREATE TABLE cloud_connection_credential (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),
     user_id UUID NOT NULL,
+    team_id UUID,
     provider VARCHAR NOT NULL,
     name VARCHAR NOT NULL,
     secrets JSONB NOT NULL DEFAULT '{}'::jsonb,
@@ -1391,6 +1436,7 @@ CREATE TABLE cloud_connection_credential (
     updated_by UUID NOT NULL,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES "user"(id) ON DELETE CASCADE,
+    FOREIGN KEY (team_id) REFERENCES team(id) ON DELETE SET NULL,
     FOREIGN KEY (provider) REFERENCES cloud_provider(provider) ON DELETE RESTRICT,
     UNIQUE (user_id, provider, name)
 );
@@ -1399,6 +1445,7 @@ CREATE TABLE cloud_connection_setting (
     user_id UUID NOT NULL,
     cloud_connection_credential_id UUID NOT NULL,
     name VARCHAR NOT NULL,
+    is_system BOOLEAN NOT NULL DEFAULT FALSE,
     settings JSONB NOT NULL DEFAULT '{}'::jsonb,
     created_by UUID NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -1408,6 +1455,18 @@ CREATE TABLE cloud_connection_setting (
     FOREIGN KEY (cloud_connection_credential_id)
         REFERENCES cloud_connection_credential(id) ON DELETE CASCADE,
     UNIQUE (user_id, name)
+);
+CREATE TABLE cloud_connection_setting_team (
+    cloud_connection_setting_id UUID NOT NULL,
+    team_id UUID NOT NULL,
+    created_by UUID NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('UTC', now()),
+    updated_by UUID NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT timezone('UTC', now()),
+    PRIMARY KEY (cloud_connection_setting_id, team_id),
+    FOREIGN KEY (cloud_connection_setting_id)
+        REFERENCES cloud_connection_setting(id) ON DELETE CASCADE,
+    FOREIGN KEY (team_id) REFERENCES team(id) ON DELETE RESTRICT
 );
 CREATE TABLE asset_tag_class (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v7(),

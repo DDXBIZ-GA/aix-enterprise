@@ -50,7 +50,7 @@ BEGIN
     ----------------------------------------------------
     v_table:= 'App_Setting';
     v_name:=  'knowledge_base_image_model';
-    v_value:=   NULL;
+    v_value:=  'qwen3.8-omni-flash';
     v_options:=  NULL;
 
     INSERT INTO app_setting(name, value, options, created_by, updated_by)
@@ -73,6 +73,50 @@ BEGIN
     v_table:= 'App_Setting';
     v_name:=  'knowledge_base_text_model';
     v_value:=  NULL;
+    v_options:=  NULL;
+
+    INSERT INTO app_setting(name, value, options, created_by, updated_by)
+    SELECT v_name, v_value, v_options, v_user_id, v_user_id
+    WHERE NOT EXISTS (SELECT 1 FROM app_setting WHERE name = v_name);
+
+	    RAISE NOTICE 'Created % Record: name=%',v_table, v_name;
+
+    v_table:= 'App_Setting';
+    v_name:=  'max_sample_pages';
+    v_value:=  '5';
+    v_options:=  NULL;
+
+    INSERT INTO app_setting(name, value, options, created_by, updated_by)
+    SELECT v_name, v_value, v_options, v_user_id, v_user_id
+    WHERE NOT EXISTS (SELECT 1 FROM app_setting WHERE name = v_name);
+
+	    RAISE NOTICE 'Created % Record: name=%',v_table, v_name;
+
+    v_table:= 'App_Setting';
+    v_name:=  'max_sample_chars';
+    v_value:=  '10000';
+    v_options:=  NULL;
+
+    INSERT INTO app_setting(name, value, options, created_by, updated_by)
+    SELECT v_name, v_value, v_options, v_user_id, v_user_id
+    WHERE NOT EXISTS (SELECT 1 FROM app_setting WHERE name = v_name);
+
+	    RAISE NOTICE 'Created % Record: name=%',v_table, v_name;
+
+    v_table:= 'App_Setting';
+    v_name:=  'chat_enumerate_document_limit';
+    v_value:=  '50';
+    v_options:=  NULL;
+
+    INSERT INTO app_setting(name, value, options, created_by, updated_by)
+    SELECT v_name, v_value, v_options, v_user_id, v_user_id
+    WHERE NOT EXISTS (SELECT 1 FROM app_setting WHERE name = v_name);
+
+	    RAISE NOTICE 'Created % Record: name=%',v_table, v_name;
+
+    v_table:= 'App_Setting';
+    v_name:=  'find_documents_limit';
+    v_value:=  '50';
     v_options:=  NULL;
 
     INSERT INTO app_setting(name, value, options, created_by, updated_by)

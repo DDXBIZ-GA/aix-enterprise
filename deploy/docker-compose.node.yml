@@ -65,8 +65,7 @@ services:
       - encryption_key
     restart: unless-stopped
 
-  # TLS edge for remote primary AI server calls.
-  # start.sh loads ai-worker.conf / ai-engine.conf from COMPOSE_PROFILES.
+  # TLS edge on 443. start.sh loads node-nginx.conf from COMPOSE_PROFILES.
   node-nginx:
     profiles: ["node-nginx"]
     image: nginx:alpine
@@ -81,8 +80,7 @@ services:
       APP_SERVER_URL: ${APP_SERVER_URL:-}
       AI_SERVER_URL: ${AI_SERVER_URL:-}
     ports:
-      - "5084:5084"
-      - "5087:5087"
+      - "443:443"
     volumes:
       - ${NGINX_SNIPPETS_BIND:-./nginx/snippets}:/etc/nginx/profile-snippets:ro
       - ${NGINX_START_BIND:-./nginx/start.sh}:/nginx-start.sh:ro

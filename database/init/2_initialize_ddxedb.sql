@@ -221,7 +221,7 @@ BEGIN
            (prompt_generation_purpose_id, TRUE, 'system', 'prompt_generation', user_id, user_id),
            (condense_query_purpose_id, TRUE, 'system', 'condense_query', user_id, user_id),
            (chat_purpose_id, TRUE, 'system', 'chat', user_id, user_id),
-           (user_chat_purpose_id, TRUE, 'user', 'chat', user_id, user_id);
+           (user_chat_purpose_id, TRUE, 'system', 'user_chat', user_id, user_id);
     -- Insert prompt template
     INSERT INTO prompt_template (purpose_id, is_default, is_system, name, prompt, created_by, updated_by)
     VALUES (response_purpose_id, TRUE, TRUE, 'document_response', 'Provide an answer for the user query.' || chr(10) || 'The below information is given:' || chr(10) || '---------------------' || chr(10) || '{chunks}' || chr(10) || '---------------------' || chr(10) || '' || chr(10) || 'Instructions:' || chr(10) || 'Reply only in {language} no matter what language used previously.' || chr(10) || '{tone_strictness}' || chr(10) || '{reply_instruction}', user_id, user_id),
